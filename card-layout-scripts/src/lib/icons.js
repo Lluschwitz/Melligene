@@ -12,6 +12,7 @@ export const EFFECT_TOKENS = {
   '(Final Feast)': 'Final Feast icon.png',
   "(Pots o' Honey)": 'Honey Pot.png',
   "(Pot o' Honey)": 'Honey Pot.png',
+  '(Pot)': 'Honey Pot.png',
   '(Honey)': 'Honey.png',
   '(Income Larva)': 'Income Larva.png',
   '(Instant Larva)': 'Instant Larva.png',
@@ -44,6 +45,7 @@ export const INLINE_TEXT_TOKENS = [
   { token: 'HoneyPot', file: 'Honey Pot.png' },
   { token: 'Honey Pots', file: 'Honey Pot.png' },
   { token: 'Honey Pot', file: 'Honey Pot.png' },
+  { token: '(Pot)', file: 'Honey Pot.png' },
   { token: '(Bonus Hexes)', file: 'Bonus Hex icon.png' },
   { token: '(Bonus Hex)', file: 'Bonus Hex icon.png' },
   { token: 'Bonus Hexes', file: 'Bonus Hex icon.png' },
@@ -97,6 +99,7 @@ export const FIELD_TOKENS = [
   { token: 'HoneyPot', file: 'Honey Pot.png' },
   { token: 'Honey Pots', file: 'Honey Pot.png' },
   { token: 'Honey Pot', file: 'Honey Pot.png' },
+  { token: '(Pot)', file: 'Honey Pot.png' },
   { token: '(Bonus Hexes)', file: 'Bonus Hex icon.png' },
   { token: '(Bonus Hex)', file: 'Bonus Hex icon.png' },
   { token: 'Bonus Hexes', file: 'Bonus Hex icon.png' },
@@ -162,9 +165,12 @@ export const ALL_ICON_FILES = [
   'Swarm.png',
 ];
 
+/** The public card website serves icons from a relative folder instead of the dev server */
+const ICON_BASE = import.meta.env.VITE_ICON_BASE || '/icons/';
+
 export function iconUrl(filename) {
   if (!filename) return '';
-  return `/icons/${encodeURIComponent(filename)}`;
+  return `${ICON_BASE}${encodeURIComponent(filename)}`;
 }
 
 export function typeEmblem(type) {

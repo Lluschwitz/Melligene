@@ -1,6 +1,16 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
+import {
+  DEFAULT_SHEET_ID,
+  DEFAULT_TAB,
+  KNOWN_TABS,
+  parseCsv,
+  publicCsvUrl,
+  rowsToCards,
+} from '../src/lib/sheetData.js';
+
+export { DEFAULT_SHEET_ID, DEFAULT_TAB, KNOWN_TABS };
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -8,81 +18,13 @@ const CACHE_DIR = path.join(ROOT, '.cache');
 const ICONS_CACHE = path.join(CACHE_DIR, 'icons');
 const CREDENTIALS = path.join(ROOT, 'google-credentials.json');
 
-export const DEFAULT_SHEET_ID = '1gGV1za5x7z5gHSS-H3wuz6lzDPnlsy1OMjGMZSeejc4';
-export const DEFAULT_TAB = 'Larvae';
-export const KNOWN_TABS = ['Larvae', 'Quests', 'Bounties', 'Final Feasts', 'Roles'];
-
 function ensureDirs() {
   fs.mkdirSync(CACHE_DIR, { recursive: true });
   fs.mkdirSync(ICONS_CACHE, { recursive: true });
 }
 
-function parseCsv(text) {
-  // Robust CSV parser handling quoted fields with commas and newlines
-  const rows = [];
-  let row = [];
-  let cell = '';
-  let inQuotes = false;
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-    const next = text[i + 1];
-    if (inQuotes) {
-      if (c === '"' && next === '"') { cell += '"'; i++; }
-      else if (c === '"') inQuotes = false;
-      else cell += c;
-    } else {
-      if (c === '"') inQuotes = true;
-      else if (c === ',') { row.push(cell); cell = ''; }
-      else if (c === '\n' || (c === '\r' && next === '\n')) {
-        if (c === '\r') i++;
-        row.push(cell); cell = '';
-        if (row.some(v => v.trim() !== '')) rows.push(row);
-        row = [];
-      } else if (c !== '\r') cell += c;
-    }
-  }
-  if (cell.length || row.length) {
-    row.push(cell);
-    if (row.some(v => v.trim() !== '')) rows.push(row);
-  }
-  return rows;
-}
-
-function rowsToCards(rows) {
-  if (!rows.length) return [];
-  const headers = rows[0].map(h => h.trim());
-  const cards = [];
-  for (let i = 1; i < rows.length; i++) {
-    const r = rows[i];
-    const obj = {};
-    headers.forEach((h, idx) => {
-      if (h) obj[h] = (r[idx] ?? '').trim();
-    });
-    // Skip blank trailing rows where Type and Card ID are empty
-    if (!obj['Card ID'] && !obj['Type']) continue;
-    // Normalize / aliases
-    obj.id = obj['Card ID'] || '';
-    obj.type = obj['Type'] || '';
-    obj.name = obj['Name'] || (obj.id ? `Larva #${obj.id}` : '');
-    obj.effect = obj['Effect'] || '';
-    obj.flavor = obj['Flavor'] || obj['Flavor Text'] || '';
-    obj.cost = obj['Cost'] || '';
-    obj.royalJelly = obj['Royal Jelly'] || '';
-    obj.requirementIcons = obj['Requirement Icons'] || '';
-    obj.tag1 = obj['Tag 1'] || '';
-    obj.tag2 = obj['Tag 2'] || '';
-    obj.image = obj['Image'] || '';
-    obj.playerCount = obj['Player Count'] || '';
-    obj.jackCost = obj['Jack Cost'] || '';
-    obj.cardType = obj['Card Type'] || '';
-    cards.push(obj);
-  }
-  return cards;
-}
-
 async function fetchCsvPublic(sheetId, tab) {
-  const url = `https://docs.google.com/spreadsheets/d/${sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
-  const res = await fetch(url);
+  const res = await fetch(publicCsvUrl(sheetId, tab));
   if (!res.ok) throw new Error(`Sheets fetch failed: ${res.status} ${res.statusText}`);
   return await res.text();
 }
