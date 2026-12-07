@@ -1,6 +1,6 @@
 # Melligene card website
 
-Public, filterable card gallery hosted on GitHub Pages. It renders cards with the same
+Public, filterable card gallery hosted on [GitHub Pages](https://lluschwitz.github.io/Melligene/). It renders cards with the same
 `Card` component and `layout-config.json` as `card-layout-scripts`, so layout changes made
 in the designer show up here after they're committed.
 
