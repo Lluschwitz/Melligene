@@ -1,3 +1,41 @@
+import { useCallback, useState } from 'react';
+
+const COLLAPSE_KEY = 'melligene-filter-collapsed';
+
+function loadCollapsed() {
+  try {
+    const raw = localStorage.getItem(COLLAPSE_KEY);
+    const arr = raw ? JSON.parse(raw) : [];
+    return new Set(Array.isArray(arr) ? arr : []);
+  } catch {
+    return new Set();
+  }
+}
+
+function saveCollapsed(set) {
+  localStorage.setItem(COLLAPSE_KEY, JSON.stringify([...set]));
+}
+
+function isActive(filter, value) {
+  if (value == null) return false;
+  if (filter.kind === 'chips') return value.length > 0;
+  if (filter.kind === 'range') return value.min != null || value.max != null;
+  return value !== '';
+}
+
+function activeSummary(filter, value) {
+  if (!isActive(filter, value)) return 0;
+  if (filter.kind === 'chips') return value.length;
+  if (filter.kind === 'range') {
+    const parts = [];
+    if (value.min != null) parts.push(`≥${value.min}`);
+    if (value.max != null) parts.push(`≤${value.max}`);
+    return parts.join(' ');
+  }
+  const opt = filter.options?.find(o => o.value === value);
+  return opt?.label || 1;
+}
+
 function ChipGroup({ filter, options, selected = [], onChange }) {
   const toggle = value =>
     onChange(selected.includes(value) ? selected.filter(v => v !== value) : [...selected, value]);
@@ -71,7 +109,53 @@ function SelectInput({ filter, options, value = '', onChange }) {
   );
 }
 
+function FilterGroup({ filter, options, value, onChange, collapsed, onToggle }) {
+  const summary = activeSummary(filter, value);
+  const open = !collapsed;
+  return (
+    <section className={`filter-group ${open ? '' : 'collapsed'}`}>
+      <button
+        type="button"
+        className="filter-group-toggle"
+        aria-expanded={open}
+        onClick={onToggle}
+      >
+        <span className="filter-group-chevron" aria-hidden="true">
+          {open ? '▾' : '▸'}
+        </span>
+        <span className="filter-group-label">{filter.label}</span>
+        {summary ? <span className="filter-group-badge">{summary}</span> : null}
+      </button>
+      {open && (
+        <div className="filter-group-body">
+          {filter.kind === 'chips' && (
+            <ChipGroup filter={filter} options={options} selected={value} onChange={onChange} />
+          )}
+          {filter.kind === 'range' && Number.isFinite(options.min) && (
+            <RangeInputs filter={filter} bounds={options} value={value} onChange={onChange} />
+          )}
+          {filter.kind === 'select' && (
+            <SelectInput filter={filter} options={options} value={value} onChange={onChange} />
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
 export function FilterPanel({ deck, options, state, setFilter, onClear, activeCount }) {
+  const [collapsed, setCollapsed] = useState(loadCollapsed);
+
+  const toggle = useCallback(key => {
+    setCollapsed(prev => {
+      const next = new Set(prev);
+      if (next.has(key)) next.delete(key);
+      else next.add(key);
+      saveCollapsed(next);
+      return next;
+    });
+  }, []);
+
   return (
     <div className="filter-panel">
       <div className="filter-panel-head">
@@ -85,21 +169,16 @@ export function FilterPanel({ deck, options, state, setFilter, onClear, activeCo
       {deck.filters.map(filter => {
         const opts = options[filter.key];
         if (!opts) return null;
-        const value = state.f[filter.key];
-        const onChange = v => setFilter(filter.key, v);
         return (
-          <section key={filter.key} className="filter-group">
-            <h3>{filter.label}</h3>
-            {filter.kind === 'chips' && (
-              <ChipGroup filter={filter} options={opts} selected={value} onChange={onChange} />
-            )}
-            {filter.kind === 'range' && Number.isFinite(opts.min) && (
-              <RangeInputs filter={filter} bounds={opts} value={value} onChange={onChange} />
-            )}
-            {filter.kind === 'select' && (
-              <SelectInput filter={filter} options={opts} value={value} onChange={onChange} />
-            )}
-          </section>
+          <FilterGroup
+            key={filter.key}
+            filter={filter}
+            options={opts}
+            value={state.f[filter.key]}
+            onChange={v => setFilter(filter.key, v)}
+            collapsed={collapsed.has(filter.key)}
+            onToggle={() => toggle(filter.key)}
+          />
         );
       })}
     </div>
