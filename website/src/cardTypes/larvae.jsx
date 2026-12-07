@@ -47,7 +47,7 @@ export const larvae = {
   render: card => <Card card={card} layout={layout} />,
 
   searchText: c =>
-    [c.id, `#${c.id}`, c.name, c.effect, c.flavor, c.type, c.tag1, c.tag2, c.cost, c.requirementIcons, c.royalJelly]
+    [c.id, `#${c.id}`, c.name, c.effect, c.flavor, c.type, c.category, c.tag1, c.tag2, c.cost, c.requirementIcons, c.royalJelly]
       .join(' ')
       .toLowerCase(),
 
@@ -59,6 +59,13 @@ export const larvae = {
       values: c => [c.type],
       order: TYPE_ORDER,
       Option: TypeOption,
+    },
+    {
+      key: 'category',
+      label: 'Category',
+      kind: 'chips',
+      values: c => [c.category],
+      Option: TagOption,
     },
     {
       key: 'tag',

@@ -83,6 +83,7 @@ export function rowsToCards(rows) {
     obj.playerCount = obj['Player Count'] || '';
     obj.jackCost = obj['Jack Cost'] || '';
     obj.cardType = obj['Card Type'] || '';
+    obj.category = obj['Category'] || obj['Card Type'] || '';
     cards.push(obj);
   }
   return cards;
