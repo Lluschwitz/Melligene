@@ -1,0 +1,18 @@
+LINK=SupplyDrops.csv
+
+; Settings
+UNIT = INCH
+PAGE = 8.5, 11, PORTRAIT
+BORDER = RECTANGLE, #000000, 0.1
+MARGINS = 0.5, 0.5, 0.1, 0.1
+
+VISUAL=GPS, 28, 40
+;Font(snap)(size)
+FONT=Baskerville Old Face,16,BU,#000000
+;Text(snap)(size)
+TEXT=,"Supply Drop",{100/28}%,2.5%,{2600/28}%,15%
+;Font(snap)(size)
+FONT=Arial,15,,#00000000
+;Text(snap)(size)
+TEXT="1-{(EFFECT)}",[EFFECT],{200/28}%,20%,{2400/28}%,77.5%,CENTER,WWTOP
+ENDVISUAL

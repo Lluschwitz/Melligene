@@ -1,0 +1,33 @@
+Card ID,Name,Effect,Honey,Tag 1,Experience Level
+24,First Timer,"Gain 1 (Pot o' Honey) and 1 Bee. (If you've played before, discard and redraw).",12,,Never Played
+3,Deal with the Devil,Lose 7 Royal Jelly. Pick an additional Role.,6,,Played Before
+5,Betting on Yourself,Draw 2 Quests now. Gain 1 additional Royal Jelly when you complete a Quest.,9,Quest,Played Before
+16,Thrifting,1 (Larva) each round is free to play if its printed cost is equal to the number of Beekeepers you have.,10,Beekeeper,Played Before
+26,Steady Steering ,"When using your Brood Nest, instead of the printed options you may move 1-3 freely and choose your direction.",11,(Brood Nest),Played Before
+27,Discount Nesting,(Larva) played with a (Brood Nest) cost 2 less (Honey) to play.,11,(Brood Nest),Played Before
+15,Bending the rules,"For your first (Larva) played, you may ignore it's requirement to play.",12,,Played Before
+2,Adroit Adventurer,"(Larva) from the draft are free to keep. At the end of each Action Phase, discard all (Larva) in hand. ",12,,Played Before
+17,Trash Heap,"Once per effect, if you discard 1 or more (Larva) from hand (except due to hand limit), gain 1 (Honey) and draw 1 (Larva).",12,Recycle,Played Before
+13,Brooding,Gain 1 (Brood Nest) now.,13,(Brood Nest),Played Before
+18,Larva Cynic,Drafted (Larva) cost 2 (Honey) to keep instead of 1 (Honey). ,22,,Played Before
+10,Silk Road,"When you reach 5/10/15/20 Royal Jelly, choose 1 bonus you have not yet chosen:
+3 (Honey)
+2 (Larvae)
+2 Quest
+Move 0-3 freely",9,,Played Before
+22,Initiating Instantaneously,"Once per turn, when you play an (Instant Larva), you may pay again ignoring all discounts to repeat the effect and Royal Jelly (once per (Instant Larva)).",10,,Played Before
+4,Investor,"Draw 2 (Income Larva) now. When playing (Income Larva), you fulfill MIN requirements to play when you reach 50% of said requirement.",10,,Played Before
+11,Momentum,(Larva) cost 1 less (Honey) to play if they cost 1 more than your previous played (Larva).,12,,Played Before
+28,Pathfinder,Draw 5 Quest now. Keep 3.,13,Quest,
+8,Recycling,"For each Recycle Tag you play, including each of the tags on this Role, draw 1 (Larva), and gain 1 (Honey).",7,Recycle,
+23,Meal Plan,Your 1st and 2nd Beekeeper do not have to be fed every round. (Honeypots start feeding from the 3rd Beekeeper).,8,Beekeeper,
+7,Bountiful Harvests,"When you take a Beekeeper Produce action, you Produce triple (instead of double) per (Bonus Hex).",10,Bee,
+12,Gold Mine,"When you first have 15+ (Honey), gain 15 (Honey). ",9,,
+21,Board Presents,"When you first cover 3+ (Bonus Hexes), Produce each (Bonus Hexes) you cover 3 times.",10,Bee,
+1,Interest,Income: Gain 1 (Honey) per 4 (Honey) you have.,10,,
+19,Coupons,"Every action or Brood Nest you use to play (Larva), the first (Larva) played costs 1 less (Honey). ",11,,
+14,Positively Passive,"Draw 2 (Passive Larva), keep 1, now. The first (Passive Larva) you play this game has its effect doubled.",11,,
+6,Head on a Swivel,You may change your Queen's direction by 60 degrees after ANY player takes a Beekeeper move action.,11,Bee,
+20,Specialization,"Draw 2 (Larva) with 1+ tags on them now. Whenever you play a Tag you already have in play, gain 1 (Honey).",12,,
+9,The Planner,"After Round 1's Drafting Phase, draw 8 (Larva), keep 4.",12,,
+25,Diversification,"Whenever you play a Tag not currently in your play area, gain 2 (Honey).",11,,

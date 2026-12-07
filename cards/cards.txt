@@ -1,0 +1,120 @@
+LINK=1gGV1za5x7z5gHSS-H3wuz6lzDPnlsy1OMjGMZSeejc4!Larvae
+
+; Settings
+UNIT = INCH
+PAGE = 8.5, 11, PORTRAIT
+BORDER = RECTANGLE, #000000, 0.1
+MARGINS = 0.5, 0.5, 0.1, 0.1
+CARDSIZE = 2.5, 3.5
+DPI = 300
+
+[IconSize] = 0.20
+; Icons
+HTMLIMAGE = , Beekeepers, ../Beekeeper.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Beekeeper, ../Beekeeper.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Pots o' Honey), ../Honey Pot.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Pot o' Honey), ../Honey Pot.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Honey), ../Honey.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Bounties, ../Bounty.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Bounty, ../Bounty.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Swarm, ../Swarm.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Queen Bee, ../Queen Bee.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Bees), ../Bee.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Bee), ../Bee.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Starvation Tokens, ../Starvation Token.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Starvation Token, ../Starvation Token.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Milestones, ../Milestone.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Milestone, ../Milestone.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Quest, ../Quest.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Strength Check, ../Strength Check.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Side Project, ../Side Project.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Royal Jelly, ../Royal Jelly.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (First in Turn Order), ../first_in_turn_order.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Last in Turn Order, ../last_in_turn_order.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Larvae), ../Larva.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Larva), ../Larva.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Instant Larvae), ../Instant Larva.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Instant Larva), ../Instant Larva.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Passive Larvae), ../Passive Larva.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Passive Larva), ../Passive Larva.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Income Larvae), ../Income Larva.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Income Larva), ../Income Larva.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Grand Larvae), ../Grand Larva.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Grand Larva), ../Grand Larva.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Brood Nest), ../Brood Nest Icon.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Recycle, ../recycle icon.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Discount), ../discount icon.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Bonus Hex), ../Bonus Hex icon.png, [IconSize], [IconSize], P
+HTMLIMAGE = , (Bonus Hexes), ../Bonus Hex icon.png, [IconSize], [IconSize], P
+HTMLIMAGE = , Final Feast, ../Final Feast icon.png, [IconSize], [IconSize], P
+
+;-------------------------------------------------------------------------------
+
+[cards] = 5-15
+;[cards] = 1-{(Type)}
+
+IF = [Type] = "Instant"
+RECTANGLE=[cards],0%,0%,100%,100%,#FFFFBF
+IMAGE=[cards],../Instant Larva.png,{100/28}%,2.5%,20%,12.5%
+ELSEIF = [Type] = "Passive"
+RECTANGLE=[cards],0%,0%,100%,100%,#CCCCFF
+IMAGE=[cards],../Passive Larva.png,{100/28}%,2.5%,20%,12.5%
+ELSEIF = [Type] = "Income"
+RECTANGLE=[cards],0%,0%,100%,100%,#FFA27D
+IMAGE=[cards],../Income Larva.png,{100/28}%,2.5%,20%,12.5%
+ENDIF
+
+VISUAL=G, 28, 40
+HTMLFONT=EffectFont,Comfortaa,14,,#000000,CENTER
+HTMLFONT=CostRequirementFont,Comfortaa,12,,#000000,LEFT
+HTMLFONT=CostRequirementToolTipFont,Comfortaa,5,I,#000000,RIGHT
+HTMLFONT=PlayerCountFont,Comfortaa,7,I,#707070,LEFT
+HTMLFONT=CardTypeFont,Comfortaa,7,I,#707070,CENTER
+HTMLFONT=CardIDFont,Comfortaa,7,I,#707070,RIGHT
+HTMLTEXT=[cards],[EFFECT],{36/5}%,{33358/889}%,{428/5}%,{332/7}%,#FFFFFF,0,B,100,EffectFont
+HTMLTEXT=[cards],[Royal Jelly],{491/127}%,{10801/127}%,{6807/127}%,{10/1}%,#FFFFFF,0,B,100,CostRequirementFont
+HTMLTEXT=[cards],[Player Count],{18/5}%,{12071/127}%,{24976/635}%,{4148/889}%,#707070,0,B,100,PlayerCountFont
+HTMLTEXT=[cards],"Larva",{216/5}%,{12071/127}%,{24722/635}%,{4402/889}%,#707070,0,B,100,CardTypeFont
+HTMLTEXT=[cards],[Card ID],{2300/28}%,95%,{400/28}%,5%,#707070,0,B,100,CardTypeFont
+ENDVISUAL
+
+
+IF = [Cost] <> ""
+; RECTANGLE=,{14/5}%,{15070/889}%,{59943/635}%,{7619/889}%,#FBEC5D
+; HTMLTEXT=,Cost,75%,20%,{600/28}%,2.5%,#FFFFFF,0,B,100,CostRequirementTooltipFont
+HTMLTEXT=[cards],[Cost],{100/28}%,17.5%,{800/28}%,7.5%,#FFFFFF,0,B,100,CostRequirementFont
+ENDIF
+
+
+IF = [Requirement Icons] <> ""
+RECTANGLE=[cards],{14/5}%,{23875/889}%,{59943/635}%,{7958/889}%,#FBEC5D
+HTMLTEXT=[cards],"Requirement to play",{47582/635}%,{25738/889}%,{13631/635}%,{641/127}%,#FFFFFF,0,B,100,CostRequirementTooltipFont
+HTMLTEXT=[cards],[REQUIREMENT ICONS],{18/5}%,{24468/889}%,{2000/28}%,7.5%,#FFFFFF,0,FJMBD,100,CostRequirementFont
+ENDIF
+
+IF = [TAG 1] <> ""
+RHOMBUS=[cards],{49868/635}%,{6688/889}%,{2269/127}%,{10/1}%,#FBEC5D
+RECTANGLE=[cards],{49868/635}%,0%,{2269/127}%,{11091/889}%,#FBEC5D
+HTMLTEXT=[cards],[TAG 1],{402/5}%,{2455/889}%,{9059/635}%,{8889/889}%,#FFFFFF,0,FJMBD,100,EffectFont
+ENDIF
+
+IF = [TAG 2] <> ""
+RHOMBUS=[cards],{286/5}%,{6688/889}%,{2269/127}%,{10/1}%,#FBEC5D
+RECTANGLE=[cards],{286/5}%,0%,{2269/127}%,{11091/889}%,#FBEC5D
+HTMLTEXT=[cards],[TAG 2],{37507/635}%,{2455/889}%,{9059/635}%,{8889/889}%,#FFFFFF,0,FJMBD,100,EffectFont
+ENDIF
+;-------------------------------------------------------------------------------
+
+; Extract the current year, month, and day
+[year]  = INFO(Y)
+[month] = INFO(M)
+[day]   = INFO(A)
+
+; Combine them into desired format (e.g., YYYY_MM_DD)
+[current_date] = [year]_[month]_[day]
+
+DISPLAY = "standard_cards_tts_sheet_1_[current_date].png", 1, 70, 10
+DISPLAY = "standard_cards_tts_sheet_2_[current_date].png", 71, 140, 10
+DISPLAY = "standard_cards_tts_sheet_3_[current_date].png", 141, 210, 10
+DISPLAY = "standard_cards_tts_sheet_4_[current_date].png", 211, 280, 10
+DISPLAY = "standard_cards_tts_sheet_5_[current_date].png", 281, 350, 10

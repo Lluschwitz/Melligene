@@ -1,0 +1,248 @@
+.card-root {
+  position: relative;
+  box-sizing: border-box;
+  font-family: 'Comfortaa', system-ui, sans-serif;
+  overflow: hidden;
+  user-select: none;
+  background-clip: padding-box;
+}
+
+.card-root *,
+.card-root *::before,
+.card-root *::after {
+  box-sizing: border-box;
+}
+
+.card-pattern {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.card-el {
+  position: absolute;
+  z-index: 2;
+}
+
+.card-el.selected {
+  outline: 3px solid #2b6cb0;
+  outline-offset: 2px;
+}
+
+.stat-box-wrap {
+  z-index: 5;
+}
+
+.stat-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-style: solid;
+  border-color: #000;
+  border-left: none;
+  border-radius: 0 14px 14px 0;
+  color: #111;
+  white-space: nowrap;
+  line-height: 1.1;
+  box-sizing: border-box;
+}
+
+.name-wrap {
+  z-index: 6;
+}
+
+.name-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  border-style: solid;
+  border-color: #000;
+  color: #111;
+  text-align: center;
+  line-height: 1.15;
+  word-break: break-word;
+  box-sizing: border-box;
+}
+
+.rj-wrap {
+  z-index: 6;
+}
+
+.rj-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-style: solid;
+  border-color: #000;
+  border-left: none;
+  border-radius: 0 14px 14px 0;
+  color: #111;
+  line-height: 1.1;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.pennant-wrap {
+  z-index: 5;
+}
+
+.pennant {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pennant-svg {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pennant-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 72%;
+  padding-top: 6%;
+  box-sizing: border-box;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.pennant .tag-icon {
+  width: var(--pennant-icon, 36px);
+  height: var(--pennant-icon, 36px);
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* Hexagon */
+.hexagon-wrap {
+  z-index: 1;
+}
+
+.hex-outer {
+  width: 100%;
+  height: 100%;
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hex-inner {
+  width: calc(100% - var(--hex-bw, 8px) * 2);
+  height: calc(100% - var(--hex-bw, 8px) * 2);
+  overflow: hidden;
+  background: #ffffff;
+  position: relative;
+}
+
+.hex-placeholder {
+  width: 100%;
+  height: 100%;
+  background: #ffffff;
+}
+
+/* Type badge — shape varies by larva type */
+.type-badge {
+  z-index: 4;
+  border-style: solid;
+  border-color: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+}
+
+.type-badge--income {
+  border-radius: 50%;
+}
+
+.type-badge--passive {
+  border-radius: 18%;
+}
+
+.type-badge--instant {
+  border-radius: 0;
+}
+
+.type-badge-icon {
+  display: block;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.type-badge--instant .type-badge-icon {
+  /* Keep the larva icon upright inside the diamond */
+  transform: rotate(-45deg);
+}
+
+/* Effect / flavor */
+.effect-text {
+  color: #111;
+  z-index: 3;
+  box-sizing: border-box;
+}
+
+.effect-inner {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: normal;
+  box-sizing: border-box;
+}
+
+.fit-text-content {
+  width: 100%;
+  min-width: 0;
+}
+
+.wrap-glue {
+  white-space: nowrap;
+}
+
+.flavor-text {
+  text-align: center;
+  font-style: italic;
+  z-index: 3;
+  white-space: pre-wrap;
+  box-sizing: border-box;
+}
+
+.flavor-placeholder {
+  opacity: 0.45;
+  font-style: italic;
+  letter-spacing: 0.02em;
+}
+
+.meta-text {
+  z-index: 7;
+  white-space: nowrap;
+  line-height: 1.2;
+  box-sizing: border-box;
+  pointer-events: auto;
+}
+
+.inline-icon {
+  height: 1em;
+  width: 1em;
+  max-height: 1em;
+  max-width: 1em;
+  vertical-align: -0.12em;
+  display: inline-block;
+  object-fit: contain;
+  margin: 0 0.05em;
+}

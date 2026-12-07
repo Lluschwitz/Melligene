@@ -1,0 +1,11 @@
+Card ID,Name,Effect,Image,Reprint?,Player Count (Blank is 2-4 players)
+1,Climb the Ladder,"(Pay Honey every round for more and more VP) During Income Phase, you may place 1 Honey here. At end of game, gain 2/-3/0/3/7/11/16/21/26 VP for 0/1/2/3/4/5/6/7/8 Honey here.",investment.png,,
+2,Backup Plan,(Pay Honey whenever for 1 VP each) You may add 1 or more Honey here after taking an action. Gain 1VP at end of game for each Honey (max 10).,investment.png,,
+3,Who needs Honey,"(You may mine for VP instead of resources) During a mining action, you may trade 3 resources you mine directly from the board (this does not include bonuses from cards or roles) for 4VP as many times as you want.",investment.png,,
+4,Limited Time Offer,Gain 2VP. Return this card where you obtained it.,investment.png,,
+5,Betting on Meeples,Gain 1VP for every meeple you have more than 1.,investment.png,,
+6,Betting on Cards,Gain 1VP for every 4 cards you have played.,investment.png,,
+7,A Very Tall Tree,Gain 1VP per non tier 1 Worker Bee (including retirees),investment.png,,
+8,Planning ahead,"(Gain Honey later) Keep this card until an opponent retires a Worker Bee, then return it for 3 Honey",investment.png,,
+9,I need Bees,Pay 4 Honey. Gain 2 Worker Bees,investment.png,,
+10,Bee Gym,(Upgrading Worker Bees) Keep this card. Every round you can use a meeple here to spend 1 Honey and upgrade a Worker Bee.,investment.png,,

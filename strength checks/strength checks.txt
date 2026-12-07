@@ -1,0 +1,83 @@
+LINK=1gGV1za5x7z5gHSS-H3wuz6lzDPnlsy1OMjGMZSeejc4!Strength Checks
+
+; Settings
+UNIT = INCH
+PAGE = 8.5, 11, PORTRAIT
+BORDER = RECTANGLE, #000000, 0.1
+MARGINS = 0.5, 0.5, 0.1, 0.1
+CARDSIZE = 2.5, 3.5
+DPI = 300
+
+; Icons
+HTMLIMAGE = , Beekeepers, ../Beekeeper.png, 0.25, 0.25, P
+HTMLIMAGE = , Beekeeper, ../Beekeeper.png, 0.25, 0.25, P
+HTMLIMAGE = , (Pots o' Honey), ../Honey Pot.png, 0.25, 0.25, P
+HTMLIMAGE = , (Pot o' Honey), ../Honey Pot.png, 0.25, 0.25, P
+HTMLIMAGE = , (Honey), ../Honey.png, 0.25, 0.25, P
+HTMLIMAGE = , (Bounties), ../Bounty.png, 0.25, 0.25, P
+HTMLIMAGE = , (Bounty), ../Bounty.png, 0.25, 0.25, P
+HTMLIMAGE = , Swarm, ../Swarm.png, 0.25, 0.25, P
+HTMLIMAGE = , Queen Bee, ../Queen Bee.png, 0.25, 0.25, P
+HTMLIMAGE = , (Bees), ../Bee.png, 0.25, 0.25, P
+HTMLIMAGE = , (Bee), ../Bee.png, 0.25, 0.25, P
+HTMLIMAGE = , Starvation Tokens, ../Starvation Token.png, 0.25, 0.25, P
+HTMLIMAGE = , Starvation Token, ../Starvation Token.png, 0.25, 0.25, P
+HTMLIMAGE = , Milestones, ../Milestone.png, 0.25, 0.25, P
+HTMLIMAGE = , Milestone, ../Milestone.png, 0.25, 0.25, P
+HTMLIMAGE = , Strength Check, ../Strength Check.png, 0.25, 0.25, P
+HTMLIMAGE = , Side Project, ../Side Project.png, 0.25, 0.25, P
+HTMLIMAGE = , Royal Jelly, ../Royal Jelly.png, 0.25, 0.25, P
+HTMLIMAGE = , (First in Turn Order), ../first_in_turn_order.png, 0.25, 0.25, P
+HTMLIMAGE = , Last in Turn Order, ../last_in_turn_order.png, 0.25, 0.25, P
+HTMLIMAGE = , (Larvae), ../Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Larva), ../Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Instant Larvae), ../Instant Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Instant Larva), ../Instant Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Passive Larvae), ../Passive Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Passive Larva), ../Passive Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Income Larvae), ../Income Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Income Larva), ../Income Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Grand Larvae), ../Grand Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Grand Larva), ../Grand Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Brood Nest), ../Brood Nest Icon.png, 0.25, 0.25, P
+HTMLIMAGE = , Recycle, ../recycle icon.png, 0.25, 0.25, P
+HTMLIMAGE = , (Discount), ../discount icon.png, 0.25, 0.25, P
+HTMLIMAGE = , (Bonus Hex), ../Bonus Hex icon.png, 0.25, 0.25, P
+HTMLIMAGE = , (Bonus Hexes), ../Bonus Hex icon.png, 0.25, 0.25, P
+
+
+VISUAL=GPS, 28, 40
+;Font(snap)(size)
+FONT=Comfortaa,15,BU,#000000
+;Text(snap)(size)
+TEXT="1-{(NAME)}",[NAME],{400/28}%,2.5%,{2000/28}%,22.5%,CENTER,WWCENTER
+;Font(snap)(size)
+FONT=Comfortaa,16,,#00000000
+;HTMLFont(snap)(size)
+HTMLFONT=FontName,Comfortaa,15,,#000000,CENTER
+;HTMLText(snap)(size)
+HTMLTEXT="1-{(EFFECT)}",[EFFECT],{200/28}%,27.5%,{2400/28}%,62.5%,#FFFFFF,0,,100,FontName
+;[IMAGE]IMAGE(snap)
+IMAGE=,"../Strength Check.png",{2300/28}%,2.5%,{72/5}%,{9143/889}%
+;Font(snap)(size)
+FONT=Comfortaa,7,I,#707070
+;Text(snap)(size)
+TEXT="1-{(CARD ID)}",[CARD ID],{2400/28}%,92.5%,{300/28}%,7.5%,CENTER,WWCENTER
+;Text(snap)(size)
+TEXT="1-{(Player Count)}",[Player Count],{100/28}%,92.5%,{1100/28}%,7.5%,LEFT,CENTER
+;Text(snap)(size)
+TEXT=,"Strength Check",{1200/28}%,92.5%,{1200/28}%,7.5%
+ENDVISUAL
+
+
+; Extract the current year, month, and day
+[year]  = INFO(Y)
+[month] = INFO(M)
+[day]   = INFO(A)
+
+; Combine them into desired format (e.g., YYYY_MM_DD)
+[current_date] = [year]_[month]_[day]
+
+; Call the DISPLAY command with your dynamic variable
+DISPLAY = "side_projects_tts_sheet_1_[current_date].png", 1, 20, 10
+

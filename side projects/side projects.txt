@@ -1,0 +1,86 @@
+LINK=1gGV1za5x7z5gHSS-H3wuz6lzDPnlsy1OMjGMZSeejc4!Grand Larvae
+
+; Settings
+UNIT = INCH
+PAGE = 8.5, 11, PORTRAIT
+BORDER = RECTANGLE, #000000, 0.1
+MARGINS = 0.5, 0.5, 0.1, 0.1
+CARDSIZE = 2.5, 3.5
+DPI = 300
+
+; Icons
+HTMLIMAGE = , Beekeepers, ../Beekeeper.png, 0.25, 0.25, P
+HTMLIMAGE = , Beekeeper, ../Beekeeper.png, 0.25, 0.25, P
+HTMLIMAGE = , (Pots o' Honey), ../Honey Pot.png, 0.25, 0.25, P
+HTMLIMAGE = , (Pot o' Honey), ../Honey Pot.png, 0.25, 0.25, P
+HTMLIMAGE = , (Honey), ../Honey.png, 0.25, 0.25, P
+HTMLIMAGE = , (Bounties), ../Bounty.png, 0.25, 0.25, P
+HTMLIMAGE = , (Bounty), ../Bounty.png, 0.25, 0.25, P
+HTMLIMAGE = , Swarm, ../Swarm.png, 0.25, 0.25, P
+HTMLIMAGE = , Queen Bee, ../Queen Bee.png, 0.25, 0.25, P
+HTMLIMAGE = , (Bees), ../Bee.png, 0.25, 0.25, P
+HTMLIMAGE = , (Bee), ../Bee.png, 0.25, 0.25, P
+HTMLIMAGE = , Starvation Tokens, ../Starvation Token.png, 0.25, 0.25, P
+HTMLIMAGE = , Starvation Token, ../Starvation Token.png, 0.25, 0.25, P
+HTMLIMAGE = , Milestones, ../Milestone.png, 0.25, 0.25, P
+HTMLIMAGE = , Milestone, ../Milestone.png, 0.25, 0.25, P
+HTMLIMAGE = , Strength Check, ../Strength Check.png, 0.25, 0.25, P
+HTMLIMAGE = , Side Project, ../Side Project.png, 0.25, 0.25, P
+HTMLIMAGE = , Royal Jelly, ../Royal Jelly.png, 0.25, 0.25, P
+HTMLIMAGE = , (First in Turn Order), ../first_in_turn_order.png, 0.25, 0.25, P
+HTMLIMAGE = , Last in Turn Order, ../last_in_turn_order.png, 0.25, 0.25, P
+HTMLIMAGE = , (Larvae), ../Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Larva), ../Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Instant Larvae), ../Instant Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Instant Larva), ../Instant Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Passive Larvae), ../Passive Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Passive Larva), ../Passive Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Income Larvae), ../Income Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Income Larva), ../Income Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Grand Larvae), ../Grand Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Grand Larva), ../Grand Larva.png, 0.25, 0.25, P
+HTMLIMAGE = , (Brood Nest), ../Brood Nest Icon.png, 0.25, 0.25, P
+HTMLIMAGE = , Recycle, ../recycle icon.png, 0.25, 0.25, P
+HTMLIMAGE = , (Discount), ../discount icon.png, 0.25, 0.25, P
+HTMLIMAGE = , (Bonus Hex), ../Bonus Hex icon.png, 0.25, 0.25, P
+HTMLIMAGE = , (Bonus Hexes), ../Bonus Hex icon.png, 0.25, 0.25, P
+
+
+VISUAL=GPS, 28, 40
+;RECTANGLE=,{14/5}%,{136/7}%,{59943/635}%,{2044/127}%,#D3D3D3
+;Rectangle(snap)(size)
+;RECTANGLE=,{100/28}%,20%,{2600/28}%,15%,#FFFFFF
+;HTMLFont(snap)(size)
+HTMLFONT=FontName,Comfortaa,16,,#000000,CENTER
+;Image(snap)(size)
+IMAGE="1-{(Image)}",[Image],{1000/28}%,2.5%,{800/28}%,17.5%
+;HTMLText(snap)(size)
+HTMLTEXT="1-{(EFFECT)}",[EFFECT],{200/28}%,37.5%,{2400/28}%,60%,#FFFFFF,0,,100,FontName
+;HTMLFont(snap)(size)
+HTMLFONT=FontName,Comfortaa,14,,#000000,LEFT
+;Text(snap)(size)
+HTMLTEXT="1-{(Cost)}",[Cost],{100/28}%,20%,{800/28}%,7.5%,#FFFFFF,0,,100,FontName
+;Text (Royal Jelly was already correct)(snap)(size)
+HTMLTEXT="1-{(Royal Jelly)}",[Royal Jelly],{100/28}%,87.5%,{2400/28}%,10%,#FFFFFF,0,,100,FontName
+;Font(snap)(size)
+FONT=Comfortaa,7,I,#707070
+;Text(snap)(size)
+TEXT="1-{(Card ID)}",[Card ID],{2500/28}%,92.5%,{200/28}%,7.5%,LEFT,WWCENTER
+;REQUIREMENTS(snap)(size)
+HTMLTEXT="1-{(REQUIREMENT ICONS)}",[REQUIREMENT ICONS],{100/28}%,27.5%,{2600/28}%,7.5%,#FFFFFF,0,,100,FontName
+;Text(snap)(size)
+TEXT=,"Grand Larva",{1300/28}%,92.5%,{1000/28}%,7.5%
+ENDVISUAL
+
+
+; Extract the current year, month, and day
+[year]  = INFO(Y)
+[month] = INFO(M)
+[day]   = INFO(A)
+
+; Combine them into desired format (e.g., YYYY_MM_DD)
+[current_date] = [year]_[month]_[day]
+
+; Call the DISPLAY command with your dynamic variable
+DISPLAY = "side_projects_tts_sheet_1_[current_date].png", 1, 40, 10
+

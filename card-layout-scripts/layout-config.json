@@ -1,0 +1,286 @@
+{
+  "iconsDir": "../",
+  "canvas": {
+    "width": 750,
+    "height": 1050,
+    "borderRadius": 28,
+    "borderWidth": 8
+  },
+  "pattern": {
+    "size": 25,
+    "spacing": 50,
+    "thickness": 4,
+    "mode": "checkerboard"
+  },
+  "themes": {
+    "Instant": {
+      "primary": "#FFD666",
+      "background": "#FFF5D6",
+      "patternOpacity": 0.05
+    },
+    "Passive": {
+      "primary": "#7AA7F7",
+      "background": "#DCE8FC",
+      "patternOpacity": 0.05
+    },
+    "Income": {
+      "primary": "#E66A6A",
+      "background": "#F9DADA",
+      "patternOpacity": 0.05
+    }
+  },
+  "layerOrder": [
+    "hexagon",
+    "effect",
+    "flavor",
+    "requirement",
+    "cost",
+    "royalJelly",
+    "pennant1",
+    "pennant2",
+    "typeBadge",
+    "name",
+    "playerCount",
+    "cardId"
+  ],
+  "requirement": {
+    "x": 0,
+    "y": 5,
+    "width": 160,
+    "height": 85,
+    "rotation": 0,
+    "fitWidth": true,
+    "fitText": false,
+    "alignX": "center",
+    "alignY": "middle",
+    "padding": 10,
+    "fontSize": 52,
+    "fontWeight": 500,
+    "borderWidth": 8,
+    "iconEm": 1,
+    "dropShadow": {
+      "enabled": false,
+      "color": "#000000",
+      "opacity": 0.35,
+      "angle": 135,
+      "distance": 2,
+      "blur": 0
+    }
+  },
+  "cost": {
+    "x": 0,
+    "y": 96,
+    "width": 120,
+    "height": 120,
+    "rotation": 0,
+    "fitWidth": true,
+    "fitText": false,
+    "alignX": "center",
+    "alignY": "middle",
+    "padding": 10,
+    "fontSize": 80,
+    "fontWeight": 500,
+    "borderWidth": 8,
+    "iconEm": 1,
+    "dropShadow": {
+      "enabled": false,
+      "color": "#000000",
+      "opacity": 0.35,
+      "angle": 135,
+      "distance": 2,
+      "blur": 0
+    }
+  },
+  "name": {
+    "x": 0,
+    "y": 600,
+    "width": 420,
+    "height": 100,
+    "rotation": 0,
+    "fitWidth": true,
+    "fitText": false,
+    "alignX": "center",
+    "alignY": "middle",
+    "fontSize": 50,
+    "fontWeight": 800,
+    "paddingX": 28,
+    "paddingY": 10,
+    "borderWidth": 8,
+    "iconEm": 1,
+    "dropShadow": {
+      "enabled": false,
+      "color": "#000000",
+      "opacity": 0.35,
+      "angle": 135,
+      "distance": 2,
+      "blur": 0
+    }
+  },
+  "royalJelly": {
+    "x": 0,
+    "y": 495,
+    "width": 140,
+    "height": 120,
+    "rotation": 0,
+    "fitWidth": true,
+    "fitText": false,
+    "alignX": "center",
+    "alignY": "middle",
+    "fontSize": 80,
+    "fontWeight": 500,
+    "paddingX": 16,
+    "paddingY": 6,
+    "borderWidth": 8,
+    "iconEm": 1,
+    "dropShadow": {
+      "enabled": false,
+      "color": "#000000",
+      "opacity": 0.35,
+      "angle": 135,
+      "distance": 2,
+      "blur": 0
+    }
+  },
+  "pennant1": {
+    "x": 440,
+    "y": 0,
+    "width": 130,
+    "height": 175,
+    "rotation": 0,
+    "borderWidth": 8,
+    "iconSize": 125,
+    "iconOffsetX": 0,
+    "iconOffsetY": 5,
+    "iconAlignX": "center",
+    "iconAlignY": "middle",
+    "fitWidth": false
+  },
+  "pennant2": {
+    "x": 590,
+    "y": 0,
+    "width": 130,
+    "height": 175,
+    "rotation": 0,
+    "borderWidth": 8,
+    "iconSize": 125,
+    "iconOffsetX": 0,
+    "iconOffsetY": 5,
+    "iconAlignX": "center",
+    "iconAlignY": "middle",
+    "fitWidth": false
+  },
+  "hexagon": {
+    "x": 0,
+    "y": 10,
+    "width": 750,
+    "height": 650,
+    "rotation": 90,
+    "borderWidth": 16
+  },
+  "typeBadge": {
+    "x": 0,
+    "y": 495,
+    "width": 116,
+    "height": 116,
+    "size": 116,
+    "rotation": 0,
+    "borderWidth": 8,
+    "iconScale": 0.75,
+    "positionMode": "absolute"
+  },
+  "effect": {
+    "x": 0,
+    "y": 706,
+    "width": 720,
+    "height": 315,
+    "rotation": 0,
+    "fitWidth": false,
+    "fitText": true,
+    "alignX": "center",
+    "alignY": "middle",
+    "fontSize": 100,
+    "lineHeight": 1.35,
+    "fontWeight": 500,
+    "padding": 0,
+    "iconEm": 1,
+    "dropShadow": {
+      "enabled": false,
+      "color": "#000000",
+      "opacity": 0.25,
+      "angle": 45,
+      "distance": 2,
+      "blur": 5
+    }
+  },
+  "flavor": {
+    "x": 0,
+    "y": 1006,
+    "width": 636,
+    "height": 24,
+    "rotation": 0,
+    "fitWidth": false,
+    "fitText": false,
+    "alignX": "center",
+    "alignY": "middle",
+    "fontSize": 14,
+    "lineHeight": 1.3,
+    "color": "#424242",
+    "iconEm": 1,
+    "dropShadow": {
+      "enabled": true,
+      "color": "#000000",
+      "opacity": 0.25,
+      "angle": 45,
+      "distance": 2,
+      "blur": 5
+    }
+  },
+  "playerCount": {
+    "x": 16,
+    "y": 1010,
+    "width": 160,
+    "height": 28,
+    "rotation": 0,
+    "fitWidth": true,
+    "fitText": false,
+    "alignX": "left",
+    "alignY": "middle",
+    "fontSize": 13,
+    "fontWeight": 600,
+    "color": "#666666",
+    "dropShadow": {
+      "enabled": false,
+      "color": "#000000",
+      "opacity": 0.35,
+      "angle": 135,
+      "distance": 2,
+      "blur": 0
+    }
+  },
+  "cardId": {
+    "x": 16,
+    "y": 1010,
+    "width": 80,
+    "height": 28,
+    "rotation": 0,
+    "fitWidth": true,
+    "fitText": false,
+    "alignX": "right",
+    "alignY": "middle",
+    "fontSize": 13,
+    "fontWeight": 600,
+    "color": "#666666",
+    "dropShadow": {
+      "enabled": false,
+      "color": "#000000",
+      "opacity": 0.35,
+      "angle": 135,
+      "distance": 2,
+      "blur": 0
+    }
+  },
+  "playerCountBadge": {
+    "enabled": true,
+    "size": 42
+  }
+}

@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Export Render</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: transparent; }
+    body { font-family: 'Comfortaa', system-ui, sans-serif; }
+    #mount { display: inline-block; }
+    .card-root {
+      position: relative;
+      box-sizing: border-box;
+      overflow: hidden;
+      font-family: 'Comfortaa', system-ui, sans-serif;
+    }
+    .card-pattern { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+    .card-el { position: absolute; z-index: 2; }
+    .stat-box {
+      display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box;
+      border-style: solid; border-color: #000; border-left: none; border-radius: 0 14px 14px 0;
+      color: #111; white-space: nowrap; line-height: 1.1;
+    }
+    .name-pill {
+      display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+      border-radius: 999px; border-style: solid; border-color: #000;
+      color: #111; text-align: center; max-width: 100%; line-height: 1.15;
+    }
+    .rj-tab {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box;
+      border-style: solid; border-color: #000; border-left: none;
+      border-radius: 0 14px 14px 0; color: #111; line-height: 1.1; white-space: nowrap;
+    }
+    .pennant { position: relative; display: flex; align-items: flex-start; justify-content: center; flex-shrink: 0; }
+    .pennant-svg { display: block; position: absolute; inset: 0; pointer-events: none; }
+    .pennant-inner {
+      position: relative; z-index: 1; display: flex; align-items: center; justify-content: center;
+      width: 100%; height: 72%; padding-top: 6%; box-sizing: border-box; overflow: visible;
+    }
+    .pennant .tag-icon { object-fit: contain; max-width: none; max-height: none; }
+    .hex-outer {
+      width: 100%; height: 100%; background: #000;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hex-inner { overflow: hidden; background: #ffffff; position: relative; }
+    .hex-placeholder { width: 100%; height: 100%; background: #ffffff; }
+    .type-badge-icon { display: block; object-fit: contain; }
+    .type-badge {
+      border-style: solid; border-color: #000;
+      display: flex; align-items: center; justify-content: center; box-sizing: border-box;
+    }
+    .type-badge--income { border-radius: 50%; }
+    .type-badge--passive { border-radius: 18%; }
+    .type-badge--instant { border-radius: 0; }
+    .type-badge--instant .type-badge-icon { transform: rotate(-45deg); }
+    .effect-text { color: #111; box-sizing: border-box; display: flex; }
+    .effect-inner {
+      width: 100%; white-space: pre-wrap; word-wrap: break-word; overflow-wrap: break-word;
+      word-break: normal; box-sizing: border-box;
+    }
+    .flavor-text {
+      text-align: center; font-style: italic; white-space: pre-wrap; box-sizing: border-box;
+    }
+    .meta-text { white-space: nowrap; line-height: 1.2; box-sizing: border-box; }
+    .fit-text-content { width: 100%; min-width: 0; }
+    .wrap-glue { white-space: nowrap; }
+    .inline-icon {
+      height: 1em; width: 1em; max-height: 1em; max-width: 1em;
+      vertical-align: -0.12em; display: inline-block; object-fit: contain; margin: 0 0.05em;
+    }
+    #export-sheet {
+      display: grid;
+      background: #000;
+    }
+    #export-sheet .card-root { margin: 0; }
+  </style>
+</head>
+<body>
+  <div id="mount"></div>
+  <script>
+(function () {
+  const INLINE_TEXT_TOKENS = [
+    { token: 'Starvation Tokens', file: 'Starvation Token.png' },
+    { token: 'Starvation Token', file: 'Starvation Token.png' },
+    { token: '(Starvation Token)', file: 'Starvation Token.png' },
+    { token: "(Pots o' Honey)", file: 'Honey Pot.png' },
+    { token: "(Pot o' Honeys)", file: 'Honey Pot.png' },
+    { token: "(Pot o' Honey)", file: 'Honey Pot.png' },
+    { token: "Pots o' Honey", file: 'Honey Pot.png' },
+    { token: "Pot o' Honeys", file: 'Honey Pot.png' },
+    { token: "Pot o' Honey", file: 'Honey Pot.png' },
+    { token: 'HoneyPots', file: 'Honey Pot.png' },
+    { token: 'HoneyPot', file: 'Honey Pot.png' },
+    { token: 'Honey Pots', file: 'Honey Pot.png' },
+    { token: 'Honey Pot', file: 'Honey Pot.png' },
+    { token: '(Bonus Hexes)', file: 'Bonus Hex icon.png' },
+    { token: '(Bonus Hex)', file: 'Bonus Hex icon.png' },
+    { token: 'Bonus Hexes', file: 'Bonus Hex icon.png' },
+    { token: 'Bonus Hex', file: 'Bonus Hex icon.png' },
+    { token: '(Brood Nest)', file: 'Brood Nest Icon.png' },
+    { token: 'Brood Nest', file: 'Brood Nest Icon.png' },
+    { token: '(Final Feast)', file: 'Final Feast icon.png' },
+    { token: 'Final Feast', file: 'Final Feast icon.png' },
+    { token: '(Queen Bee)', file: 'Queen Bee.png' },
+    { token: 'Queen Bee', file: 'Queen Bee.png' },
+    { token: '(Royal Jelly)', file: 'Royal Jelly.png' },
+    { token: 'Royal Jelly', file: 'Royal Jelly.png' },
+    { token: '(Income Larva)', file: 'Income Larva.png' },
+    { token: 'Income Larva', file: 'Income Larva.png' },
+    { token: '(Instant Larva)', file: 'Instant Larva.png' },
+    { token: 'Instant Larva', file: 'Instant Larva.png' },
+    { token: '(Passive Larva)', file: 'Passive Larva.png' },
+    { token: 'Passive Larva', file: 'Passive Larva.png' },
+    { token: 'Beekeepers', file: 'Beekeeper.png' },
+    { token: 'Beekeeper', file: 'Beekeeper.png' },
+    { token: '(Discount)', file: 'discount icon.png' },
+    { token: 'Discount', file: 'discount icon.png' },
+    { token: '(Bounty)', file: 'Bounty.png' },
+    { token: 'Bounty', file: 'Bounty.png' },
+    { token: '(Quest)', file: 'Quest.png' },
+    { token: 'Quests', file: 'Quest.png' },
+    { token: 'Quest', file: 'Quest.png' },
+    { token: '(Recycle)', file: 'recycle icon.png' },
+    { token: 'Recycle', file: 'recycle icon.png' },
+    { token: '(Role)', file: 'role.png' },
+    { token: 'Role', file: 'role.png' },
+    { token: '(Swarm)', file: 'Swarm.png' },
+    { token: 'Swarms', file: 'Swarm.png' },
+    { token: 'Swarm', file: 'Swarm.png' },
+    { token: '(Honey)', file: 'Honey.png' },
+    { token: 'Bees', file: 'Bee.png' },
+    { token: 'Bee', file: 'Bee.png' },
+    { token: '(Larva)', file: 'Larva.png' },
+  ].sort((a, b) => b.token.length - a.token.length);
+
+  const FIELD_TOKENS = INLINE_TEXT_TOKENS.concat([
+    { token: 'Starvation', file: 'Starvation Token.png' },
+  ]).sort((a, b) => b.token.length - a.token.length);
+
+  function iconUrl(filename) {
+    return '/icons/' + encodeURIComponent(filename);
+  }
+  function artUrl(filename) {
+    return '/art/' + encodeURIComponent(filename);
+  }
+  function esc(s) {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function inlineIconStyle(iconEm) {
+    var em = Math.max(0.4, Math.min(2, Number(iconEm) || 1));
+    return 'height:' + em + 'em;width:' + em + 'em;max-height:' + em + 'em;max-width:' + em +
+      'em;vertical-align:-0.12em;display:inline-block;object-fit:contain;margin:0 0.05em';
+  }
+
+  var NO_LINE_START = {
+    '.': 1, ',': 1, ';': 1, ':': 1, '!': 1, '?': 1, '…': 1, '%': 1,
+    ')': 1, ']': 1, '}': 1, "'": 1, '"': 1, '’': 1, '”': 1, '»': 1
+  };
+
+  function prepareWrapText(text) {
+    var s = String(text);
+    var out = '';
+    for (var i = 0; i < s.length; i++) {
+      var ch = s[i];
+      var prev = out.length ? out.charAt(out.length - 1) : '';
+      if (ch === ' ' && i + 1 < s.length && NO_LINE_START[s.charAt(i + 1)]) {
+        out += '\u00A0';
+        continue;
+      }
+      if (NO_LINE_START[ch] && prev && prev !== ' ' && prev !== '\u00A0' && prev !== '\u2060') {
+        out += '\u2060' + ch;
+        continue;
+      }
+      out += ch;
+    }
+    return out;
+  }
+
+  function takeLeadingNoLineStart(str) {
+    var i = 0;
+    while (i < str.length && NO_LINE_START[str.charAt(i)]) i++;
+    return i ? str.slice(0, i) : '';
+  }
+
+  function renderTokenHtml(text, tokens, iconEm) {
+    if (!text) return '';
+    var style = inlineIconStyle(iconEm);
+    var pattern = tokens.map(t => t.token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    var re = new RegExp('(' + pattern + ')', 'g');
+    var lookup = Object.fromEntries(tokens.map(t => [t.token, t.file]));
+    var parts = String(text).split(re).filter(function (p) { return p !== ''; });
+    var html = '';
+    for (var i = 0; i < parts.length; i++) {
+      var part = parts[i];
+      var file = lookup[part];
+      if (file) {
+        var trail = '';
+        if (i + 1 < parts.length && !lookup[parts[i + 1]]) {
+          trail = takeLeadingNoLineStart(parts[i + 1]);
+          if (trail) parts[i + 1] = parts[i + 1].slice(trail.length);
+        }
+        html += '<span class="wrap-glue" style="white-space:nowrap">' +
+          '<img class="inline-icon" src="' + iconUrl(file) + '" alt="' + esc(part) +
+          '" style="' + style + '" />' + esc(prepareWrapText(trail)) + '</span>';
+      } else {
+        html += esc(prepareWrapText(part));
+      }
+    }
+    return html;
+  }
+
+  function fitAlignStyle(el) {
+    if (!el || !el.fitText) return '';
+    var jc = el.alignY === 'top' ? 'flex-start' : el.alignY === 'bottom' ? 'flex-end' : 'center';
+    return 'display:flex;flex-direction:column;justify-content:' + jc +
+      ';align-items:stretch;overflow:hidden;';
+  }
+
+  function fitContentWrap(el, innerHtml) {
+    if (!el || !el.fitText) return innerHtml;
+    var ta = el.alignX === 'left' ? 'left' : el.alignX === 'right' ? 'right' : 'center';
+    return '<div class="fit-text-content" style="width:100%;text-align:' + ta +
+      ';padding-block:0.06em;box-sizing:content-box;">' + innerHtml + '</div>';
+  }
+
+  function alignOrFit(el, fallbackAx, fallbackAy) {
+    if (el && el.fitText) return fitAlignStyle(el);
+    return alignFlex(fallbackAx != null ? fallbackAx : el.alignX, fallbackAy != null ? fallbackAy : el.alignY);
+  }
+
+  function renderEffectHtml(text, iconEm) {
+    return renderTokenHtml(text, INLINE_TEXT_TOKENS, iconEm);
+  }
+
+  function renderFieldHtml(text, iconEm) {
+    return renderTokenHtml(text, FIELD_TOKENS, iconEm);
+  }
+
+  function tagIconHtml(tag, size) {
+    if (!tag) return '';
+    const trimmed = String(tag).trim();
+    for (const { token, file } of FIELD_TOKENS) {
+      if (trimmed === token || trimmed.toLowerCase() === token.toLowerCase() || trimmed.includes(token)) {
+        return '<img class="tag-icon" src="' + iconUrl(file) + '" alt="' + esc(trimmed) +
+          '" style="width:' + size + 'px;height:' + size + 'px" />';
+      }
+    }
+    return '';
+  }
+
+  function alignFlex(ax, ay) {
+    var j = ax === 'left' ? 'flex-start' : ax === 'right' ? 'flex-end' : 'center';
+    var a = ay === 'top' ? 'flex-start' : ay === 'bottom' ? 'flex-end' : 'center';
+    return 'display:flex;justify-content:' + j + ';align-items:' + a + ';';
+  }
+
+  function shadowCssObj(ds) {
+    if (!ds || !ds.enabled) return 'none';
+    var angle = Number(ds.angle) || 0;
+    var dist = Number(ds.distance) || 0;
+    var blur = Number(ds.blur) || 0;
+    var opacity = Math.max(0, Math.min(1, Number(ds.opacity) != null ? Number(ds.opacity) : 0.35));
+    var rad = (angle * Math.PI) / 180;
+    var ox = Math.cos(rad) * dist;
+    var oy = Math.sin(rad) * dist;
+    var hex = String(ds.color || '#000000').replace('#', '');
+    if (hex.length === 3) hex = hex.split('').map(function (c) { return c + c; }).join('');
+    var n = parseInt(hex, 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return ox.toFixed(2) + 'px ' + oy.toFixed(2) + 'px ' + blur + 'px rgba(' + r + ',' + g + ',' + b + ',' + opacity + ')';
+  }
+
+  function layerZ(layout, id) {
+    var order = (layout.layerOrder && layout.layerOrder.length) ? layout.layerOrder : [];
+    var idx = order.indexOf(id);
+    return idx >= 0 ? idx + 1 : 1;
+  }
+
+  function centeredStyle(el, rotate) {
+    var rot = rotate === false ? 0 : (el.rotation || 0);
+    var fit = !!el.fitWidth;
+    var t = 'translateX(calc(-50% + ' + (el.x || 0) + 'px))' + (rot ? ' rotate(' + rot + 'deg)' : '');
+    return 'top:' + el.y + 'px;left:50%;width:' + (fit ? 'max-content' : el.width + 'px') +
+      ';height:' + el.height + 'px;transform:' + t + ';transform-origin:center center;';
+  }
+
+  function cornerStyle(el) {
+    var rot = el.rotation || 0;
+    var fit = !!el.fitWidth && !el.fitText;
+    return 'top:' + el.y + 'px;left:' + el.x + 'px;width:' + (fit ? 'max-content' : el.width + 'px') +
+      ';height:' + el.height + 'px;' + (rot ? 'transform:rotate(' + rot + 'deg);transform-origin:center center;' : '');
+  }
+
+  function centeredStyleFit(el, rotate) {
+    var copy = Object.assign({}, el, { fitWidth: !!el.fitWidth && !el.fitText });
+    return centeredStyle(copy, rotate);
+  }
+
+  function crosshatch(opacity, opts) {
+    opts = opts || {};
+    const o = Math.max(0, Math.min(1, opacity == null ? 0.18 : opacity));
+    const spacing = Math.max(8, Number(opts.spacing) || 28);
+    const size = Math.max(4, Number(opts.size) || 12);
+    const half = size / 2;
+    const thick = Math.max(0.5, Number(opts.thickness) || 1.4);
+    const t = thick / 2;
+    const mode = (opts.mode === 'grid' || opts.mode === 'checkerboard') ? opts.mode : 'brick';
+    function plus(cx, cy) {
+      var top = cy - half, bot = cy + half, left = cx - half, right = cx + half;
+      return '<path d="M' + (cx - t) + ' ' + top + 'H' + (cx + t) + 'V' + (cy - t) + 'H' + right +
+        'V' + (cy + t) + 'H' + (cx + t) + 'V' + bot + 'H' + (cx - t) + 'V' + (cy + t) + 'H' + left +
+        'V' + (cy - t) + 'H' + (cx - t) + 'Z"/>';
+    }
+    var svg;
+    if (mode === 'grid') {
+      var c = spacing / 2;
+      svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + spacing + '" height="' + spacing +
+        '"><g fill="rgba(0,0,0,' + o + ')">' + plus(c, c) + '</g></svg>';
+    } else if (mode === 'checkerboard') {
+      var cw = spacing * 2;
+      var ch = spacing * 2;
+      var a0 = spacing / 2;
+      var a1 = spacing + spacing / 2;
+      svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + cw + '" height="' + ch +
+        '"><g fill="rgba(0,0,0,' + o + ')">' + plus(a0, a0) + plus(a1, a1) + '</g></svg>';
+    } else {
+      var w = spacing * 2;
+      var h = spacing * 2;
+      var c0 = spacing / 2;
+      var c1 = spacing + spacing / 2;
+      var r1 = spacing + spacing / 2;
+      svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w + '" height="' + h +
+        '"><g fill="rgba(0,0,0,' + o + ')">' + plus(c0, c0) + plus(c1, c0) + plus(spacing, r1) +
+        plus(0, r1) + plus(w, r1) + '</g></svg>';
+    }
+    // Single quotes so this stays valid inside style="..."
+    return "url('data:image/svg+xml," + encodeURIComponent(svg) + "')";
+  }
+
+  function cornerStyleRight(el) {
+    var rot = el.rotation || 0;
+    var fit = !!el.fitWidth && !el.fitText;
+    return 'top:' + el.y + 'px;right:' + el.x + 'px;left:auto;width:' +
+      (fit ? 'max-content' : el.width + 'px') + ';height:' + el.height + 'px;' +
+      (rot ? 'transform:rotate(' + rot + 'deg);transform-origin:center center;' : '');
+  }
+
+  function fitAttr(el) {
+    if (!el || !el.fitText) return '';
+    return ' data-fit-text="1" data-fit-max="' + (el.fontSize || 16) + '"';
+  }
+
+  function getInkBounds(content) {
+    var top = Infinity, bottom = -Infinity, left = Infinity, right = -Infinity;
+    function add(r) {
+      if (!r || (r.width <= 0 && r.height <= 0)) return;
+      top = Math.min(top, r.top);
+      bottom = Math.max(bottom, r.bottom);
+      left = Math.min(left, r.left);
+      right = Math.max(right, r.right);
+    }
+    try {
+      var range = document.createRange();
+      range.selectNodeContents(content);
+      var rects = range.getClientRects();
+      for (var i = 0; i < rects.length; i++) add(rects[i]);
+    } catch (e) { /* ignore */ }
+    var media = content.querySelectorAll('img, svg');
+    for (var m = 0; m < media.length; m++) add(media[m].getBoundingClientRect());
+    if (top === Infinity) {
+      var r = content.getBoundingClientRect();
+      return { top: r.top, bottom: r.bottom, left: r.left, right: r.right };
+    }
+    return { top: top, bottom: bottom, left: left, right: right };
+  }
+
+  function elementScale(el) {
+    var er = el.getBoundingClientRect();
+    var lw = el.offsetWidth || el.clientWidth;
+    var lh = el.offsetHeight || el.clientHeight;
+    return {
+      sx: lw > 0 ? er.width / lw : 1,
+      sy: lh > 0 ? er.height / lh : 1
+    };
+  }
+
+  function contentFits(el, content) {
+    var cs = getComputedStyle(el);
+    var er = el.getBoundingClientRect();
+    var scale = elementScale(el);
+    var sx = scale.sx;
+    var sy = scale.sy;
+    // Borders/cushion are layout px; rects are transform-scaled — match spaces
+    var borderT = (parseFloat(cs.borderTopWidth) || 0) * sy;
+    var borderB = (parseFloat(cs.borderBottomWidth) || 0) * sy;
+    var borderL = (parseFloat(cs.borderLeftWidth) || 0) * sx;
+    var borderR = (parseFloat(cs.borderRightWidth) || 0) * sx;
+    var clipTop = er.top + borderT;
+    var clipBottom = er.bottom - borderB;
+    var clipH = clipBottom - clipTop;
+    var clipW = er.width - borderL - borderR;
+    if (clipH < 1 * sy || clipW < 1 * sx) return false;
+    if (content.scrollWidth > content.clientWidth + 1) return false;
+    var fs = parseFloat(cs.fontSize) || 16;
+    var cushion = Math.max(1.5, fs * 0.1) * sy;
+    var tolY = 0.5 * sy;
+    var tolX = 1 * sx;
+    var ink = getInkBounds(content);
+    if (ink.bottom - ink.top > clipH - cushion * 2 + tolY) return false;
+    // Width-only horizontally: absolute L/R edges are non-monotonic under wrap
+    if (ink.right - ink.left > clipW + tolX) return false;
+    // Vertical edges are stable because we measure with justifyContent:flex-start
+    return ink.top >= clipTop + cushion - tolY &&
+      ink.bottom <= clipBottom - cushion + tolY;
+  }
+
+  function fitExportTexts(root) {
+    if (!root) return;
+    var nodes = root.querySelectorAll('[data-fit-text="1"]');
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var max = Number(el.getAttribute('data-fit-max')) || 16;
+      if (el.clientWidth < 2 || el.clientHeight < 2) continue;
+      var content = el.querySelector(':scope > .fit-text-content') || el;
+      var prevJC = el.style.justifyContent;
+      var prevOverflow = el.style.overflow;
+      el.style.justifyContent = 'flex-start';
+      el.style.overflow = 'hidden';
+      // Descend from max — wrap changes make fit non-monotonic (binary under-fits)
+      var size = max;
+      el.style.fontSize = size + 'px';
+      if (!contentFits(el, content)) {
+        var found = false;
+        for (var s = Math.floor(max) - 1; s >= 4; s--) {
+          el.style.fontSize = s + 'px';
+          if (contentFits(el, content)) { size = s; found = true; break; }
+        }
+        if (!found) {
+          size = 4;
+        } else {
+          while (size + 0.25 <= max) {
+            var trial = Math.round((size + 0.25) * 100) / 100;
+            el.style.fontSize = trial + 'px';
+            if (!contentFits(el, content)) break;
+            size = trial;
+          }
+        }
+      }
+      el.style.fontSize = Math.max(4, size) + 'px';
+      el.style.overflow = prevOverflow || 'hidden';
+      el.style.justifyContent = prevJC;
+    }
+  }
+
+  function hexClipPath(rotation) {
+    var r = ((Number(rotation) % 180) + 180) % 180;
+    if (r >= 45 && r < 135) {
+      return 'polygon(25% 0%, 75% 0%, 100% 50%, 75% 100%, 25% 100%, 0% 50%)';
+    }
+    return 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)';
+  }
+
+  function typeEmblem(type) {
+    if (type === 'Instant') return 'Instant Larva.png';
+    if (type === 'Passive') return 'Passive Larva.png';
+    if (type === 'Income') return 'Income Larva.png';
+    return null;
+  }
+
+  function typeBadgeHtml(type, size) {
+    var file = typeEmblem(type);
+    if (!file) return '';
+    return '<img class="type-badge-icon" src="' + iconUrl(file) + '" alt="' + esc(type) +
+      '" style="width:' + size + 'px;height:' + size + 'px" />';
+  }
+
+  function pennantPath(w, h) {
+    var tipY = h * 0.78;
+    return 'M 0 0 L ' + w + ' 0 L ' + w + ' ' + tipY + ' L ' + (w / 2) + ' ' + h + ' L 0 ' + tipY + ' Z';
+  }
+
+  function pennantHtml(el, fill, iconHtml) {
+    var bw = Math.max(1, el.borderWidth || 4);
+    var width = el.width, height = el.height;
+    var ax = el.iconAlignX || 'center';
+    var ay = el.iconAlignY || 'middle';
+    var ox = el.iconOffsetX || 0;
+    var oy = el.iconOffsetY || 0;
+    var inner = alignFlex(ax, ay) + (ox || oy ? 'transform:translate(' + ox + 'px,' + oy + 'px);' : '');
+    return '<div class="pennant" style="width:' + width + 'px;height:' + height + 'px">' +
+      '<svg class="pennant-svg" width="' + width + '" height="' + height +
+      '" viewBox="0 0 ' + width + ' ' + height + '" overflow="visible">' +
+      '<path d="' + pennantPath(width, height) + '" fill="' + fill +
+      '" stroke="#000" stroke-width="' + (bw * 2) +
+      '" stroke-linejoin="round" paint-order="stroke fill"/></svg>' +
+      '<div class="pennant-inner" style="' + inner + '">' + iconHtml + '</div></div>';
+  }
+
+  function displayName(card) {
+    const n = (card.name || '').trim();
+    if (n) return n;
+    if (card.id) return 'Larva #' + card.id;
+    return 'Untitled';
+  }
+
+  function buildCardHtml(card, layout, scaleX, scaleY) {
+    const type = card.type || 'Instant';
+    const theme = (layout.themes && layout.themes[type]) || layout.themes.Instant || {
+      primary: '#FFD666', background: '#FFF5D6', patternOpacity: 0.18
+    };
+    const cw = layout.canvas.width;
+    const ch = layout.canvas.height;
+    const reqEl = layout.requirement || {};
+    const costEl = layout.cost || {};
+    const nameEl = layout.name || {};
+    const rjEl = layout.royalJelly || {};
+    const p1 = layout.pennant1 || {};
+    const p2 = layout.pennant2 || {};
+    const hex = layout.hexagon || {};
+    const tb = layout.typeBadge || {};
+    const ef = layout.effect || {};
+    const fl = layout.flavor || {};
+    const pcEl = layout.playerCount || {};
+    const idEl = layout.cardId || {};
+    const pattern = layout.pattern || {};
+
+    const req = (card.requirementIcons || '').trim();
+    const cost = (card.cost || '').trim();
+    const rj = (card.royalJelly || '').trim();
+    const tags = [card.tag1, card.tag2].map(t => (t || '').trim()).filter(Boolean);
+    const tagLeft = tags.length >= 2 ? tags[0] : null;
+    const tagRight = tags.length >= 2 ? tags[1] : (tags[0] || null);
+    const playerCountText = String(card.playerCount || '').trim();
+    const cardIdText = card.id != null && String(card.id).trim() !== '' ? String(card.id).trim() : '';
+    const badgeSize = tb.size || tb.width || 110;
+    const badgeTop = tb.y || 0;
+    const sx = scaleX == null ? 1 : scaleX;
+    const sy = scaleY == null ? sx : scaleY;
+
+    let html = '';
+    html += '<div class="card-root" id="export-card" style="width:' + cw + 'px;height:' + ch +
+      'px;border-radius:' + layout.canvas.borderRadius + 'px;border:' + layout.canvas.borderWidth +
+      'px solid #000;background-color:' + theme.background +
+      ';transform:scale(' + sx + ',' + sy + ');transform-origin:top left;">';
+
+    html += '<div class="card-pattern" style="background-image:' + crosshatch(theme.patternOpacity, pattern) +
+      ';background-repeat:repeat;"></div>';
+
+    const hexBw = hex.borderWidth || 8;
+    const clip = hexClipPath(hex.rotation == null ? 90 : hex.rotation);
+    html += '<div class="card-el hexagon-wrap" style="' + centeredStyle(hex, false) +
+      'z-index:' + layerZ(layout, 'hexagon') + ';">';
+    html += '<div class="hex-outer" style="clip-path:' + clip + '">';
+    html += '<div class="hex-inner" style="clip-path:' + clip + ';width:calc(100% - ' + (hexBw * 2) +
+      'px);height:calc(100% - ' + (hexBw * 2) + 'px);">';
+    html += '<div class="hex-placeholder"></div>';
+    html += '</div></div></div>';
+
+    if (req) {
+      var reqPos = Object.assign({}, reqEl, { x: 0, fitWidth: reqEl.fitText ? false : reqEl.fitWidth });
+      html += '<div class="card-el" style="' + cornerStyle(reqPos) + 'z-index:' +
+        layerZ(layout, 'requirement') + ';text-shadow:' + shadowCssObj(reqEl.dropShadow) + ';">';
+      html += '<div class="stat-box"' + fitAttr(reqEl) + ' style="background:' + theme.primary +
+        ';border-width:' + (reqEl.borderWidth || 4) + 'px;padding:' + (reqEl.padding || 10) +
+        'px;font-size:' + (reqEl.fontSize || 22) + 'px;font-weight:' + (reqEl.fontWeight || 700) +
+        ';width:' + (reqEl.fitText || reqEl.fitWidth === false ? '100%' : 'max-content') +
+        ';height:100%;box-sizing:border-box;' + alignOrFit(reqEl) + '">' +
+        fitContentWrap(reqEl, renderFieldHtml(req, reqEl.iconEm)) + '</div></div>';
+    }
+    if (cost) {
+      var costPos = Object.assign({}, costEl, { x: 0, fitWidth: costEl.fitText ? false : costEl.fitWidth });
+      html += '<div class="card-el" style="' + cornerStyle(costPos) + 'z-index:' +
+        layerZ(layout, 'cost') + ';text-shadow:' + shadowCssObj(costEl.dropShadow) + ';">';
+      html += '<div class="stat-box"' + fitAttr(costEl) + ' style="background:' + theme.primary +
+        ';border-width:' + (costEl.borderWidth || 4) + 'px;padding:' + (costEl.padding || 10) +
+        'px;font-size:' + (costEl.fontSize || 22) + 'px;font-weight:' + (costEl.fontWeight || 700) +
+        ';width:' + (costEl.fitText || costEl.fitWidth === false ? '100%' : 'max-content') +
+        ';height:100%;box-sizing:border-box;' + alignOrFit(costEl) + '">' +
+        fitContentWrap(costEl, renderFieldHtml(cost, costEl.iconEm)) + '</div></div>';
+    }
+
+    html += '<div class="card-el" style="' + centeredStyleFit(nameEl) + 'z-index:' +
+      layerZ(layout, 'name') + ';">';
+    html += '<div class="name-pill"' + fitAttr(nameEl) + ' style="background:' + theme.primary +
+      ';border-width:' + (nameEl.borderWidth || 5) + 'px;padding:' + (nameEl.paddingY || 10) + 'px ' +
+      (nameEl.paddingX || 28) + 'px;font-size:' + (nameEl.fontSize || 28) + 'px;font-weight:' +
+      (nameEl.fontWeight || 700) + ';width:' + (nameEl.fitText || !nameEl.fitWidth ? '100%' : 'max-content') +
+      ';height:100%;box-sizing:border-box;text-shadow:' + shadowCssObj(nameEl.dropShadow) + ';' +
+      alignOrFit(nameEl) + '">' + fitContentWrap(nameEl, esc(displayName(card))) + '</div></div>';
+
+    if (rj) {
+      var rjPos = Object.assign({}, rjEl, { x: 0, fitWidth: rjEl.fitText ? false : rjEl.fitWidth });
+      html += '<div class="card-el" style="' + cornerStyle(rjPos) + 'z-index:' +
+        layerZ(layout, 'royalJelly') + ';">';
+      html += '<div class="rj-tab"' + fitAttr(rjEl) + ' style="background:' + theme.primary +
+        ';border-width:' + (rjEl.borderWidth || 3) + 'px;padding:' + (rjEl.paddingY || 6) + 'px ' +
+        (rjEl.paddingX || 16) + 'px;font-size:' + (rjEl.fontSize || 18) +
+        'px;font-weight:' + (rjEl.fontWeight || 700) + ';width:' +
+        (rjEl.fitText || rjEl.fitWidth === false ? '100%' : 'max-content') +
+        ';height:100%;box-sizing:border-box;text-shadow:' +
+        shadowCssObj(rjEl.dropShadow) + ';' + alignOrFit(rjEl) + '">' +
+        fitContentWrap(rjEl, renderFieldHtml(rj, rjEl.iconEm)) + '</div></div>';
+    }
+
+    if (tagLeft) {
+      html += '<div class="card-el" style="' + cornerStyle(p1) + 'z-index:' + layerZ(layout, 'pennant1') + ';">' +
+        pennantHtml(p1, theme.primary, tagIconHtml(tagLeft, p1.iconSize || 36)) + '</div>';
+    }
+    if (tagRight) {
+      html += '<div class="card-el" style="' + cornerStyle(p2) + 'z-index:' + layerZ(layout, 'pennant2') + ';">' +
+        pennantHtml(p2, theme.primary, tagIconHtml(tagRight, p2.iconSize || 36)) + '</div>';
+    }
+
+    var badgeShape = type === 'Instant' ? 'instant' : type === 'Passive' ? 'passive' : 'income';
+    var badgeRot = (tb.rotation || 0) + (type === 'Instant' ? 45 : 0);
+    html += '<div class="card-el type-badge type-badge--' + badgeShape + '" style="top:' + badgeTop +
+      'px;left:50%;width:' + badgeSize + 'px;height:' + badgeSize + 'px;background:' + theme.primary +
+      ';border-width:' + (tb.borderWidth || 5) + 'px;z-index:' + layerZ(layout, 'typeBadge') +
+      ';transform:translateX(calc(-50% + ' + (tb.x || 0) + 'px)) rotate(' + badgeRot +
+      'deg);transform-origin:center center;">' +
+      typeBadgeHtml(type, badgeSize * (tb.iconScale || 0.7)) + '</div>';
+
+    var efAlign = alignFlex(ef.alignX, ef.alignY);
+    var efTextAlign = ef.alignX === 'left' ? 'left' : ef.alignX === 'right' ? 'right' : 'center';
+    html += '<div class="card-el effect-text" style="' + centeredStyle(ef) + 'z-index:' +
+      layerZ(layout, 'effect') + ';' + (ef.fitText ? '' : efAlign) + '">';
+    html += '<div class="effect-inner"' + fitAttr(ef) + ' style="width:100%;height:100%;box-sizing:border-box;font-size:' +
+      (ef.fontSize || 20) + 'px;line-height:' + (ef.lineHeight || 1.35) + ';font-weight:' +
+      (ef.fontWeight || 500) + ';padding:' + (ef.padding != null ? ef.padding : 12) + 'px;text-shadow:' +
+      shadowCssObj(ef.dropShadow) + ';' + (ef.fitText ? fitAlignStyle(ef) : 'text-align:' + efTextAlign + ';') +
+      '">' + fitContentWrap(ef, renderEffectHtml(card.effect, ef.iconEm)) + '</div></div>';
+
+    if ((card.flavor || '').trim()) {
+      html += '<div class="card-el flavor-text"' + fitAttr(fl) + ' style="' + centeredStyle(fl) +
+        'z-index:' + layerZ(layout, 'flavor') + ';font-size:' + (fl.fontSize || 14) +
+        'px;line-height:' + (fl.lineHeight || 1.3) + ';color:' + (fl.color || '#666') +
+        ';text-shadow:' + shadowCssObj(fl.dropShadow) + ';box-sizing:border-box;' +
+        alignOrFit(fl) + '">' + fitContentWrap(fl, esc(card.flavor)) + '</div>';
+    }
+
+    if (playerCountText) {
+      var pcPos = Object.assign({}, pcEl, { fitWidth: pcEl.fitText ? false : pcEl.fitWidth });
+      html += '<div class="card-el meta-text"' + fitAttr(pcEl) + ' style="' + cornerStyle(pcPos) +
+        'z-index:' + layerZ(layout, 'playerCount') + ';font-size:' + (pcEl.fontSize || 13) +
+        'px;font-weight:' + (pcEl.fontWeight || 600) + ';color:' + (pcEl.color || '#666') +
+        ';text-shadow:' + shadowCssObj(pcEl.dropShadow) + ';box-sizing:border-box;' +
+        alignOrFit(pcEl, pcEl.alignX || 'left', pcEl.alignY) + '">' +
+        fitContentWrap(pcEl, esc(playerCountText)) + '</div>';
+    }
+    if (cardIdText) {
+      var idPos = Object.assign({}, idEl, { fitWidth: idEl.fitText ? false : idEl.fitWidth });
+      html += '<div class="card-el meta-text"' + fitAttr(idEl) + ' style="' + cornerStyleRight(idPos) +
+        'z-index:' + layerZ(layout, 'cardId') + ';font-size:' + (idEl.fontSize || 13) +
+        'px;font-weight:' + (idEl.fontWeight || 600) + ';color:' + (idEl.color || '#666') +
+        ';text-shadow:' + shadowCssObj(idEl.dropShadow) + ';box-sizing:border-box;' +
+        alignOrFit(idEl, idEl.alignX || 'right', idEl.alignY) + '">' +
+        fitContentWrap(idEl, esc(cardIdText)) + '</div>';
+    }
+
+    html += '</div>';
+    return html;
+  }
+
+  window.fitExportTexts = fitExportTexts;
+
+  window.renderExportCard = function (card, layout, w, h) {
+    const mount = document.getElementById('mount');
+    const cw = layout.canvas.width;
+    const ch = layout.canvas.height;
+    const sx = (w || cw) / cw;
+    const sy = (h || ch) / ch;
+    mount.innerHTML = buildCardHtml(card, layout, sx, sy);
+    // Wrapper so screenshot size matches requested w×h
+    const root = mount.querySelector('.card-root');
+    if (root && (sx !== 1 || sy !== 1)) {
+      const wrap = document.createElement('div');
+      wrap.id = 'export-card';
+      wrap.style.width = (w || cw) + 'px';
+      wrap.style.height = (h || ch) + 'px';
+      wrap.style.overflow = 'hidden';
+      root.removeAttribute('id');
+      mount.innerHTML = '';
+      mount.appendChild(wrap);
+      wrap.appendChild(root);
+    }
+    fitExportTexts(mount);
+  };
+
+  window.renderExportSheet = function (cards, layout, cardW, cardH, cols, rows) {
+    const mount = document.getElementById('mount');
+    const cw = layout.canvas.width;
+    const ch = layout.canvas.height;
+    const sx = cardW / cw;
+    const sy = cardH / ch;
+    const sheet = document.createElement('div');
+    sheet.id = 'export-sheet';
+    sheet.style.gridTemplateColumns = 'repeat(' + cols + ', ' + cardW + 'px)';
+    sheet.style.gridTemplateRows = 'repeat(' + rows + ', ' + cardH + 'px)';
+    sheet.style.width = (cols * cardW) + 'px';
+    sheet.style.height = (rows * cardH) + 'px';
+
+    const total = cols * rows;
+    for (let i = 0; i < total; i++) {
+      const cell = document.createElement('div');
+      cell.style.width = cardW + 'px';
+      cell.style.height = cardH + 'px';
+      cell.style.overflow = 'hidden';
+      cell.style.background = '#222';
+      if (cards[i]) {
+        cell.innerHTML = buildCardHtml(cards[i], layout, sx, sy);
+        const root = cell.querySelector('.card-root');
+        if (root) root.removeAttribute('id');
+      }
+      sheet.appendChild(cell);
+    }
+    mount.innerHTML = '';
+    mount.appendChild(sheet);
+    fitExportTexts(mount);
+  };
+})();
+  </script>
+</body>
+</html>
