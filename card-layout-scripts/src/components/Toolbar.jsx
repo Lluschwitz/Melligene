@@ -74,6 +74,11 @@ export function Toolbar({
             <option value="Instant">Instant</option>
             <option value="Passive">Passive</option>
             <option value="Income">Income</option>
+            <option value="Quest">Quest</option>
+            <option value="Bounty">Bounty</option>
+            <option value="Final Feast">Final Feast</option>
+            <option value="Role">Role</option>
+            <option value="Action">Action</option>
           </select>
         </label>
 
