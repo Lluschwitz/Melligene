@@ -200,6 +200,9 @@ export function Card({
     background: '#FFF5D6',
     patternOpacity: 0.18,
   };
+  const badgeVariant =
+    layout.themes?.[type]?.badgeVariant ||
+    (type === 'Instant' ? 'instant' : type === 'Passive' ? 'passive' : 'income');
 
   const cw = layout.canvas.width;
   const ch = layout.canvas.height;
@@ -468,9 +471,7 @@ export function Card({
       )}
 
       <div
-        className={`card-el type-badge type-badge--${
-          type === 'Instant' ? 'instant' : type === 'Passive' ? 'passive' : 'income'
-        } ${isSel('typeBadge') ? 'selected' : ''}`}
+        className={`card-el type-badge type-badge--${badgeVariant} ${isSel('typeBadge') ? 'selected' : ''}`}
         data-element="typeBadge"
         style={{
           top: tb.y || 0,
@@ -482,7 +483,7 @@ export function Card({
           zIndex: z('typeBadge'),
           // Instant = diamond (45° base); Passive = rounded rect; Income = circle
           transform: `translateX(calc(-50% + ${tb.x || 0}px)) rotate(${
-            (tb.rotation || 0) + (type === 'Instant' ? 45 : 0)
+            (tb.rotation || 0) + (badgeVariant === 'instant' ? 45 : 0)
           }deg)`,
           transformOrigin: 'center center',
         }}

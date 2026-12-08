@@ -179,6 +179,27 @@
   border-radius: 0;
 }
 
+/* Additional card-type badge shapes (used by badgeVariant in layout.themes) */
+.type-badge--quest {
+  border-radius: 14px;
+}
+
+.type-badge--role {
+  border-radius: 22%;
+}
+
+.type-badge--bounty {
+  border-radius: 10px 0 10px 0;
+}
+
+.type-badge--finalFeast {
+  border-radius: 0 22px 0 22px;
+}
+
+.type-badge--action {
+  border-radius: 18px;
+}
+
 .type-badge-icon {
   display: block;
   object-fit: contain;

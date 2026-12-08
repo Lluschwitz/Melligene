@@ -40,9 +40,21 @@ export const DEFAULT_LAYOUT = {
   canvas: { width: 750, height: 1050, borderRadius: 28, borderWidth: 8 },
   pattern: { ...DEFAULT_PATTERN },
   themes: {
-    Instant: { primary: '#FFD666', background: '#FFF5D6', patternOpacity: 0.18 },
-    Passive: { primary: '#7AA7F7', background: '#DCE8FC', patternOpacity: 0.18 },
-    Income: { primary: '#E66A6A', background: '#F9DADA', patternOpacity: 0.18 },
+    Instant: { primary: '#FFD666', background: '#FFF5D6', patternOpacity: 0.18, badgeVariant: 'instant' },
+    Passive: { primary: '#7AA7F7', background: '#DCE8FC', patternOpacity: 0.18, badgeVariant: 'passive' },
+    Income: { primary: '#E66A6A', background: '#F9DADA', patternOpacity: 0.18, badgeVariant: 'income' },
+
+    // Draft themes for other card tabs (normalized in sheetData.js)
+    Quest: { primary: '#F59E0B', background: '#FFF3D6', patternOpacity: 0.18, badgeVariant: 'quest' },
+    Role: { primary: '#2F855A', background: '#DFF7EA', patternOpacity: 0.18, badgeVariant: 'role' },
+    Bounty: { primary: '#DC2626', background: '#FDE1E1', patternOpacity: 0.18, badgeVariant: 'bounty' },
+    'Final Feast': {
+      primary: '#7C3AED',
+      background: '#EFE7FF',
+      patternOpacity: 0.18,
+      badgeVariant: 'finalFeast',
+    },
+    Action: { primary: '#0891B2', background: '#D9F6FB', patternOpacity: 0.18, badgeVariant: 'action' },
   },
   layerOrder: [...DEFAULT_LAYER_ORDER],
 

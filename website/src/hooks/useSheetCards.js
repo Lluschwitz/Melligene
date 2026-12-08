@@ -46,13 +46,18 @@ export function useSheetCards(tab) {
     ]).then(([csv, fetchedAt]) => {
       if (stale() || csvRef.current) return;
       csvRef.current = csv;
-      setState(s => ({ ...s, status: 'snapshot', cards: csvToCards(csv), snapshotAt: fetchedAt }));
+      setState(s => ({
+        ...s,
+        status: 'snapshot',
+        cards: csvToCards(csv, { tab }),
+        snapshotAt: fetchedAt,
+      }));
     });
 
     const live = fetchText(publicCsvUrl(undefined, tab), { timeout: LIVE_TIMEOUT_MS, cache: 'no-store' })
       .then(csv => {
         if (stale()) return;
-        const cards = csvToCards(csv);
+        const cards = csvToCards(csv, { tab });
         if (!cards.length) throw new Error('sheet returned no cards');
         const unchanged = csvRef.current === csv;
         csvRef.current = csv;

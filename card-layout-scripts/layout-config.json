@@ -16,17 +16,51 @@
     "Instant": {
       "primary": "#FFD666",
       "background": "#FFF5D6",
-      "patternOpacity": 0.05
+      "patternOpacity": 0.05,
+      "badgeVariant": "instant"
     },
     "Passive": {
       "primary": "#7AA7F7",
       "background": "#DCE8FC",
-      "patternOpacity": 0.05
+      "patternOpacity": 0.05,
+      "badgeVariant": "passive"
     },
     "Income": {
       "primary": "#E66A6A",
       "background": "#F9DADA",
-      "patternOpacity": 0.05
+      "patternOpacity": 0.05,
+      "badgeVariant": "income"
+    },
+
+    "Quest": {
+      "primary": "#F59E0B",
+      "background": "#FFF3D6",
+      "patternOpacity": 0.05,
+      "badgeVariant": "quest"
+    },
+    "Role": {
+      "primary": "#2F855A",
+      "background": "#DFF7EA",
+      "patternOpacity": 0.05,
+      "badgeVariant": "role"
+    },
+    "Bounty": {
+      "primary": "#DC2626",
+      "background": "#FDE1E1",
+      "patternOpacity": 0.05,
+      "badgeVariant": "bounty"
+    },
+    "Final Feast": {
+      "primary": "#7C3AED",
+      "background": "#EFE7FF",
+      "patternOpacity": 0.05,
+      "badgeVariant": "finalFeast"
+    },
+    "Action": {
+      "primary": "#0891B2",
+      "background": "#D9F6FB",
+      "patternOpacity": 0.05,
+      "badgeVariant": "action"
     }
   },
   "layerOrder": [

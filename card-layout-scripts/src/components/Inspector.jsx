@@ -560,7 +560,11 @@ export function Inspector({ layout, selectedId, onChange, onIconsDirChange, widt
             </div>
           );
         })()}
-        {['Instant', 'Passive', 'Income'].map(type => (
+        {(() => {
+          const base = ['Instant', 'Passive', 'Income'];
+          const extra = Object.keys(layout.themes || {}).filter(t => !base.includes(t));
+          const themeKeys = [...base.filter(t => layout.themes?.[t]), ...extra.sort()];
+          return themeKeys.map(type => (
           <div key={type} className="insp-theme">
             <h4>{type}</h4>
             <Color label="Primary" value={layout.themes[type].primary} onChange={v => patchTheme(type, 'primary', v)} />
@@ -578,7 +582,8 @@ export function Inspector({ layout, selectedId, onChange, onIconsDirChange, widt
               onChange={v => patchTheme(type, 'patternOpacity', v)}
             />
           </div>
-        ))}
+          ));
+        })()}
       </Section>
 
       <Section title="Directory & Icon Status" open={iconsOpen} onToggle={() => setIconsOpen(o => !o)}>

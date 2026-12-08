@@ -47,7 +47,7 @@ async function snapshotTabs() {
       const res = await fetch(publicCsvUrl(undefined, tab));
       if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
       const csv = await res.text();
-      const count = csvToCards(csv).length;
+      const count = csvToCards(csv, { tab }).length;
       if (!count) throw new Error('no cards parsed (is the sheet still shared "Anyone with the link"?)');
       fs.writeFileSync(out, csv, 'utf8');
       meta[tab] = { fetchedAt: new Date().toISOString(), count };

@@ -93,7 +93,7 @@ export function parseCached(tab = DEFAULT_TAB) {
   const csv = loadCachedCsv(tab);
   if (!csv) return null;
   const rows = parseCsv(csv);
-  const cards = rowsToCards(rows);
+  const cards = rowsToCards(rows, { tab });
   return { cards, count: cards.length, mode: 'cache', fromCache: true, tab };
 }
 
@@ -121,7 +121,7 @@ export async function syncSheet({ sheetId = DEFAULT_SHEET_ID, tab = DEFAULT_TAB 
   }
 
   const rows = parseCsv(csv);
-  const cards = rowsToCards(rows);
+  const cards = rowsToCards(rows, { tab });
   return { cards, count: cards.length, mode, fromCache, sheetId, tab };
 }
 

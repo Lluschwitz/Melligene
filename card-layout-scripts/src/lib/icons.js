@@ -178,6 +178,12 @@ export function typeEmblem(type) {
   if (t === 'Instant') return 'Instant Larva.png';
   if (t === 'Passive') return 'Passive Larva.png';
   if (t === 'Income') return 'Income Larva.png';
+  if (t === 'Quest') return 'Quest.png';
+  if (t === 'Role') return 'role.png';
+  if (t === 'Bounty') return 'Bounty.png';
+  if (t === 'Final Feast') return 'Final Feast icon.png';
+  // No dedicated action emblem in the icon set; leave empty for now.
+  // if (t === 'Action') return '...';
   return null;
 }
 
