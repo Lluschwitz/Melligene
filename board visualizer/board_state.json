@@ -1,0 +1,4197 @@
+{
+  "sectors": [
+    {
+      "id": 0,
+      "rotation": 0,
+      "macro_q": -2,
+      "macro_r": 0,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "rotation": 0,
+      "macro_q": -2,
+      "macro_r": 1,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            217,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_QUEST BONUS HEX",
+          "image": "QUEST BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "rotation": 0,
+      "macro_q": -2,
+      "macro_r": 2,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            217,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_QUEST BONUS HEX",
+          "image": "QUEST BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "rotation": 0,
+      "macro_q": -1,
+      "macro_r": -1,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            217,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_QUEST BONUS HEX",
+          "image": "QUEST BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            214,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_LARVA BONUS HEX",
+          "image": "LARVA BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "rotation": 0,
+      "macro_q": -1,
+      "macro_r": 0,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "rotation": 0,
+      "macro_q": -1,
+      "macro_r": 1,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            214,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_LARVA BONUS HEX",
+          "image": "LARVA BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "rotation": 0,
+      "macro_q": -1,
+      "macro_r": 2,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "rotation": 0,
+      "macro_q": 0,
+      "macro_r": -2,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            217,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_QUEST BONUS HEX",
+          "image": "QUEST BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "rotation": 0,
+      "macro_q": 0,
+      "macro_r": -1,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            217,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_QUEST BONUS HEX",
+          "image": "QUEST BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "rotation": 0,
+      "macro_q": 0,
+      "macro_r": 0,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "rotation": 0,
+      "macro_q": 0,
+      "macro_r": 1,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            214,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_LARVA BONUS HEX",
+          "image": "LARVA BONUS HEX"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "rotation": 0,
+      "macro_q": 0,
+      "macro_r": 2,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            214,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_LARVA BONUS HEX",
+          "image": "LARVA BONUS HEX"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            217,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_QUEST BONUS HEX",
+          "image": "QUEST BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            214,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_LARVA BONUS HEX",
+          "image": "LARVA BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "rotation": 0,
+      "macro_q": 1,
+      "macro_r": -2,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "rotation": 0,
+      "macro_q": 1,
+      "macro_r": -1,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            214,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_LARVA BONUS HEX",
+          "image": "LARVA BONUS HEX"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            217,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_QUEST BONUS HEX",
+          "image": "QUEST BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "rotation": 0,
+      "macro_q": 1,
+      "macro_r": 0,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            214,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_LARVA BONUS HEX",
+          "image": "LARVA BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "rotation": 0,
+      "macro_q": 1,
+      "macro_r": 1,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            217,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_QUEST BONUS HEX",
+          "image": "QUEST BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "rotation": 0,
+      "macro_q": 2,
+      "macro_r": -2,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "rotation": 0,
+      "macro_q": 2,
+      "macro_r": -1,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            214,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_LARVA BONUS HEX",
+          "image": "LARVA BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "rotation": 0,
+      "macro_q": 2,
+      "macro_r": 0,
+      "tiles": [
+        {
+          "q": -2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -2,
+          "r": 2,
+          "color": [
+            212,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_ROYAL JELLY BONUS HEX",
+          "image": "ROYAL JELLY BONUS HEX"
+        },
+        {
+          "q": -1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": -1,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 0,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 0,
+          "r": 1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 0,
+          "r": 2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": -2,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 1,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 1,
+          "r": 1,
+          "color": [
+            215,
+            150,
+            50
+          ],
+          "meeple_color": null,
+          "color_name": "IMG_HONEY BONUS HEX",
+          "image": "HONEY BONUS HEX"
+        },
+        {
+          "q": 2,
+          "r": -2,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": -1,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        },
+        {
+          "q": 2,
+          "r": 0,
+          "color": [
+            255,
+            255,
+            255
+          ],
+          "meeple_color": null,
+          "color_name": "WHITE"
+        }
+      ]
+    }
+  ]
+}
