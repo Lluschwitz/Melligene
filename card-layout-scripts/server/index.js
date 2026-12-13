@@ -5,6 +5,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import {
   syncSheet,
+  syncAllTabs,
   parseCached,
   DEFAULT_SHEET_ID,
   DEFAULT_TAB,
@@ -45,7 +46,8 @@ app.get('/api/sync', async (req, res) => {
   try {
     const sheetId = req.query.sheetId || DEFAULT_SHEET_ID;
     const tab = req.query.tab || DEFAULT_TAB;
-    const result = await syncSheet({ sheetId, tab });
+    // Sync every tab; the response carries the cards for the requested tab.
+    const result = await syncAllTabs({ sheetId, tab });
     res.json({ ok: true, ...result, serviceAccount: hasServiceAccount() });
   } catch (err) {
     res.status(500).json({ ok: false, error: err.message });

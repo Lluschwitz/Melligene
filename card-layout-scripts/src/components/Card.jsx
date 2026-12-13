@@ -1,10 +1,16 @@
 import { iconUrl, typeEmblem } from '../lib/icons.js';
 import {
   alignFlex,
+  anchorOf,
   cssTextShadow,
+  fillColor,
   hexClipPath,
+  isEdgeLocked,
   layerZIndex,
+  resolveLayout,
+  sidesWidth,
 } from '../lib/defaultLayout.js';
+import { signed, staticLine, withIcon } from '../lib/cardFormat.js';
 import { renderEffect, renderFieldIcons, renderTagIcon } from '../lib/parseText.jsx';
 import { FitText } from './FitText.jsx';
 import './Card.css';
@@ -132,69 +138,101 @@ function Pennant({ width, height, borderWidth, fill, iconSlotStyle, children }) 
 function displayName(card) {
   const n = (card.name || '').trim();
   if (n) return n;
-  if (card.id) return `Larva #${card.id}`;
+  const prefix = ['Quest', 'Bounty', 'Final Feast', 'Role'].includes(card.type) ? card.type : 'Larva';
+  if (card.id) return `${prefix} #${card.id}`;
   return 'Untitled';
 }
 
-function centeredStyle(el, extra = {}, { rotate = true } = {}) {
+/**
+ * Absolute position for an element. `anchor`:
+ *  - 'center': x is an offset from the horizontal middle of the card
+ *  - 'left':   x is the distance from the left edge
+ *  - 'right':  x is the inset from the right edge
+ */
+function placeStyle(el, anchor = 'left', extra = {}, { rotate = true } = {}) {
   const rot = rotate ? el.rotation || 0 : 0;
   const fit = !!el.fitWidth;
-  return {
+  const base = {
     top: el.y,
-    left: '50%',
     width: fit ? 'max-content' : el.width,
     maxWidth: fit ? el.width || undefined : undefined,
     height: el.height,
-    transform: `translateX(calc(-50% + ${el.x || 0}px))${rot ? ` rotate(${rot}deg)` : ''}`,
     transformOrigin: 'center center',
+  };
+  if (anchor === 'center') {
+    return {
+      ...base,
+      left: '50%',
+      transform: `translateX(calc(-50% + ${el.x || 0}px))${rot ? ` rotate(${rot}deg)` : ''}`,
+      ...extra,
+    };
+  }
+  if (anchor === 'right') {
+    return {
+      ...base,
+      right: el.x || 0,
+      left: 'auto',
+      transform: rot ? `rotate(${rot}deg)` : undefined,
+      ...extra,
+    };
+  }
+  return {
+    ...base,
+    left: el.x || 0,
+    transform: rot ? `rotate(${rot}deg)` : undefined,
     ...extra,
   };
 }
 
-function cornerStyle(el, extra = {}) {
-  const rot = el.rotation || 0;
-  const fit = !!el.fitWidth;
+/**
+ * Border + fill for the flat tabs (requirement / cost / royal jelly / tab-shaped badge).
+ * A tab is open on the side that touches the card edge: no left border when anchored left,
+ * no right border when anchored right (override with `borderSides`, e.g. "trbl" for a full box).
+ */
+function tabStyle(el, anchor, theme) {
+  const bw = el.borderWidth ?? 4;
+  const sides = el.borderSides ?? (anchor === 'right' ? 'tbl' : 'trb');
   return {
-    top: el.y,
-    left: el.x,
-    width: fit ? 'max-content' : el.width,
-    maxWidth: fit ? el.width || undefined : undefined,
-    height: el.height,
-    transform: rot ? `rotate(${rot}deg)` : undefined,
-    transformOrigin: 'center center',
-    ...extra,
+    background: fillColor(el.background, theme, el.fillOpacity),
+    borderStyle: 'solid',
+    borderColor: '#000',
+    borderWidth: sidesWidth(sides, bw),
+    borderRadius: el.radius || (anchor === 'right' ? '14px 0 0 14px' : '0 14px 14px 0'),
   };
 }
 
-/** x is inset from the right edge */
-function cornerStyleRight(el, extra = {}) {
-  const rot = el.rotation || 0;
-  const fit = !!el.fitWidth;
+/** Optional filled + bordered panel behind text elements (`background` set on the element) */
+function boxDecor(el, theme) {
+  if (!el?.background || el.background === 'none') return null;
+  const bw = el.borderWidth || 0;
   return {
-    top: el.y,
-    right: el.x,
-    left: 'auto',
-    width: fit ? 'max-content' : el.width,
-    maxWidth: fit ? el.width || undefined : undefined,
-    height: el.height,
-    transform: rot ? `rotate(${rot}deg)` : undefined,
-    transformOrigin: 'center center',
-    ...extra,
+    background: fillColor(el.background, theme, el.fillOpacity),
+    borderStyle: bw ? 'solid' : 'none',
+    borderColor: '#000',
+    borderWidth: sidesWidth(el.borderSides, bw),
+    borderRadius: el.radius,
   };
+}
+
+/** Centered text (or left/right) as a flex child of a `FitText` host */
+function textAlignOf(el) {
+  return el.alignX === 'left' ? 'left' : el.alignX === 'right' ? 'right' : 'center';
 }
 
 export function Card({
   card,
-  layout,
+  layout: baseLayout,
   scale = 1,
   selectedId,
   onSelect,
   editable = false,
   className = '',
 }) {
-  if (!card || !layout) return null;
+  if (!card || !baseLayout) return null;
 
   const type = card.type || 'Instant';
+  // Quest / Bounty / Final Feast / Role have their own layouts; everything else uses the base one
+  const layout = resolveLayout(baseLayout, type);
   const theme = layout.themes?.[type] || layout.themes?.Instant || {
     primary: '#FFD666',
     background: '#FFF5D6',
@@ -209,6 +247,8 @@ export function Card({
   const br = layout.canvas.borderRadius;
   const bw = layout.canvas.borderWidth;
 
+  const anchor = id => anchorOf(layout, id);
+
   const reqEl = layout.requirement;
   const costEl = layout.cost;
   const nameEl = layout.name;
@@ -216,23 +256,25 @@ export function Card({
   const p1 = layout.pennant1;
   const p2 = layout.pennant2;
   const hex = layout.hexagon;
+  const art = layout.art;
   const tb = layout.typeBadge;
+  const lb = layout.label;
   const ef = layout.effect;
   const fl = layout.flavor;
   const pcEl = layout.playerCount;
   const idEl = layout.cardId;
   const pattern = layout.pattern || {};
 
-  const req = (card.requirementIcons || '').trim();
-  const cost = (card.cost || '').trim();
-  const rj = (card.royalJelly || '').trim();
+  const req = withIcon(card.requirementIcons, reqEl?.appendIcon);
+  const cost = withIcon(card.cost, costEl?.appendIcon);
+  const rj = withIcon(card.royalJelly, rjEl?.appendIcon);
   const tags = [card.tag1, card.tag2].map(t => (t || '').trim()).filter(Boolean);
   // 1 tag → right pennant only; 2 tags → left then right
   const tagLeft = tags.length >= 2 ? tags[0] : null;
   const tagRight = tags.length >= 2 ? tags[1] : tags[0] || null;
   const playerCountText = String(card.playerCount || '').trim();
   const cardIdText = card.id != null && String(card.id).trim() !== '' ? String(card.id).trim() : '';
-  const clip = hexClipPath(hex.rotation ?? 90);
+  const clip = hex ? hexClipPath(hex.rotation ?? 90) : '';
 
   const showReq = !!req;
   const showCost = !!cost;
@@ -246,8 +288,6 @@ export function Card({
     onSelect(id);
   };
 
-  const badgeSize = tb.size || tb.width || 110;
-
   const rootStyle = {
     width: cw,
     height: ch,
@@ -256,6 +296,129 @@ export function Card({
     backgroundColor: theme.background,
     transform: scale !== 1 ? `scale(${scale})` : undefined,
     transformOrigin: 'top left',
+  };
+
+  // Type badge: round/diamond/square emblem, or a flat tab that touches a card edge
+  const badgeTab = tb?.shape === 'tab';
+  const badgeSize = tb ? tb.size || tb.width || 110 : 0;
+  const badgeClass = tb?.shape === 'circle' ? 'income' : badgeTab ? 'tab' : badgeVariant;
+
+  // Final Feast scoring columns
+  const scoreCols = [
+    { n: 1, score: String(card.scoring1 || '').trim(), stat: String(card.static1 || '').trim() },
+    { n: 2, score: String(card.scoring2 || '').trim(), stat: String(card.static2 || '').trim() },
+  ];
+  const perTag = (card.tag1 || '').trim();
+
+  const renderScore = (col) => {
+    const el = layout[`score${col.n}`];
+    if (!el) return null;
+    const id = `score${col.n}`;
+    const present = !!col.score;
+    if (!present && !editable) return null;
+    const perSize = el.perFontSize || 26;
+    const perIcon = perTag ? renderTagIcon(perTag, Math.round(perSize * 1.35)) : null;
+    return (
+      <div
+        key={id}
+        className={`card-el score-wrap ${isSel(id) ? 'selected' : ''}`}
+        data-element={id}
+        style={{
+          ...placeStyle(el, anchor(id)),
+          zIndex: z(id),
+          opacity: present ? 1 : 0.35,
+          textShadow: cssTextShadow(el.dropShadow),
+        }}
+        onClick={e => handleSelect(e, id)}
+      >
+        <div
+          className="score-row"
+          style={{
+            justifyContent: alignFlex(el.alignX, el.alignY).justifyContent,
+            alignItems: alignFlex(el.alignX, el.alignY).alignItems,
+            gap: el.gap ?? 14,
+            fontSize: el.fontSize,
+            fontWeight: el.fontWeight,
+          }}
+        >
+          <span>{present ? col.score : '0'}</span>
+          {renderFieldIcons('(Royal Jelly)', el.iconEm ?? 0.88)}
+          {perIcon ? (
+            <span
+              className="score-per"
+              style={{
+                fontSize: perSize,
+                fontWeight: 500,
+                transform: el.perOffsetY ? `translateY(${el.perOffsetY}px)` : undefined,
+              }}
+            >
+              per
+              {perIcon}
+            </span>
+          ) : null}
+        </div>
+      </div>
+    );
+  };
+
+  const renderStatic = (col) => {
+    const id = `static${col.n}`;
+    const el = layout[id];
+    if (!el) return null;
+    const text = staticLine(col.stat);
+    if (!text && !editable) return null;
+    return (
+      <div
+        key={id}
+        className={`card-el static-text ${isSel(id) ? 'selected' : ''}`}
+        data-element={id}
+        style={{
+          ...placeStyle(el, anchor(id)),
+          zIndex: z(id),
+          display: 'flex',
+          opacity: text ? 1 : 0.35,
+          ...(!el.fitText ? alignFlex(el.alignX, el.alignY) : null),
+        }}
+        onClick={e => handleSelect(e, id)}
+      >
+        <FitText
+          enabled={!!el.fitText}
+          fontSize={el.fontSize}
+          alignX={el.alignX}
+          alignY={el.alignY}
+          style={{
+            width: el.fitText ? '100%' : undefined,
+            height: el.fitText ? '100%' : undefined,
+            lineHeight: el.lineHeight,
+            fontWeight: el.fontWeight,
+            padding: el.padding,
+            textShadow: cssTextShadow(el.dropShadow),
+            textAlign: textAlignOf(el),
+          }}
+        >
+          {text || signed('0') + ' Royal Jelly at the end of the game'}
+        </FitText>
+      </div>
+    );
+  };
+
+  const renderSpot = (col) => {
+    const id = `spot${col.n}`;
+    const el = layout[id];
+    if (!el) return null;
+    const present = !!(col.score || col.stat);
+    if (!present && !editable) return null;
+    return (
+      <div
+        key={id}
+        className={`card-el spot-wrap ${isSel(id) ? 'selected' : ''}`}
+        data-element={id}
+        style={{ ...placeStyle(el, anchor(id)), zIndex: z(id), opacity: present ? 1 : 0.35 }}
+        onClick={e => handleSelect(e, id)}
+      >
+        <img className="spot-img" src={iconUrl(el.image || 'Bee Spot.png')} alt="" draggable={false} />
+      </div>
+    );
   };
 
   return (
@@ -276,29 +439,60 @@ export function Card({
         }}
       />
 
-      <div
-        className={`card-el hexagon-wrap ${isSel('hexagon') ? 'selected' : ''}`}
-        data-element="hexagon"
-        style={{
-          ...centeredStyle(hex, {}, { rotate: false }),
-          zIndex: z('hexagon'),
-          '--hex-bw': `${hex.borderWidth}px`,
-        }}
-        onClick={e => handleSelect(e, 'hexagon')}
-      >
-        <div className="hex-outer" style={{ clipPath: clip }}>
-          <div className="hex-inner" style={{ clipPath: clip }}>
-            <div className="hex-placeholder" />
+      {hex && (
+        <div
+          className={`card-el hexagon-wrap ${isSel('hexagon') ? 'selected' : ''}`}
+          data-element="hexagon"
+          style={{
+            ...placeStyle(hex, anchor('hexagon'), {}, { rotate: false }),
+            zIndex: z('hexagon'),
+            '--hex-bw': `${hex.borderWidth}px`,
+          }}
+          onClick={e => handleSelect(e, 'hexagon')}
+        >
+          <div className="hex-outer" style={{ clipPath: clip }}>
+            <div className="hex-inner" style={{ clipPath: clip }}>
+              <div className="hex-placeholder" />
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
-      {(showReq || editable) && (
+      {art && (
+        <div
+          className={`card-el art-wrap ${isSel('art') ? 'selected' : ''}`}
+          data-element="art"
+          style={{
+            ...placeStyle(art, anchor('art')),
+            zIndex: z('art'),
+            borderStyle: art.borderWidth ? 'solid' : 'none',
+            borderColor: '#000',
+            borderWidth: sidesWidth(art.borderSides, art.borderWidth || 0),
+            borderRadius: art.radius || undefined,
+            ...(art.fadeBottom
+              ? {
+                  WebkitMaskImage: `linear-gradient(to bottom, #000 calc(100% - ${art.fadeBottom}px), transparent)`,
+                  maskImage: `linear-gradient(to bottom, #000 calc(100% - ${art.fadeBottom}px), transparent)`,
+                }
+              : null),
+          }}
+          onClick={e => handleSelect(e, 'art')}
+        />
+      )}
+
+      {reqEl && (showReq || editable) && (
         <div
           className={`card-el stat-box-wrap ${isSel('requirement') ? 'selected' : ''}`}
           data-element="requirement"
           style={{
-            ...cornerStyle({ ...reqEl, x: 0, fitWidth: reqEl.fitText ? false : reqEl.fitWidth }),
+            ...placeStyle(
+              {
+                ...reqEl,
+                x: isEdgeLocked(layout, 'requirement') ? 0 : reqEl.x,
+                fitWidth: reqEl.fitText ? false : reqEl.fitWidth,
+              },
+              anchor('requirement')
+            ),
             zIndex: z('requirement'),
             opacity: showReq ? 1 : 0.35,
             textShadow: cssTextShadow(reqEl.dropShadow),
@@ -312,8 +506,7 @@ export function Card({
             alignY={reqEl.alignY}
             className="stat-box"
             style={{
-              background: theme.primary,
-              borderWidth: reqEl.borderWidth,
+              ...tabStyle(reqEl, anchor('requirement'), theme),
               padding: reqEl.padding,
               fontWeight: reqEl.fontWeight,
               width: reqEl.fitText || !reqEl.fitWidth ? '100%' : 'max-content',
@@ -326,12 +519,19 @@ export function Card({
         </div>
       )}
 
-      {(showCost || editable) && (
+      {costEl && (showCost || editable) && (
         <div
           className={`card-el stat-box-wrap ${isSel('cost') ? 'selected' : ''}`}
           data-element="cost"
           style={{
-            ...cornerStyle({ ...costEl, x: 0, fitWidth: costEl.fitText ? false : costEl.fitWidth }),
+            ...placeStyle(
+              {
+                ...costEl,
+                x: isEdgeLocked(layout, 'cost') ? 0 : costEl.x,
+                fitWidth: costEl.fitText ? false : costEl.fitWidth,
+              },
+              anchor('cost')
+            ),
             zIndex: z('cost'),
             opacity: showCost ? 1 : 0.35,
             textShadow: cssTextShadow(costEl.dropShadow),
@@ -345,8 +545,7 @@ export function Card({
             alignY={costEl.alignY}
             className="stat-box"
             style={{
-              background: theme.primary,
-              borderWidth: costEl.borderWidth,
+              ...tabStyle(costEl, anchor('cost'), theme),
               padding: costEl.padding,
               fontWeight: costEl.fontWeight,
               width: costEl.fitText || !costEl.fitWidth ? '100%' : 'max-content',
@@ -359,42 +558,56 @@ export function Card({
         </div>
       )}
 
-      <div
-        className={`card-el name-wrap ${isSel('name') ? 'selected' : ''}`}
-        data-element="name"
-        style={{
-          ...centeredStyle({ ...nameEl, fitWidth: nameEl.fitText ? false : nameEl.fitWidth }),
-          zIndex: z('name'),
-        }}
-        onClick={e => handleSelect(e, 'name')}
-      >
-        <FitText
-          enabled={!!nameEl.fitText}
-          fontSize={nameEl.fontSize}
-          alignX={nameEl.alignX}
-          alignY={nameEl.alignY}
-          className="name-pill"
+      {nameEl && (
+        <div
+          className={`card-el name-wrap ${isSel('name') ? 'selected' : ''}`}
+          data-element="name"
           style={{
-            background: theme.primary,
-            borderWidth: nameEl.borderWidth,
-            padding: `${nameEl.paddingY}px ${nameEl.paddingX}px`,
-            fontWeight: nameEl.fontWeight,
-            width: nameEl.fitText || !nameEl.fitWidth ? '100%' : 'max-content',
-            height: '100%',
-            textShadow: cssTextShadow(nameEl.dropShadow),
-            ...(!nameEl.fitText ? alignFlex(nameEl.alignX, nameEl.alignY) : null),
+            ...placeStyle(
+              { ...nameEl, fitWidth: nameEl.fitText ? false : nameEl.fitWidth },
+              anchor('name')
+            ),
+            zIndex: z('name'),
           }}
+          onClick={e => handleSelect(e, 'name')}
         >
-          {displayName(card)}
-        </FitText>
-      </div>
+          <FitText
+            enabled={!!nameEl.fitText}
+            fontSize={nameEl.fontSize}
+            alignX={nameEl.alignX}
+            alignY={nameEl.alignY}
+            className="name-pill"
+            style={{
+              background: fillColor(nameEl.background, theme, nameEl.fillOpacity),
+              borderWidth: nameEl.borderWidth,
+              borderRadius: nameEl.radius || undefined,
+              padding: `${nameEl.paddingY}px ${nameEl.paddingX}px`,
+              fontWeight: nameEl.fontWeight,
+              lineHeight: nameEl.lineHeight || undefined,
+              width: nameEl.fitText || !nameEl.fitWidth ? '100%' : 'max-content',
+              height: '100%',
+              textShadow: cssTextShadow(nameEl.dropShadow),
+              ...(!nameEl.fitText ? alignFlex(nameEl.alignX, nameEl.alignY) : null),
+            }}
+          >
+            {displayName(card)}
+          </FitText>
+        </div>
+      )}
 
-      {(rj || editable) && (
+      {rjEl && (rj || editable) && (
         <div
           className={`card-el rj-wrap ${isSel('royalJelly') ? 'selected' : ''}`}
           data-element="royalJelly"
           style={{
-            ...cornerStyle({ ...rjEl, x: 0, fitWidth: rjEl.fitText ? false : rjEl.fitWidth }),
+            ...placeStyle(
+              {
+                ...rjEl,
+                x: isEdgeLocked(layout, 'royalJelly') ? 0 : rjEl.x,
+                fitWidth: rjEl.fitText ? false : rjEl.fitWidth,
+              },
+              anchor('royalJelly')
+            ),
             zIndex: z('royalJelly'),
             opacity: rj ? 1 : 0.35,
           }}
@@ -407,8 +620,7 @@ export function Card({
             alignY={rjEl.alignY}
             className="rj-tab"
             style={{
-              background: theme.primary,
-              borderWidth: rjEl.borderWidth,
+              ...tabStyle(rjEl, anchor('royalJelly'), theme),
               padding: `${rjEl.paddingY}px ${rjEl.paddingX}px`,
               fontWeight: rjEl.fontWeight,
               width: rjEl.fitText || !rjEl.fitWidth ? '100%' : 'max-content',
@@ -422,12 +634,12 @@ export function Card({
         </div>
       )}
 
-      {(tagLeft || editable) && (
+      {p1 && (tagLeft || editable) && (
         <div
           className={`card-el pennant-wrap ${isSel('pennant1') ? 'selected' : ''}`}
           data-element="pennant1"
           style={{
-            ...cornerStyle(p1),
+            ...placeStyle(p1, anchor('pennant1')),
             zIndex: z('pennant1'),
             '--pennant-icon': `${p1.iconSize}px`,
             opacity: tagLeft ? 1 : 0.35,
@@ -446,12 +658,12 @@ export function Card({
         </div>
       )}
 
-      {(tagRight || editable) && (
+      {p2 && (tagRight || editable) && (
         <div
           className={`card-el pennant-wrap ${isSel('pennant2') ? 'selected' : ''}`}
           data-element="pennant2"
           style={{
-            ...cornerStyle(p2),
+            ...placeStyle(p2, anchor('pennant2')),
             zIndex: z('pennant2'),
             '--pennant-icon': `${p2.iconSize}px`,
             opacity: tagRight ? 1 : 0.35,
@@ -470,66 +682,120 @@ export function Card({
         </div>
       )}
 
-      <div
-        className={`card-el type-badge type-badge--${badgeVariant} ${isSel('typeBadge') ? 'selected' : ''}`}
-        data-element="typeBadge"
-        style={{
-          top: tb.y || 0,
-          left: '50%',
-          width: badgeSize,
-          height: badgeSize,
-          background: theme.primary,
-          borderWidth: tb.borderWidth,
-          zIndex: z('typeBadge'),
-          // Instant = diamond (45° base); Passive = rounded rect; Income = circle
-          transform: `translateX(calc(-50% + ${tb.x || 0}px)) rotate(${
-            (tb.rotation || 0) + (badgeVariant === 'instant' ? 45 : 0)
-          }deg)`,
-          transformOrigin: 'center center',
-        }}
-        onClick={e => handleSelect(e, 'typeBadge')}
-      >
-        <TypeBadgeIcon type={type} size={badgeSize * (tb.iconScale || 0.7)} />
-      </div>
-
-      <div
-        className={`card-el effect-text ${isSel('effect') ? 'selected' : ''}`}
-        data-element="effect"
-        style={{
-          ...centeredStyle(ef),
-          zIndex: z('effect'),
-          display: 'flex',
-          // FitText owns alignment when scale-to-container is on (matches export)
-          ...(!ef.fitText ? alignFlex(ef.alignX, ef.alignY) : null),
-        }}
-        onClick={e => handleSelect(e, 'effect')}
-      >
-        <FitText
-          enabled={!!ef.fitText}
-          fontSize={ef.fontSize}
-          alignX={ef.alignX}
-          alignY={ef.alignY}
-          className="effect-inner"
-          style={{
-            width: '100%',
-            height: ef.fitText ? '100%' : undefined,
-            lineHeight: ef.lineHeight,
-            fontWeight: ef.fontWeight,
-            padding: ef.padding,
-            textShadow: cssTextShadow(ef.dropShadow),
-            textAlign: ef.alignX === 'left' ? 'left' : ef.alignX === 'right' ? 'right' : 'center',
-          }}
-        >
-          {renderEffect(card.effect, ef.iconEm)}
-        </FitText>
-      </div>
-
-      {(card.flavor || '').trim() ? (
+      {tb && (
         <div
-          className={`card-el flavor-text ${isSel('flavor') ? 'selected' : ''}`}
+          className={`card-el type-badge type-badge--${badgeClass} ${isSel('typeBadge') ? 'selected' : ''}`}
+          data-element="typeBadge"
+          style={
+            badgeTab
+              ? {
+                  ...placeStyle({ ...tb, fitWidth: false }, anchor('typeBadge')),
+                  ...tabStyle(tb, anchor('typeBadge'), theme),
+                  zIndex: z('typeBadge'),
+                }
+              : {
+                  // Instant = diamond (45° base); Passive = rounded rect; Income = circle
+                  ...placeStyle(
+                    {
+                      ...tb,
+                      width: badgeSize,
+                      height: badgeSize,
+                      fitWidth: false,
+                      rotation: (tb.rotation || 0) + (badgeClass === 'instant' ? 45 : 0),
+                    },
+                    anchor('typeBadge')
+                  ),
+                  background: theme.primary,
+                  borderWidth: tb.borderWidth,
+                  zIndex: z('typeBadge'),
+                }
+          }
+          onClick={e => handleSelect(e, 'typeBadge')}
+        >
+          <TypeBadgeIcon
+            type={type}
+            size={
+              (badgeTab ? Math.min(tb.width || 0, tb.height || 0) : badgeSize) * (tb.iconScale || 0.7)
+            }
+          />
+        </div>
+      )}
+
+      {lb && (
+        <div
+          className={`card-el label-text ${isSel('label') ? 'selected' : ''}`}
+          data-element="label"
+          style={{
+            ...placeStyle(lb, anchor('label')),
+            zIndex: z('label'),
+            display: 'flex',
+            ...(!lb.fitText ? alignFlex(lb.alignX, lb.alignY) : null),
+          }}
+          onClick={e => handleSelect(e, 'label')}
+        >
+          <FitText
+            enabled={!!lb.fitText}
+            fontSize={lb.fontSize}
+            alignX={lb.alignX}
+            alignY={lb.alignY}
+            style={{
+              width: lb.fitText ? '100%' : undefined,
+              height: lb.fitText ? '100%' : undefined,
+              lineHeight: lb.lineHeight,
+              fontWeight: lb.fontWeight,
+              padding: lb.padding,
+              textShadow: cssTextShadow(lb.dropShadow),
+              textAlign: textAlignOf(lb),
+            }}
+          >
+            {lb.text}
+          </FitText>
+        </div>
+      )}
+
+      {ef && (
+        <div
+          className={`card-el effect-text ${isSel('effect') ? 'selected' : ''}`}
+          data-element="effect"
+          style={{
+            ...placeStyle(ef, anchor('effect')),
+            zIndex: z('effect'),
+            display: 'flex',
+            // FitText owns alignment when scale-to-container is on (matches export)
+            ...(!ef.fitText ? alignFlex(ef.alignX, ef.alignY) : null),
+            ...boxDecor(ef, theme),
+          }}
+          onClick={e => handleSelect(e, 'effect')}
+        >
+          <FitText
+            enabled={!!ef.fitText}
+            fontSize={ef.fontSize}
+            alignX={ef.alignX}
+            alignY={ef.alignY}
+            className="effect-inner"
+            style={{
+              width: '100%',
+              height: ef.fitText ? '100%' : undefined,
+              lineHeight: ef.lineHeight,
+              fontWeight: ef.fontWeight,
+              padding: ef.padding,
+              textShadow: cssTextShadow(ef.dropShadow),
+              textAlign: textAlignOf(ef),
+            }}
+          >
+            {renderEffect(card.effect, ef.iconEm)}
+          </FitText>
+        </div>
+      )}
+
+      {fl && ((card.flavor || '').trim() || editable) && (
+        <div
+          className={`card-el flavor-text ${(card.flavor || '').trim() ? '' : 'flavor-placeholder'} ${
+            isSel('flavor') ? 'selected' : ''
+          }`}
           data-element="flavor"
           style={{
-            ...centeredStyle(fl),
+            ...placeStyle(fl, anchor('flavor')),
             zIndex: z('flavor'),
             display: 'flex',
             ...(!fl.fitText ? alignFlex(fl.alignX, fl.alignY) : null),
@@ -547,59 +813,34 @@ export function Card({
               lineHeight: fl.lineHeight,
               color: fl.color,
               textShadow: cssTextShadow(fl.dropShadow),
-              textAlign: fl.alignX === 'left' ? 'left' : fl.alignX === 'right' ? 'right' : 'center',
+              textAlign: textAlignOf(fl),
               ...(!fl.fitText
                 ? { display: 'flex', ...alignFlex(fl.alignX, fl.alignY) }
                 : null),
             }}
           >
-            {card.flavor}
+            {(card.flavor || '').trim() ? card.flavor : FLAVOR_PLACEHOLDER}
           </FitText>
         </div>
-      ) : (
-        editable && (
-          <div
-            className={`card-el flavor-text flavor-placeholder ${isSel('flavor') ? 'selected' : ''}`}
-            data-element="flavor"
-            style={{
-              ...centeredStyle(fl),
-              zIndex: z('flavor'),
-              display: 'flex',
-              ...(!fl.fitText ? alignFlex(fl.alignX, fl.alignY) : null),
-            }}
-            onClick={e => handleSelect(e, 'flavor')}
-          >
-            <FitText
-              enabled={!!fl.fitText}
-              fontSize={fl.fontSize}
-              alignX={fl.alignX}
-              alignY={fl.alignY}
-              style={{
-                width: fl.fitText ? '100%' : undefined,
-                height: fl.fitText ? '100%' : undefined,
-                lineHeight: fl.lineHeight,
-                color: fl.color,
-                textShadow: cssTextShadow(fl.dropShadow),
-                ...(!fl.fitText
-                  ? { display: 'flex', ...alignFlex(fl.alignX, fl.alignY) }
-                  : null),
-              }}
-            >
-              {FLAVOR_PLACEHOLDER}
-            </FitText>
-          </div>
-        )
       )}
+
+      {scoreCols.map(renderSpot)}
+      {scoreCols.map(renderScore)}
+      {scoreCols.map(renderStatic)}
 
       {(playerCountText || editable) && pcEl && (
         <div
           className={`card-el meta-text ${isSel('playerCount') ? 'selected' : ''}`}
           data-element="playerCount"
           style={{
-            ...cornerStyle({ ...pcEl, fitWidth: pcEl.fitText ? false : pcEl.fitWidth }),
+            ...placeStyle(
+              { ...pcEl, fitWidth: pcEl.fitText ? false : pcEl.fitWidth },
+              anchor('playerCount')
+            ),
             zIndex: z('playerCount'),
             display: 'flex',
             ...(!pcEl.fitText ? alignFlex(pcEl.alignX, pcEl.alignY) : null),
+            ...boxDecor(pcEl, theme),
             opacity: playerCountText ? 1 : 0.35,
           }}
           onClick={e => handleSelect(e, 'playerCount')}
@@ -630,10 +871,14 @@ export function Card({
           className={`card-el meta-text ${isSel('cardId') ? 'selected' : ''}`}
           data-element="cardId"
           style={{
-            ...cornerStyleRight({ ...idEl, fitWidth: idEl.fitText ? false : idEl.fitWidth }),
+            ...placeStyle(
+              { ...idEl, fitWidth: idEl.fitText ? false : idEl.fitWidth },
+              anchor('cardId')
+            ),
             zIndex: z('cardId'),
             display: 'flex',
             ...(!idEl.fitText ? alignFlex(idEl.alignX, idEl.alignY) : null),
+            ...boxDecor(idEl, theme),
             opacity: cardIdText ? 1 : 0.35,
           }}
           onClick={e => handleSelect(e, 'cardId')}

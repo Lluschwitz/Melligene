@@ -41,7 +41,7 @@
   gap: 4px;
   border-style: solid;
   border-color: #000;
-  border-left: none;
+  /* border sides + radius come from the element (see tabStyle in Card.jsx) */
   border-radius: 0 14px 14px 0;
   color: #111;
   white-space: nowrap;
@@ -78,7 +78,6 @@
   gap: 4px;
   border-style: solid;
   border-color: #000;
-  border-left: none;
   border-radius: 0 14px 14px 0;
   color: #111;
   line-height: 1.1;
@@ -198,6 +197,63 @@
 
 .type-badge--action {
   border-radius: 18px;
+}
+
+/* Flat tab flush with a card edge (Bounty emblem); border sides + radius are set inline */
+.type-badge--tab {
+  border-radius: 0 40px 40px 0;
+}
+
+/* Art placeholder (fills with the card illustration later) */
+.art-wrap {
+  background: #ffffff;
+  pointer-events: auto;
+}
+
+.label-text {
+  color: #111;
+  white-space: pre-wrap;
+  box-sizing: border-box;
+}
+
+.spot-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+
+.score-row {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  white-space: nowrap;
+  line-height: 1;
+  color: #111;
+  box-sizing: border-box;
+}
+
+.score-per {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25em;
+  flex-shrink: 0;
+}
+
+.score-per .tag-icon {
+  width: 1.35em;
+  height: 1.35em;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.static-text {
+  color: #111;
+  box-sizing: border-box;
 }
 
 .type-badge-icon {

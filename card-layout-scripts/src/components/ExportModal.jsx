@@ -16,9 +16,10 @@ function cardLabel(card) {
   return `#${card.id} · ${card.type || 'Card'} · ${name}`;
 }
 
-export function ExportModal({ open, onClose, sheetId, tab, layout, currentCard }) {
+export function ExportModal({ open, onClose, sheetId, tab, layout, currentCard, landscape = false }) {
   const [mode, setMode] = useState('tts');
   const [resolution, setResolution] = useState('tts-safe');
+  // TTS decks are limited to 10 columns × 7 rows.
   const [cols, setCols] = useState(10);
   const [rows, setRows] = useState(7);
   const [includeBack, setIncludeBack] = useState(false);
@@ -31,8 +32,14 @@ export function ExportModal({ open, onClose, sheetId, tab, layout, currentCard }
   if (!open) return null;
 
   const resMeta = RESOLUTIONS.find(r => r.id === resolution) || RESOLUTIONS[0];
-  const sheetW = Number(cols) * resMeta.cardW;
-  const sheetH = Number(rows) * resMeta.cardH;
+  // Bounty / Final Feast / Role cards are landscape: same sizes with width and height swapped
+  const cardW = landscape ? resMeta.cardH : resMeta.cardW;
+  const cardH = landscape ? resMeta.cardW : resMeta.cardH;
+  // In TTS sheets, landscape cards are rotated 90° into portrait cells (10×7 grid limit)
+  const cellW = mode === 'tts' && landscape ? cardH : cardW;
+  const cellH = mode === 'tts' && landscape ? cardW : cardH;
+  const sheetW = Number(cols) * cellW;
+  const sheetH = Number(rows) * cellH;
   const ttsTooLarge =
     mode === 'tts' && (sheetW > TTS_MAX_EDGE || sheetH > TTS_MAX_EDGE);
   const currentDisabled = !currentCard;
@@ -136,7 +143,7 @@ export function ExportModal({ open, onClose, sheetId, tab, layout, currentCard }
                   checked={resolution === r.id}
                   onChange={() => setResolution(r.id)}
                 />
-                {r.label}
+                {landscape ? r.label.replace(/(\d+)×(\d+)/, '$2×$1') : r.label}
               </label>
             ))}
           </fieldset>
@@ -145,11 +152,11 @@ export function ExportModal({ open, onClose, sheetId, tab, layout, currentCard }
             <div className="modal-grid">
               <label>
                 Columns
-                <input type="number" min={1} max={20} value={cols} onChange={e => setCols(e.target.value)} />
+                <input type="number" min={1} max={10} value={cols} onChange={e => setCols(Math.min(10, e.target.value))} />
               </label>
               <label>
                 Rows
-                <input type="number" min={1} max={20} value={rows} onChange={e => setRows(e.target.value)} />
+                <input type="number" min={1} max={7} value={rows} onChange={e => setRows(Math.min(7, e.target.value))} />
               </label>
             </div>
           )}
@@ -159,7 +166,8 @@ export function ExportModal({ open, onClose, sheetId, tab, layout, currentCard }
               Sheet size: {sheetW}×{sheetH}px
               {ttsTooLarge
                 ? ` — too large for TTS (max ~${TTS_MAX_EDGE}px per side). Use “TTS Safe” or fewer columns/rows.`
-                : ' — OK for TTS.'}
+                : ' — OK for TTS (max 10 columns × 7 rows).'}
+              {landscape ? ' Landscape cards are rotated 90° in the sheet; rotate the deck in TTS to read them.' : ''}
             </p>
           )}
 

@@ -4,6 +4,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 import { chromium } from 'playwright';
 import { PNG } from 'pngjs';
+import { mergeLayout, resolveLayout } from '../src/lib/defaultLayout.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -40,18 +41,31 @@ async function waitBrief(page, ms) {
   }
 }
 
-function cardSizeForResolution(resolution) {
+function cardSizeForResolution(resolution, landscape = false) {
+  let w;
+  let h;
   switch (resolution) {
     case 'tts-safe':
-      return { cardW: 409, cardH: 573 };
+      [w, h] = [409, 573];
+      break;
     case 'ultra-2x':
-      return { cardW: 1500, cardH: 2100 };
+      [w, h] = [1500, 2100];
+      break;
     case 'ultra-3x':
-      return { cardW: 2250, cardH: 3150 };
+      [w, h] = [2250, 3150];
+      break;
     case 'high-res':
     default:
-      return { cardW: 750, cardH: 1050 };
+      [w, h] = [750, 1050];
   }
+  // Horizontal card types (Bounty, Final Feast, Role) use the same sizes turned on their side
+  return landscape ? { cardW: h, cardH: w } : { cardW: w, cardH: h };
+}
+
+/** Pixel size for a card of this type at the chosen resolution (honors per-type canvases) */
+function cardSizeFor(layout, type, resolution) {
+  const canvas = resolveLayout(layout, type || 'Instant').canvas || {};
+  return cardSizeForResolution(resolution, (canvas.width || 0) > (canvas.height || 0));
 }
 
 /** Copy one PNG onto another at (ox, oy). */
@@ -70,7 +84,29 @@ function blitPng(dest, src, ox, oy) {
  * Stitch individual card PNGs into a TTS grid.
  * Avoids Chromium's black-tile bug on huge single screenshots (e.g. 15k×14k).
  */
-function stitchSheet(cardBuffers, cols, rows, cardW, cardH) {
+/** Rotate a PNG 90° clockwise (used to fit landscape cards into TTS's portrait grid). */
+function rotatePng90cw(src) {
+  const out = new PNG({ width: src.height, height: src.width });
+  for (let dy = 0; dy < out.height; dy++) {
+    for (let dx = 0; dx < out.width; dx++) {
+      const sx = dy;
+      const sy = src.height - 1 - dx;
+      const si = (sy * src.width + sx) << 2;
+      const di = (dy * out.width + dx) << 2;
+      out.data[di] = src.data[si];
+      out.data[di + 1] = src.data[si + 1];
+      out.data[di + 2] = src.data[si + 2];
+      out.data[di + 3] = src.data[si + 3];
+    }
+  }
+  return out;
+}
+
+/**
+ * `cardW`/`cardH` are the grid cell size. If `rotate` is set, the card buffers are
+ * landscape (cardH × cardW) and are turned 90° clockwise to fill each cell.
+ */
+function stitchSheet(cardBuffers, cols, rows, cardW, cardH, rotate = false) {
   const sheet = new PNG({ width: cols * cardW, height: rows * cardH });
   // TTS empty cells are black
   for (let i = 0; i < sheet.data.length; i += 4) {
@@ -80,7 +116,8 @@ function stitchSheet(cardBuffers, cols, rows, cardW, cardH) {
     sheet.data[i + 3] = 255;
   }
   for (let i = 0; i < cardBuffers.length; i++) {
-    const png = PNG.sync.read(cardBuffers[i]);
+    let png = PNG.sync.read(cardBuffers[i]);
+    if (rotate) png = rotatePng90cw(png);
     const col = i % cols;
     const row = Math.floor(i / cols);
     blitPng(sheet, png, col * cardW, row * cardH);
@@ -125,19 +162,27 @@ async function renderCardBuffer(page, card, layout, cardW, cardH) {
   return page.locator('#export-card').screenshot({ type: 'png', omitBackground: false });
 }
 
-export async function exportCards({ cards, layout, options, baseUrl }) {
+export async function exportCards({ cards, layout: savedLayout, options, baseUrl }) {
+  let layout = savedLayout;
   ensureExports();
   const {
     mode = 'tts', // 'tts' | 'individual'
     resolution = 'high-res',
-    cols = 10,
-    rows = 7,
+    cols: reqCols = 10,
+    rows: reqRows = 7,
     includeBack = false,
     generateTtsJson = false,
     cardBackPath = null,
   } = options;
+  // Tabletop Simulator decks are at most 10 columns × 7 rows
+  const cols = Math.max(1, Math.min(10, Number(reqCols) || 10));
+  const rows = Math.max(1, Math.min(7, Number(reqRows) || 7));
 
-  const { cardW, cardH } = cardSizeForResolution(resolution);
+  // Fill in per-type layouts (Quest / Bounty / Final Feast / Role) for older saved configs
+  layout = mergeLayout(layout);
+
+  // Sheets are one orientation: size them from the first card
+  const { cardW, cardH } = cardSizeFor(layout, cards[0]?.type, resolution);
 
   pinPlaywrightBrowsersPath();
 
@@ -161,8 +206,9 @@ export async function exportCards({ cards, layout, options, baseUrl }) {
 
     if (mode === 'individual') {
       for (const card of cards) {
-        await page.setViewportSize({ width: cardW, height: cardH });
-        const buf = await renderCardBuffer(page, card, layout, cardW, cardH);
+        const size = cardSizeFor(layout, card.type, resolution);
+        await page.setViewportSize({ width: size.cardW, height: size.cardH });
+        const buf = await renderCardBuffer(page, card, layout, size.cardW, size.cardH);
         const fname = `${card.id}_${card.type || 'Card'}.png`.replace(/[^\w.\-#]+/g, '_');
         const outPath = path.join(EXPORTS, fname);
         fs.writeFileSync(outPath, buf);
@@ -171,6 +217,11 @@ export async function exportCards({ cards, layout, options, baseUrl }) {
     } else {
       // TTS grid: screenshot each card (viewport-sized), then stitch.
       // One giant HTML-sheet screenshot blacks out tiles above ~8–10k px.
+      // Landscape cards are rotated 90° into portrait cells so the sheet stays within
+      // TTS's 10×7 grid and 4096px limit at full resolution.
+      const rotateCards = cardW > cardH;
+      const cellW = rotateCards ? cardH : cardW;
+      const cellH = rotateCards ? cardW : cardH;
       const perSheet = cols * rows;
       const sheetCount = Math.ceil(cards.length / perSheet) || 1;
       results.sheets = sheetCount;
@@ -183,14 +234,14 @@ export async function exportCards({ cards, layout, options, baseUrl }) {
         for (const card of slice) {
           buffers.push(await renderCardBuffer(page, card, layout, cardW, cardH));
         }
-        const sheetPng = stitchSheet(buffers, cols, rows, cardW, cardH);
+        const sheetPng = stitchSheet(buffers, cols, rows, cellW, cellH, rotateCards);
         const fname = `tts_sheet_${s + 1}.png`;
         fs.writeFileSync(path.join(EXPORTS, fname), sheetPng);
         results.files.push(fname);
       }
 
       if (generateTtsJson) {
-        const ttsObj = buildTtsSavedObject(results.files, cards.length, cols, rows, cardW, cardH, includeBack);
+        const ttsObj = buildTtsSavedObject(results.files, cards.length, cols, rows, cellW, cellH, includeBack, rotateCards);
         const jsonName = 'tts_deck.json';
         fs.writeFileSync(path.join(EXPORTS, jsonName), JSON.stringify(ttsObj, null, 2));
         results.files.push(jsonName);
@@ -209,12 +260,12 @@ export async function exportCards({ cards, layout, options, baseUrl }) {
   return results;
 }
 
-function buildTtsSavedObject(sheetFiles, numCards, cols, rows, cardW, cardH, includeBack) {
+function buildTtsSavedObject(sheetFiles, numCards, cols, rows, cardW, cardH, includeBack, rotated = false) {
   // Minimal TTS Custom Deck Saved Object structure
   const faceUrls = sheetFiles.filter(f => f.endsWith('.png') && f.startsWith('tts_sheet_'));
   return {
     Name: 'DeckCustom',
-    Transform: { posX: 0, posY: 1, posZ: 0, rotX: 0, rotY: 180, rotZ: 0, scaleX: 1, scaleY: 1, scaleZ: 1 },
+    Transform: { posX: 0, posY: 1, posZ: 0, rotX: 0, rotY: rotated ? 90 : 180, rotZ: 0, scaleX: 1, scaleY: 1, scaleZ: 1 },
     Nickname: 'Larvae Deck',
     Description: 'Exported from Card Layout Designer',
     DeckIDs: Array.from({ length: numCards }, (_, i) => 100 + i),

@@ -153,9 +153,19 @@ export function rowsToCards(rows, { tab = DEFAULT_TAB } = {}) {
       jackCost: obj['Jack Cost'] || '',
       cardType: obj['Card Type'] || '',
       category: obj['Category'] || obj['Card Type'] || '',
+      // Final Feast scoring (blank for every other card type)
+      scoring1: '',
+      static1: '',
+      scoring2: '',
+      static2: '',
     };
 
     if (normalizedTab === 'Larvae') {
+      // Skip unfinished larvae whose effect is just "Placeholder" / "Income: Placeholder"
+      if (/^(?:[a-z]+\s*:\s*)?placeholder\.?$/i.test((obj['Effect'] || '').trim())) continue;
+      // Requirement comes from the "Requirements Icons" column ("None" means no requirement)
+      const rawReq = (obj['Requirements Icons'] ?? obj['Requirement Icons'] ?? '').trim();
+      const larvaRequirement = /^none$/i.test(rawReq) ? '' : rawReq;
       cards.push({
         ...base,
         id: obj['Card ID'] || '',
@@ -165,7 +175,7 @@ export function rowsToCards(rows, { tab = DEFAULT_TAB } = {}) {
         flavor: obj['Flavor'] || obj['Flavor Text'] || '',
         cost: obj['Cost'] || '',
         royalJelly: obj['Royal Jelly'] || '',
-        requirementIcons: obj['Requirement Icons'] || '',
+        requirementIcons: larvaRequirement,
         tag1: obj['Tag 1'] || '',
         tag2: obj['Tag 2'] || '',
         image: obj['Image'] || '',
@@ -183,7 +193,7 @@ export function rowsToCards(rows, { tab = DEFAULT_TAB } = {}) {
         ...base,
         id,
         type: 'Quest',
-        name: id ? `Quest #${id}` : 'Quest',
+        name: obj['Name'] || (id ? `Quest #${id}` : 'Quest'),
         effect: obj['Requirement'] || '',
         flavor: '',
         cost: '',
@@ -206,7 +216,7 @@ export function rowsToCards(rows, { tab = DEFAULT_TAB } = {}) {
         ...base,
         id,
         type: 'Bounty',
-        name: id ? `Bounty #${id}` : 'Bounty',
+        name: obj['Name'] || (id ? `Bounty #${id}` : 'Bounty'),
         effect: obj['Requirement'] || '',
         flavor: '',
         cost: '',
@@ -225,32 +235,31 @@ export function rowsToCards(rows, { tab = DEFAULT_TAB } = {}) {
 
     if (normalizedTab === 'Final Feasts') {
       const id = obj['Card ID'] || '';
-      const effect = [
-        obj['Scoring for 1st'] ? `Score 1st: ${obj['Scoring for 1st']}` : '',
-        obj['Static 1st'] ? `Static 1st: ${obj['Static 1st']}` : '',
-        obj['Scoring for 2nd'] ? `Score 2nd: ${obj['Scoring for 2nd']}` : '',
-        obj['Static 2nd'] ? `Static 2nd: ${obj['Static 2nd']}` : '',
-      ]
-        .filter(Boolean)
-        .join('\n');
 
       cards.push({
         ...base,
         id,
         type: 'Final Feast',
-        name: id ? `Final Feast #${id}` : 'Final Feast',
-        effect,
-        flavor: obj['Subtext'] || '',
+        name: obj['Name'] || (id ? `Final Feast #${id}` : 'Final Feast'),
+        // What is being counted, e.g. "Per Bee" — the big line under the name
+        effect: obj['Category'] || '',
+        // No flavor text on Final Feasts for now
+        flavor: '',
         cost: '',
         royalJelly: '',
         requirementIcons: '',
-        tag1: obj['Limited Synergy'] || '',
-        tag2: obj['Category'] || '',
+        // The Category also picks the "per <icon>" shown next to each score
+        tag1: obj['Category'] || '',
+        tag2: '',
         image: obj['Image'] || '',
         playerCount: '',
         jackCost: '',
         cardType: 'Final Feast',
         category: obj['Category'] || 'Final Feast',
+        scoring1: obj['Scoring for 1st'] || '',
+        static1: obj['Static 1st'] || '',
+        scoring2: obj['Scoring for 2nd'] || '',
+        static2: obj['Static 2nd'] || '',
       });
       continue;
     }

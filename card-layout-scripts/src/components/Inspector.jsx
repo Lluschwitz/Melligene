@@ -6,20 +6,22 @@ import {
   DEFAULT_PATTERN,
   ELEMENT_LABELS,
   TEXT_ELEMENTS,
+  anchorOf,
+  isEdgeLocked,
 } from '../lib/defaultLayout.js';
 
 const PENNANT_ELEMENTS = new Set(['pennant1', 'pennant2']);
 
 function Num({ label, value, onChange, min, max, step = 1 }) {
-  const rootRef = useRef(null);
+  const sliderRef = useRef(null);
   const valueRef = useRef(value);
   const onChangeRef = useRef(onChange);
   valueRef.current = value;
   onChangeRef.current = onChange;
 
-  // Native non-passive wheel so preventDefault actually stops the panel scroll
+  // Native non-passive wheel (slider only) so preventDefault actually stops the panel scroll
   useEffect(() => {
-    const el = rootRef.current;
+    const el = sliderRef.current;
     if (!el) return undefined;
     const onWheel = (e) => {
       e.preventDefault();
@@ -37,9 +39,10 @@ function Num({ label, value, onChange, min, max, step = 1 }) {
   }, [min, max, step]);
 
   return (
-    <label className="insp-num" ref={rootRef}>
+    <label className="insp-num">
       <span>{label}</span>
       <input
+        ref={sliderRef}
         type="range"
         min={min}
         max={max}
@@ -114,6 +117,46 @@ function DropShadowEditor({ value, onChange }) {
           )}
         </>
       )}
+    </div>
+  );
+}
+
+function TextField({ label, value, onChange, placeholder }) {
+  return (
+    <label className="insp-color">
+      <span>{label}</span>
+      <input
+        type="text"
+        value={value ?? ''}
+        placeholder={placeholder}
+        onChange={e => onChange(e.target.value)}
+        style={{ gridColumn: '2 / -1' }}
+      />
+    </label>
+  );
+}
+
+/** Which sides of a box get a border ("trbl" = all four) */
+function SidesPicker({ value, onChange }) {
+  const sides = String(value ?? 'trbl');
+  const toggle = k => {
+    const next = ['t', 'r', 'b', 'l'].filter(s => (s === k ? !sides.includes(s) : sides.includes(s)));
+    onChange(next.join(''));
+  };
+  return (
+    <div className="insp-check" style={{ gap: 12 }}>
+      <span style={{ minWidth: 78 }}>Border sides</span>
+      {[
+        ['t', 'Top'],
+        ['r', 'Right'],
+        ['b', 'Bottom'],
+        ['l', 'Left'],
+      ].map(([k, name]) => (
+        <label key={k} style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
+          <input type="checkbox" checked={sides.includes(k)} onChange={() => toggle(k)} />
+          {name[0]}
+        </label>
+      ))}
     </div>
   );
 }
@@ -218,7 +261,17 @@ function LayerOrderEditor({ order, onChange }) {
   );
 }
 
-export function Inspector({ layout, selectedId, onChange, onIconsDirChange, width, onResizeWidth }) {
+// Theme entries (layout.themes keys) that apply to each sheet tab
+const TAB_THEMES = {
+  Larvae: ['Instant', 'Passive', 'Income'],
+  Quests: ['Quest'],
+  Bounties: ['Bounty'],
+  'Final Feasts': ['Final Feast'],
+  Roles: ['Role'],
+  'Actions (4 player)': ['Action'],
+};
+
+export function Inspector({ layout, tab, selectedId, onChange, onIconsDirChange, width, onResizeWidth }) {
   const [iconStatus, setIconStatus] = useState([]);
   const [iconsOpen, setIconsOpen] = useState(false);
   const [themesOpen, setThemesOpen] = useState(true);
@@ -334,12 +387,18 @@ export function Inspector({ layout, selectedId, onChange, onIconsDirChange, widt
       >
         {sel && section ? (
           <>
-            {'x' in section && sel !== 'requirement' && sel !== 'cost' && sel !== 'royalJelly' && (
+            {'x' in section && !isEdgeLocked(layout, sel) && (
               <Num
-                label={sel === 'cardId' ? 'Right inset' : 'X'}
+                label={
+                  anchorOf(layout, sel) === 'right'
+                    ? 'Right inset'
+                    : anchorOf(layout, sel) === 'center'
+                      ? 'X offset'
+                      : 'X'
+                }
                 value={section.x}
-                min={sel === 'cardId' ? 0 : -400}
-                max={800}
+                min={anchorOf(layout, sel) === 'center' ? -600 : -100}
+                max={1100}
                 onChange={v => patch(sel, 'x', v)}
               />
             )}
@@ -347,12 +406,24 @@ export function Inspector({ layout, selectedId, onChange, onIconsDirChange, widt
               <Num label="Y" value={section.y} min={-100} max={1100} onChange={v => patch(sel, 'y', v)} />
             )}
             {'width' in section && (!section.fitWidth || section.fitText) && (
-              <Num label="Width" value={section.width} min={24} max={750} onChange={v => patch(sel, 'width', v)} />
+              <Num
+                label="Width"
+                value={section.width}
+                min={24}
+                max={Math.max(750, layout.canvas?.width || 750)}
+                onChange={v => patch(sel, 'width', v)}
+              />
             )}
             {'height' in section && (
-              <Num label="Height" value={section.height} min={24} max={1050} onChange={v => patch(sel, 'height', v)} />
+              <Num
+                label="Height"
+                value={section.height}
+                min={24}
+                max={Math.max(1050, layout.canvas?.height || 1050)}
+                onChange={v => patch(sel, 'height', v)}
+              />
             )}
-            {'size' in section && sel === 'typeBadge' && (
+            {'size' in section && sel === 'typeBadge' && section.shape !== 'tab' && (
               <Num
                 label="Size"
                 value={section.size}
@@ -389,6 +460,91 @@ export function Inspector({ layout, selectedId, onChange, onIconsDirChange, widt
                 step={0.05}
                 onChange={v => patch(sel, 'iconScale', v)}
               />
+            )}
+
+            {('radius' in section || 'borderSides' in section || 'background' in section) && (
+              <div className="insp-selected-type">
+                <h4>Shape &amp; fill</h4>
+                {'radius' in section && (
+                  <TextField
+                    label="Corner radius"
+                    value={section.radius}
+                    placeholder="e.g. 40px or 50px 12px 55px 3px"
+                    onChange={v => patch(sel, 'radius', v)}
+                  />
+                )}
+                {'borderSides' in section && (
+                  <SidesPicker value={section.borderSides} onChange={v => patch(sel, 'borderSides', v)} />
+                )}
+                {'background' in section && (
+                  <label className="insp-num">
+                    <span>Fill</span>
+                    <select
+                      value={section.background || 'primary'}
+                      onChange={e => patch(sel, 'background', e.target.value)}
+                      style={{ gridColumn: '2 / -1' }}
+                    >
+                      <option value="primary">Theme primary</option>
+                      <option value="background">Theme background</option>
+                      <option value="none">None</option>
+                    </select>
+                  </label>
+                )}
+                {'fillOpacity' in section && (
+                  <Num
+                    label="Fill opacity"
+                    value={section.fillOpacity ?? 1}
+                    min={0}
+                    max={1}
+                    step={0.01}
+                    onChange={v => patch(sel, 'fillOpacity', v)}
+                  />
+                )}
+              </div>
+            )}
+
+            {'fadeBottom' in section && (
+              <Num
+                label="Bottom fade"
+                value={section.fadeBottom ?? 0}
+                min={0}
+                max={400}
+                onChange={v => patch(sel, 'fadeBottom', v)}
+              />
+            )}
+
+            {'text' in section && (
+              <TextField label="Text" value={section.text} onChange={v => patch(sel, 'text', v)} />
+            )}
+
+            {'image' in section && (
+              <TextField
+                label="Icon file"
+                value={section.image}
+                placeholder="Bee Spot.png"
+                onChange={v => patch(sel, 'image', v)}
+              />
+            )}
+
+            {'perFontSize' in section && (
+              <div className="insp-selected-type">
+                <h4>Score</h4>
+                <Num
+                  label="“per” size"
+                  value={section.perFontSize}
+                  min={10}
+                  max={80}
+                  onChange={v => patch(sel, 'perFontSize', v)}
+                />
+                <Num
+                  label="“per” raise"
+                  value={-(section.perOffsetY ?? 0)}
+                  min={-40}
+                  max={80}
+                  onChange={v => patch(sel, 'perOffsetY', -v)}
+                />
+                <Num label="Gap" value={section.gap ?? 14} min={0} max={80} onChange={v => patch(sel, 'gap', v)} />
+              </div>
             )}
 
             {PENNANT_ELEMENTS.has(sel) && (
@@ -561,9 +717,7 @@ export function Inspector({ layout, selectedId, onChange, onIconsDirChange, widt
           );
         })()}
         {(() => {
-          const base = ['Instant', 'Passive', 'Income'];
-          const extra = Object.keys(layout.themes || {}).filter(t => !base.includes(t));
-          const themeKeys = [...base.filter(t => layout.themes?.[t]), ...extra.sort()];
+          const themeKeys = (TAB_THEMES[tab] || TAB_THEMES.Larvae).filter(t => layout.themes?.[t]);
           return themeKeys.map(type => (
           <div key={type} className="insp-theme">
             <h4>{type}</h4>

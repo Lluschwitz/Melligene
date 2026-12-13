@@ -41,6 +41,8 @@ TAG_ALIASES = {
     "Discount": "Discount",
     "(Pot o' Honey)": "Honey Pot",
     "Honey Pot": "Honey Pot",
+    "Pot": "Honey Pot",
+    "(Pot)": "Honey Pot",
     "Quest": "Quest",
     "Recycle": "Recycle",
 }

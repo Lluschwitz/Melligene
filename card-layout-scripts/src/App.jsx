@@ -1,16 +1,36 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Toolbar } from './components/Toolbar.jsx';
 import { CardCanvas } from './components/CardCanvas.jsx';
 import { Inspector } from './components/Inspector.jsx';
 import { ExportModal } from './components/ExportModal.jsx';
 import { useCards } from './hooks/useCards.js';
 import { useLayout } from './hooks/useLayout.js';
+import { resolveLayout } from './lib/defaultLayout.js';
 import './App.css';
 
 export default function App() {
   const cards = useCards();
   const layoutApi = useLayout();
   const [selectedId, setSelectedId] = useState(null);
+
+  // Quest / Bounty / Final Feast / Role cards are laid out separately from the Larva cards:
+  // the canvas + inspector edit the layout that belongs to the card being shown.
+  const currentType = cards.current?.type;
+  const activeLayout = useMemo(
+    () => resolveLayout(layoutApi.layout, currentType),
+    [layoutApi.layout, currentType]
+  );
+  const variantKey = activeLayout?.variant || null;
+  const { updateScoped } = layoutApi;
+  const onActiveLayoutChange = useCallback(
+    (partial, opts) => updateScoped(variantKey, partial, opts),
+    [updateScoped, variantKey]
+  );
+
+  // Selected element may not exist on the next card type's layout
+  useEffect(() => {
+    if (selectedId && activeLayout && !activeLayout[selectedId]) setSelectedId(null);
+  }, [activeLayout, selectedId]);
   const [exportOpen, setExportOpen] = useState(false);
   const [inspectorWidth, setInspectorWidth] = useState(() => {
     const saved = Number(localStorage.getItem('cardDesigner.inspectorWidth'));
@@ -124,8 +144,8 @@ export default function App() {
           {layoutApi.loaded && cards.current ? (
             <CardCanvas
               card={cards.current}
-              layout={layoutApi.layout}
-              onLayoutChange={layoutApi.updateLayout}
+              layout={activeLayout}
+              onLayoutChange={onActiveLayoutChange}
               onGestureStart={layoutApi.beginGesture}
               onGestureEnd={layoutApi.endGesture}
               selectedId={selectedId}
@@ -145,9 +165,10 @@ export default function App() {
         </div>
 
         <Inspector
-          layout={layoutApi.layout}
+          layout={activeLayout}
+          tab={cards.tab}
           selectedId={selectedId}
-          onChange={partial => layoutApi.updateLayout(partial)}
+          onChange={partial => onActiveLayoutChange(partial)}
           onIconsDirChange={onIconsDirChange}
           width={inspectorWidth}
           onResizeWidth={onInspectorResize}
@@ -160,6 +181,7 @@ export default function App() {
         sheetId={cards.sheetId}
         tab={cards.tab}
         layout={layoutApi.layout}
+        landscape={(activeLayout?.canvas?.width || 0) > (activeLayout?.canvas?.height || 0)}
         currentCard={cards.current}
       />
     </div>

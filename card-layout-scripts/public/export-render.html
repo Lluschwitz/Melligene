@@ -21,7 +21,7 @@
     .card-el { position: absolute; z-index: 2; }
     .stat-box {
       display: inline-flex; align-items: center; gap: 4px; box-sizing: border-box;
-      border-style: solid; border-color: #000; border-left: none; border-radius: 0 14px 14px 0;
+      border-style: solid; border-color: #000; border-radius: 0 14px 14px 0;
       color: #111; white-space: nowrap; line-height: 1.1;
     }
     .name-pill {
@@ -31,7 +31,7 @@
     }
     .rj-tab {
       display: inline-flex; align-items: center; justify-content: center; gap: 4px; box-sizing: border-box;
-      border-style: solid; border-color: #000; border-left: none;
+      border-style: solid; border-color: #000;
       border-radius: 0 14px 14px 0; color: #111; line-height: 1.1; white-space: nowrap;
     }
     .pennant { position: relative; display: flex; align-items: flex-start; justify-content: center; flex-shrink: 0; }
@@ -56,6 +56,16 @@
     .type-badge--passive { border-radius: 18%; }
     .type-badge--instant { border-radius: 0; }
     .type-badge--instant .type-badge-icon { transform: rotate(-45deg); }
+    .type-badge--tab { border-radius: 0 40px 40px 0; }
+    .art-wrap { background: #ffffff; }
+    .label-text, .static-text { color: #111; white-space: pre-wrap; box-sizing: border-box; }
+    .spot-img { display: block; width: 100%; height: 100%; object-fit: contain; }
+    .score-row {
+      display: flex; align-items: center; width: 100%; height: 100%;
+      white-space: nowrap; line-height: 1; color: #111; box-sizing: border-box;
+    }
+    .score-per { display: inline-flex; align-items: center; gap: 0.25em; flex-shrink: 0; }
+    .score-per .tag-icon { object-fit: contain; max-width: none; max-height: none; flex-shrink: 0; }
     .effect-text { color: #111; box-sizing: border-box; display: flex; }
     .effect-inner {
       width: 100%; white-space: pre-wrap; word-wrap: break-word; overflow-wrap: break-word;
@@ -82,7 +92,22 @@
   <div id="mount"></div>
   <script>
 (function () {
-  const INLINE_TEXT_TOKENS = [
+  // "<Name> Tag" phrases: case-insensitive, plural allowed, always tried before shorter tokens
+  const TAG_ICON_TOKENS = [
+    { token: 'Bee Tag', file: 'Bee Tag.png', ci: true },
+    { token: 'Beekeeper Tag', file: 'Beekeeper Tag.png', ci: true },
+    { token: 'Brood Nest Tag', file: 'Brood Nest Tag.png', ci: true },
+    { token: 'Discount Tag', file: 'Discount Tag.png', ci: true },
+    { token: 'Honeypot Tag', file: 'Honeypot Tag.png', ci: true },
+    { token: 'Honey Pot Tag', file: 'Honeypot Tag.png', ci: true },
+    { token: 'Quest Tag', file: 'Quest Tag.png', ci: true },
+    { token: 'Recycle Tag', file: 'Recycle Tag.png', ci: true },
+    // Plain "tag(s)": shorter than every phrase above, so those always win
+    { token: 'Generic Tag', file: 'Generic Tag.png', ci: true },
+    { token: 'Tag', file: 'Generic Tag.png', ci: true },
+  ];
+
+  const INLINE_TEXT_TOKENS = TAG_ICON_TOKENS.concat([
     { token: 'Starvation Tokens', file: 'Starvation Token.png' },
     { token: 'Starvation Token', file: 'Starvation Token.png' },
     { token: '(Starvation Token)', file: 'Starvation Token.png' },
@@ -107,6 +132,7 @@
     { token: 'Final Feast', file: 'Final Feast icon.png' },
     { token: '(Queen Bee)', file: 'Queen Bee.png' },
     { token: 'Queen Bee', file: 'Queen Bee.png' },
+    { token: 'Queen', file: 'Queen Bee.png' },
     { token: '(Royal Jelly)', file: 'Royal Jelly.png' },
     { token: 'Royal Jelly', file: 'Royal Jelly.png' },
     { token: '(Income Larva)', file: 'Income Larva.png' },
@@ -121,6 +147,7 @@
     { token: 'Discount', file: 'discount icon.png' },
     { token: '(Bounty)', file: 'Bounty.png' },
     { token: 'Bounty', file: 'Bounty.png' },
+    { token: 'Bounties', file: 'Bounty.png' },
     { token: '(Quest)', file: 'Quest.png' },
     { token: 'Quests', file: 'Quest.png' },
     { token: 'Quest', file: 'Quest.png' },
@@ -135,7 +162,8 @@
     { token: 'Bees', file: 'Bee.png' },
     { token: 'Bee', file: 'Bee.png' },
     { token: '(Larva)', file: 'Larva.png' },
-  ].sort((a, b) => b.token.length - a.token.length);
+    { token: 'Larvae', file: 'Larva.png' },
+  ]).sort((a, b) => b.token.length - a.token.length);
 
   const FIELD_TOKENS = INLINE_TEXT_TOKENS.concat([
     { token: 'Starvation', file: 'Starvation Token.png' },
@@ -191,20 +219,61 @@
     return i ? str.slice(0, i) : '';
   }
 
+  // Mirror of src/lib/tokenMatch.js: every token matches bare or inside a complete "( )" pair,
+  // longer phrases first, "ci" tokens case-insensitive and tried first, plural "s" accepted.
+  var matcherCache = new Map();
+  function buildTokenMatcher(tokens) {
+    if (matcherCache.has(tokens)) return matcherCache.get(tokens);
+    var escapeRe = function (s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); };
+    var ciSource = function (phrase) {
+      return phrase.split(/\s+/).map(function (word) {
+        return word.split('').map(function (ch) {
+          return /[a-z]/i.test(ch) ? '[' + ch.toLowerCase() + ch.toUpperCase() + ']' : escapeRe(ch);
+        }).join('');
+      }).join('\\s+');
+    };
+    var entries = new Map();
+    tokens.forEach(function (t) {
+      var base = t.token.replace(/^\((.*)\)$/, '$1');
+      if (!entries.has(base)) entries.set(base, { base: base, file: t.file, ci: !!t.ci });
+    });
+    var list = Array.from(entries.values()).map(function (e) {
+      e.body = e.ci ? ciSource(e.base) + '[sS]?' : escapeRe(e.base) + 's?';
+      return e;
+    });
+    list.sort(function (a, b) {
+      return a.ci === b.ci ? b.base.length - a.base.length : a.ci ? -1 : 1;
+    });
+    var source = list.map(function (e) {
+      return '\\(' + e.body + '\\)|' + e.body + '(?![A-Za-z])';
+    }).join('|');
+    var matchers = list.map(function (e) {
+      return { file: e.file, re: new RegExp('^(?:\\(' + e.body + '\\)|' + e.body + ')$') };
+    });
+    var result = {
+      re: new RegExp('(' + source + ')', 'g'),
+      fileFor: function (part) {
+        for (var k = 0; k < matchers.length; k++) if (matchers[k].re.test(part)) return matchers[k].file;
+        return undefined;
+      }
+    };
+    matcherCache.set(tokens, result);
+    return result;
+  }
+
   function renderTokenHtml(text, tokens, iconEm) {
     if (!text) return '';
     var style = inlineIconStyle(iconEm);
-    var pattern = tokens.map(t => t.token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-    var re = new RegExp('(' + pattern + ')', 'g');
-    var lookup = Object.fromEntries(tokens.map(t => [t.token, t.file]));
-    var parts = String(text).split(re).filter(function (p) { return p !== ''; });
+    var matcher = buildTokenMatcher(tokens);
+    var fileFor = matcher.fileFor;
+    var parts = String(text).split(matcher.re).filter(function (p) { return p !== ''; });
     var html = '';
     for (var i = 0; i < parts.length; i++) {
       var part = parts[i];
-      var file = lookup[part];
+      var file = fileFor(part);
       if (file) {
         var trail = '';
-        if (i + 1 < parts.length && !lookup[parts[i + 1]]) {
+        if (i + 1 < parts.length && !fileFor(parts[i + 1])) {
           trail = takeLeadingNoLineStart(parts[i + 1]);
           if (trail) parts[i + 1] = parts[i + 1].slice(trail.length);
         }
@@ -248,13 +317,20 @@
   function tagIconHtml(tag, size) {
     if (!tag) return '';
     const trimmed = String(tag).trim();
-    for (const { token, file } of FIELD_TOKENS) {
-      if (trimmed === token || trimmed.toLowerCase() === token.toLowerCase() || trimmed.includes(token)) {
-        return '<img class="tag-icon" src="' + iconUrl(file) + '" alt="' + esc(trimmed) +
-          '" style="width:' + size + 'px;height:' + size + 'px" />';
-      }
+    // Exact (case-insensitive, parentheses optional) match first, then any icon phrase inside
+    const bare = trimmed.replace(/^\((.*)\)$/, '$1').toLowerCase();
+    let file;
+    for (const t of FIELD_TOKENS) {
+      if (t.token.replace(/^\((.*)\)$/, '$1').toLowerCase() === bare) { file = t.file; break; }
     }
-    return '';
+    if (!file) {
+      const m = buildTokenMatcher(FIELD_TOKENS);
+      const hit = trimmed.split(m.re).map(function (p) { return m.fileFor(p); }).find(Boolean);
+      file = hit;
+    }
+    if (!file) return '';
+    return '<img class="tag-icon" src="' + iconUrl(file) + '" alt="' + esc(trimmed) +
+      '" style="width:' + size + 'px;height:' + size + 'px" />';
   }
 
   function alignFlex(ax, ay) {
@@ -473,7 +549,117 @@
     if (type === 'Instant') return 'Instant Larva.png';
     if (type === 'Passive') return 'Passive Larva.png';
     if (type === 'Income') return 'Income Larva.png';
+    if (type === 'Quest') return 'Quest.png';
+    if (type === 'Role') return 'role.png';
+    if (type === 'Bounty') return 'Bounty.png';
+    if (type === 'Final Feast') return 'Final Feast icon.png';
     return null;
+  }
+
+  // ---- Layout engine (copy of the helpers in src/lib/defaultLayout.js + cardFormat.js) ----
+  var CENTERED_IDS = ['name', 'hexagon', 'typeBadge', 'effect', 'flavor'];
+  var LEFT_EDGE_IDS = ['requirement', 'cost', 'royalJelly'];
+
+  function anchorOf(layout, id) {
+    var a = layout && layout[id] && layout[id].anchor;
+    if (a === 'left' || a === 'center' || a === 'right') return a;
+    if (CENTERED_IDS.indexOf(id) >= 0) return 'center';
+    if (id === 'cardId') return 'right';
+    return 'left';
+  }
+
+  function isEdgeLocked(layout, id) {
+    return !layout.variant && LEFT_EDGE_IDS.indexOf(id) >= 0;
+  }
+
+  function resolveLayout(layout, type) {
+    var v = layout.variants;
+    if (!v || !type || !Object.prototype.hasOwnProperty.call(v, type)) return layout;
+    var src = v[type];
+    var out = {
+      iconsDir: layout.iconsDir,
+      themes: layout.themes,
+      pattern: Object.assign({}, layout.pattern, src.pattern || {}),
+      canvas: Object.assign({}, layout.canvas, src.canvas || {}),
+      variant: type
+    };
+    var elementIds = Object.keys(src).filter(function (k) { return k !== 'canvas' && k !== 'layerOrder' && k !== 'pattern'; });
+    out.layerOrder = src.layerOrder && src.layerOrder.length ? src.layerOrder : elementIds;
+    elementIds.forEach(function (k) { out[k] = src[k]; });
+    return out;
+  }
+
+  function sidesWidth(sides, bw) {
+    var s = String(sides == null ? 'trbl' : sides);
+    return ['t', 'r', 'b', 'l'].map(function (k) { return (s.indexOf(k) >= 0 ? bw : 0) + 'px'; }).join(' ');
+  }
+
+  function hexToRgba(hex, alpha) {
+    var h = String(hex || '#000000').replace('#', '');
+    if (h.length === 3) h = h.split('').map(function (c) { return c + c; }).join('');
+    var n = parseInt(h, 16);
+    if (isNaN(n)) return 'rgba(0,0,0,' + alpha + ')';
+    return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + alpha + ')';
+  }
+
+  function fillColor(bg, theme, opacity) {
+    if (bg === 'none') return 'transparent';
+    var base = bg === 'background' ? theme.background : (bg == null || bg === 'primary') ? theme.primary : bg;
+    var o = opacity == null ? 1 : Number(opacity);
+    return isFinite(o) && o < 1 && /^#/.test(base) ? hexToRgba(base, Math.max(0, o)) : base;
+  }
+
+  var BARE_NUMBER = /^[-+\u2212]?\d+(\.\d+)?$/;
+  function withIcon(text, icon) {
+    var t = String(text == null ? '' : text).trim();
+    if (!t || !icon || !BARE_NUMBER.test(t)) return t;
+    return t + '\u2009' + icon;
+  }
+  function signedText(text) {
+    var t = String(text == null ? '' : text).trim();
+    if (!t) return '';
+    return /^\d/.test(t) && BARE_NUMBER.test(t) ? '+' + t : t;
+  }
+  function staticLine(value) {
+    var v = signedText(value);
+    return v ? v + ' Royal Jelly at the end of the game' : '';
+  }
+
+  /** Absolute position CSS. anchor: 'center' (x = offset from middle), 'left', 'right' (x = inset) */
+  function placeStyle(el, anchor, rotate) {
+    var rot = rotate === false ? 0 : (el.rotation || 0);
+    var fit = !!el.fitWidth && !el.fitText;
+    var base = 'top:' + (el.y || 0) + 'px;width:' + (fit ? 'max-content' : el.width + 'px') +
+      ';height:' + el.height + 'px;';
+    if (anchor === 'center') {
+      return base + 'left:50%;transform:translateX(calc(-50% + ' + (el.x || 0) + 'px))' +
+        (rot || el.forceRotate ? ' rotate(' + rot + 'deg)' : '') + ';transform-origin:center center;';
+    }
+    var rotCss = rot ? 'transform:rotate(' + rot + 'deg);transform-origin:center center;' : '';
+    if (anchor === 'right') return base + 'right:' + (el.x || 0) + 'px;left:auto;' + rotCss;
+    return base + 'left:' + (el.x || 0) + 'px;' + rotCss;
+  }
+
+  /** Border + fill for the flat tabs (requirement / cost / royal jelly / tab badge) */
+  function tabCss(el, anchor, theme, defaultBw) {
+    var bw = el.borderWidth != null ? el.borderWidth : defaultBw;
+    var sides = el.borderSides != null ? el.borderSides : (anchor === 'right' ? 'tbl' : 'trb');
+    return 'background:' + fillColor(el.background, theme, el.fillOpacity) +
+      ';border-style:solid;border-color:#000;border-width:' + sidesWidth(sides, bw) +
+      ';border-radius:' + (el.radius || (anchor === 'right' ? '14px 0 0 14px' : '0 14px 14px 0')) + ';';
+  }
+
+  /** Optional filled + bordered panel behind a text element (`background` set on the element) */
+  function boxDecorCss(el, theme) {
+    if (!el || !el.background || el.background === 'none') return '';
+    var bw = el.borderWidth || 0;
+    return 'background:' + fillColor(el.background, theme, el.fillOpacity) + ';border-style:' +
+      (bw ? 'solid' : 'none') + ';border-color:#000;border-width:' + sidesWidth(el.borderSides, bw) + ';' +
+      (el.radius ? 'border-radius:' + el.radius + ';' : '');
+  }
+
+  function textAlignOf(el) {
+    return el.alignX === 'left' ? 'left' : el.alignX === 'right' ? 'right' : 'center';
   }
 
   function typeBadgeHtml(type, size) {
@@ -508,41 +694,50 @@
   function displayName(card) {
     const n = (card.name || '').trim();
     if (n) return n;
-    if (card.id) return 'Larva #' + card.id;
+    var prefix = ['Quest', 'Bounty', 'Final Feast', 'Role'].indexOf(card.type) >= 0 ? card.type : 'Larva';
+    if (card.id) return prefix + ' #' + card.id;
     return 'Untitled';
   }
 
-  function buildCardHtml(card, layout, scaleX, scaleY) {
+  function fwCss(el) { return el.fontWeight ? 'font-weight:' + el.fontWeight + ';' : ''; }
+  function lhCss(el) { return el.lineHeight ? 'line-height:' + el.lineHeight + ';' : ''; }
+  function padCss(el) { return el.padding != null ? 'padding:' + el.padding + 'px;' : ''; }
+
+  function buildCardHtml(card, baseLayout, scaleX, scaleY) {
     const type = card.type || 'Instant';
+    // Quest / Bounty / Final Feast / Role have their own layouts; everything else uses the base one
+    const layout = resolveLayout(baseLayout, type);
     const theme = (layout.themes && layout.themes[type]) || layout.themes.Instant || {
       primary: '#FFD666', background: '#FFF5D6', patternOpacity: 0.18
     };
+    const anchor = function (id) { return anchorOf(layout, id); };
+    const z = function (id) { return layerZ(layout, id); };
     const cw = layout.canvas.width;
     const ch = layout.canvas.height;
-    const reqEl = layout.requirement || {};
-    const costEl = layout.cost || {};
-    const nameEl = layout.name || {};
-    const rjEl = layout.royalJelly || {};
-    const p1 = layout.pennant1 || {};
-    const p2 = layout.pennant2 || {};
-    const hex = layout.hexagon || {};
-    const tb = layout.typeBadge || {};
-    const ef = layout.effect || {};
-    const fl = layout.flavor || {};
-    const pcEl = layout.playerCount || {};
-    const idEl = layout.cardId || {};
+    const reqEl = layout.requirement;
+    const costEl = layout.cost;
+    const nameEl = layout.name;
+    const rjEl = layout.royalJelly;
+    const p1 = layout.pennant1;
+    const p2 = layout.pennant2;
+    const hex = layout.hexagon;
+    const art = layout.art;
+    const tb = layout.typeBadge;
+    const lb = layout.label;
+    const ef = layout.effect;
+    const fl = layout.flavor;
+    const pcEl = layout.playerCount;
+    const idEl = layout.cardId;
     const pattern = layout.pattern || {};
 
-    const req = (card.requirementIcons || '').trim();
-    const cost = (card.cost || '').trim();
-    const rj = (card.royalJelly || '').trim();
+    const req = withIcon(card.requirementIcons, reqEl && reqEl.appendIcon);
+    const cost = withIcon(card.cost, costEl && costEl.appendIcon);
+    const rj = withIcon(card.royalJelly, rjEl && rjEl.appendIcon);
     const tags = [card.tag1, card.tag2].map(t => (t || '').trim()).filter(Boolean);
     const tagLeft = tags.length >= 2 ? tags[0] : null;
     const tagRight = tags.length >= 2 ? tags[1] : (tags[0] || null);
     const playerCountText = String(card.playerCount || '').trim();
     const cardIdText = card.id != null && String(card.id).trim() !== '' ? String(card.id).trim() : '';
-    const badgeSize = tb.size || tb.width || 110;
-    const badgeTop = tb.y || 0;
     const sx = scaleX == null ? 1 : scaleX;
     const sy = scaleY == null ? sx : scaleY;
 
@@ -555,54 +750,83 @@
     html += '<div class="card-pattern" style="background-image:' + crosshatch(theme.patternOpacity, pattern) +
       ';background-repeat:repeat;"></div>';
 
-    const hexBw = hex.borderWidth || 8;
-    const clip = hexClipPath(hex.rotation == null ? 90 : hex.rotation);
-    html += '<div class="card-el hexagon-wrap" style="' + centeredStyle(hex, false) +
-      'z-index:' + layerZ(layout, 'hexagon') + ';">';
-    html += '<div class="hex-outer" style="clip-path:' + clip + '">';
-    html += '<div class="hex-inner" style="clip-path:' + clip + ';width:calc(100% - ' + (hexBw * 2) +
-      'px);height:calc(100% - ' + (hexBw * 2) + 'px);">';
-    html += '<div class="hex-placeholder"></div>';
-    html += '</div></div></div>';
+    if (hex) {
+      const hexBw = hex.borderWidth || 8;
+      const clip = hexClipPath(hex.rotation == null ? 90 : hex.rotation);
+      html += '<div class="card-el hexagon-wrap" style="' + placeStyle(hex, anchor('hexagon'), false) +
+        'z-index:' + z('hexagon') + ';">';
+      html += '<div class="hex-outer" style="clip-path:' + clip + '">';
+      html += '<div class="hex-inner" style="clip-path:' + clip + ';width:calc(100% - ' + (hexBw * 2) +
+        'px);height:calc(100% - ' + (hexBw * 2) + 'px);">';
+      html += '<div class="hex-placeholder"></div>';
+      html += '</div></div></div>';
+    }
 
-    if (req) {
-      var reqPos = Object.assign({}, reqEl, { x: 0, fitWidth: reqEl.fitText ? false : reqEl.fitWidth });
-      html += '<div class="card-el" style="' + cornerStyle(reqPos) + 'z-index:' +
-        layerZ(layout, 'requirement') + ';text-shadow:' + shadowCssObj(reqEl.dropShadow) + ';">';
-      html += '<div class="stat-box"' + fitAttr(reqEl) + ' style="background:' + theme.primary +
-        ';border-width:' + (reqEl.borderWidth || 4) + 'px;padding:' + (reqEl.padding || 10) +
+    if (art) {
+      const fade = art.fadeBottom
+        ? '-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - ' + art.fadeBottom +
+          'px),transparent);mask-image:linear-gradient(to bottom,#000 calc(100% - ' + art.fadeBottom +
+          'px),transparent);'
+        : '';
+      html += '<div class="card-el art-wrap" style="' + placeStyle(art, anchor('art')) + 'z-index:' + z('art') +
+        ';border-style:' + (art.borderWidth ? 'solid' : 'none') + ';border-color:#000;border-width:' +
+        sidesWidth(art.borderSides, art.borderWidth || 0) + ';' +
+        (art.radius ? 'border-radius:' + art.radius + ';' : '') + fade + '"></div>';
+    }
+
+    if (reqEl && req) {
+      var reqPos = Object.assign({}, reqEl, {
+        x: isEdgeLocked(layout, 'requirement') ? 0 : reqEl.x,
+        fitWidth: reqEl.fitText ? false : reqEl.fitWidth
+      });
+      html += '<div class="card-el" style="' + placeStyle(reqPos, anchor('requirement')) + 'z-index:' +
+        z('requirement') + ';text-shadow:' + shadowCssObj(reqEl.dropShadow) + ';">';
+      html += '<div class="stat-box"' + fitAttr(reqEl) + ' style="' + tabCss(reqEl, anchor('requirement'), theme, 4) +
+        'padding:' + (reqEl.padding || 10) +
         'px;font-size:' + (reqEl.fontSize || 22) + 'px;font-weight:' + (reqEl.fontWeight || 700) +
         ';width:' + (reqEl.fitText || reqEl.fitWidth === false ? '100%' : 'max-content') +
         ';height:100%;box-sizing:border-box;' + alignOrFit(reqEl) + '">' +
         fitContentWrap(reqEl, renderFieldHtml(req, reqEl.iconEm)) + '</div></div>';
     }
-    if (cost) {
-      var costPos = Object.assign({}, costEl, { x: 0, fitWidth: costEl.fitText ? false : costEl.fitWidth });
-      html += '<div class="card-el" style="' + cornerStyle(costPos) + 'z-index:' +
-        layerZ(layout, 'cost') + ';text-shadow:' + shadowCssObj(costEl.dropShadow) + ';">';
-      html += '<div class="stat-box"' + fitAttr(costEl) + ' style="background:' + theme.primary +
-        ';border-width:' + (costEl.borderWidth || 4) + 'px;padding:' + (costEl.padding || 10) +
+    if (costEl && cost) {
+      var costPos = Object.assign({}, costEl, {
+        x: isEdgeLocked(layout, 'cost') ? 0 : costEl.x,
+        fitWidth: costEl.fitText ? false : costEl.fitWidth
+      });
+      html += '<div class="card-el" style="' + placeStyle(costPos, anchor('cost')) + 'z-index:' +
+        z('cost') + ';text-shadow:' + shadowCssObj(costEl.dropShadow) + ';">';
+      html += '<div class="stat-box"' + fitAttr(costEl) + ' style="' + tabCss(costEl, anchor('cost'), theme, 4) +
+        'padding:' + (costEl.padding || 10) +
         'px;font-size:' + (costEl.fontSize || 22) + 'px;font-weight:' + (costEl.fontWeight || 700) +
         ';width:' + (costEl.fitText || costEl.fitWidth === false ? '100%' : 'max-content') +
         ';height:100%;box-sizing:border-box;' + alignOrFit(costEl) + '">' +
         fitContentWrap(costEl, renderFieldHtml(cost, costEl.iconEm)) + '</div></div>';
     }
 
-    html += '<div class="card-el" style="' + centeredStyleFit(nameEl) + 'z-index:' +
-      layerZ(layout, 'name') + ';">';
-    html += '<div class="name-pill"' + fitAttr(nameEl) + ' style="background:' + theme.primary +
-      ';border-width:' + (nameEl.borderWidth || 5) + 'px;padding:' + (nameEl.paddingY || 10) + 'px ' +
-      (nameEl.paddingX || 28) + 'px;font-size:' + (nameEl.fontSize || 28) + 'px;font-weight:' +
-      (nameEl.fontWeight || 700) + ';width:' + (nameEl.fitText || !nameEl.fitWidth ? '100%' : 'max-content') +
-      ';height:100%;box-sizing:border-box;text-shadow:' + shadowCssObj(nameEl.dropShadow) + ';' +
-      alignOrFit(nameEl) + '">' + fitContentWrap(nameEl, esc(displayName(card))) + '</div></div>';
+    if (nameEl) {
+      html += '<div class="card-el" style="' +
+        placeStyle(Object.assign({}, nameEl, { fitWidth: nameEl.fitText ? false : nameEl.fitWidth }), anchor('name')) +
+        'z-index:' + z('name') + ';">';
+      html += '<div class="name-pill"' + fitAttr(nameEl) + ' style="background:' +
+        fillColor(nameEl.background, theme, nameEl.fillOpacity) +
+        ';border-width:' + (nameEl.borderWidth || 5) + 'px;' +
+        (nameEl.radius ? 'border-radius:' + nameEl.radius + ';' : '') +
+        lhCss(nameEl) + 'padding:' + (nameEl.paddingY || 10) + 'px ' +
+        (nameEl.paddingX || 28) + 'px;font-size:' + (nameEl.fontSize || 28) + 'px;font-weight:' +
+        (nameEl.fontWeight || 700) + ';width:' + (nameEl.fitText || !nameEl.fitWidth ? '100%' : 'max-content') +
+        ';height:100%;box-sizing:border-box;text-shadow:' + shadowCssObj(nameEl.dropShadow) + ';' +
+        alignOrFit(nameEl) + '">' + fitContentWrap(nameEl, esc(displayName(card))) + '</div></div>';
+    }
 
-    if (rj) {
-      var rjPos = Object.assign({}, rjEl, { x: 0, fitWidth: rjEl.fitText ? false : rjEl.fitWidth });
-      html += '<div class="card-el" style="' + cornerStyle(rjPos) + 'z-index:' +
-        layerZ(layout, 'royalJelly') + ';">';
-      html += '<div class="rj-tab"' + fitAttr(rjEl) + ' style="background:' + theme.primary +
-        ';border-width:' + (rjEl.borderWidth || 3) + 'px;padding:' + (rjEl.paddingY || 6) + 'px ' +
+    if (rjEl && rj) {
+      var rjPos = Object.assign({}, rjEl, {
+        x: isEdgeLocked(layout, 'royalJelly') ? 0 : rjEl.x,
+        fitWidth: rjEl.fitText ? false : rjEl.fitWidth
+      });
+      html += '<div class="card-el" style="' + placeStyle(rjPos, anchor('royalJelly')) + 'z-index:' +
+        z('royalJelly') + ';">';
+      html += '<div class="rj-tab"' + fitAttr(rjEl) + ' style="' + tabCss(rjEl, anchor('royalJelly'), theme, 3) +
+        'padding:' + (rjEl.paddingY || 6) + 'px ' +
         (rjEl.paddingX || 16) + 'px;font-size:' + (rjEl.fontSize || 18) +
         'px;font-weight:' + (rjEl.fontWeight || 700) + ';width:' +
         (rjEl.fitText || rjEl.fitWidth === false ? '100%' : 'max-content') +
@@ -611,57 +835,118 @@
         fitContentWrap(rjEl, renderFieldHtml(rj, rjEl.iconEm)) + '</div></div>';
     }
 
-    if (tagLeft) {
-      html += '<div class="card-el" style="' + cornerStyle(p1) + 'z-index:' + layerZ(layout, 'pennant1') + ';">' +
+    if (p1 && tagLeft) {
+      html += '<div class="card-el" style="' + placeStyle(p1, anchor('pennant1')) + 'z-index:' + z('pennant1') + ';">' +
         pennantHtml(p1, theme.primary, tagIconHtml(tagLeft, p1.iconSize || 36)) + '</div>';
     }
-    if (tagRight) {
-      html += '<div class="card-el" style="' + cornerStyle(p2) + 'z-index:' + layerZ(layout, 'pennant2') + ';">' +
+    if (p2 && tagRight) {
+      html += '<div class="card-el" style="' + placeStyle(p2, anchor('pennant2')) + 'z-index:' + z('pennant2') + ';">' +
         pennantHtml(p2, theme.primary, tagIconHtml(tagRight, p2.iconSize || 36)) + '</div>';
     }
 
-    var badgeShape = type === 'Instant' ? 'instant' : type === 'Passive' ? 'passive' : 'income';
-    var badgeRot = (tb.rotation || 0) + (type === 'Instant' ? 45 : 0);
-    html += '<div class="card-el type-badge type-badge--' + badgeShape + '" style="top:' + badgeTop +
-      'px;left:50%;width:' + badgeSize + 'px;height:' + badgeSize + 'px;background:' + theme.primary +
-      ';border-width:' + (tb.borderWidth || 5) + 'px;z-index:' + layerZ(layout, 'typeBadge') +
-      ';transform:translateX(calc(-50% + ' + (tb.x || 0) + 'px)) rotate(' + badgeRot +
-      'deg);transform-origin:center center;">' +
-      typeBadgeHtml(type, badgeSize * (tb.iconScale || 0.7)) + '</div>';
+    if (tb) {
+      const badgeTab = tb.shape === 'tab';
+      const themeVariant = layout.themes && layout.themes[type] && layout.themes[type].badgeVariant;
+      const badgeShape = tb.shape === 'circle'
+        ? 'income'
+        : badgeTab ? 'tab'
+        : (themeVariant || (type === 'Instant' ? 'instant' : type === 'Passive' ? 'passive' : 'income'));
+      if (badgeTab) {
+        html += '<div class="card-el type-badge type-badge--tab" style="' +
+          placeStyle(Object.assign({}, tb, { fitWidth: false }), anchor('typeBadge')) +
+          tabCss(tb, anchor('typeBadge'), theme, 5) + 'z-index:' + z('typeBadge') + ';">' +
+          typeBadgeHtml(type, Math.min(tb.width || 0, tb.height || 0) * (tb.iconScale || 0.7)) + '</div>';
+      } else {
+        const badgeSize = tb.size || tb.width || 110;
+        const badgeRot = (tb.rotation || 0) + (badgeShape === 'instant' ? 45 : 0);
+        html += '<div class="card-el type-badge type-badge--' + badgeShape + '" style="' +
+          placeStyle(Object.assign({}, tb, { width: badgeSize, height: badgeSize, fitWidth: false, rotation: badgeRot, forceRotate: true }),
+            anchor('typeBadge')) +
+          'background:' + theme.primary + ';border-width:' + (tb.borderWidth || 5) + 'px;z-index:' + z('typeBadge') +
+          ';">' + typeBadgeHtml(type, badgeSize * (tb.iconScale || 0.7)) + '</div>';
+      }
+    }
 
-    var efAlign = alignFlex(ef.alignX, ef.alignY);
-    var efTextAlign = ef.alignX === 'left' ? 'left' : ef.alignX === 'right' ? 'right' : 'center';
-    html += '<div class="card-el effect-text" style="' + centeredStyle(ef) + 'z-index:' +
-      layerZ(layout, 'effect') + ';' + (ef.fitText ? '' : efAlign) + '">';
-    html += '<div class="effect-inner"' + fitAttr(ef) + ' style="width:100%;height:100%;box-sizing:border-box;font-size:' +
-      (ef.fontSize || 20) + 'px;line-height:' + (ef.lineHeight || 1.35) + ';font-weight:' +
-      (ef.fontWeight || 500) + ';padding:' + (ef.padding != null ? ef.padding : 12) + 'px;text-shadow:' +
-      shadowCssObj(ef.dropShadow) + ';' + (ef.fitText ? fitAlignStyle(ef) : 'text-align:' + efTextAlign + ';') +
-      '">' + fitContentWrap(ef, renderEffectHtml(card.effect, ef.iconEm)) + '</div></div>';
+    if (lb) {
+      html += '<div class="card-el label-text"' + fitAttr(lb) + ' style="' + placeStyle(lb, anchor('label')) +
+        'z-index:' + z('label') + ';font-size:' + (lb.fontSize || 20) + 'px;' + fwCss(lb) + lhCss(lb) + padCss(lb) +
+        'text-align:' + textAlignOf(lb) + ';text-shadow:' + shadowCssObj(lb.dropShadow) + ';' +
+        alignOrFit(lb) + '">' + fitContentWrap(lb, esc(lb.text || '')) + '</div>';
+    }
 
-    if ((card.flavor || '').trim()) {
-      html += '<div class="card-el flavor-text"' + fitAttr(fl) + ' style="' + centeredStyle(fl) +
-        'z-index:' + layerZ(layout, 'flavor') + ';font-size:' + (fl.fontSize || 14) +
+    if (ef) {
+      var efAlign = alignFlex(ef.alignX, ef.alignY);
+      var efTextAlign = textAlignOf(ef);
+      html += '<div class="card-el effect-text" style="' + placeStyle(ef, anchor('effect')) + 'z-index:' +
+        z('effect') + ';' + (ef.fitText ? '' : efAlign) + boxDecorCss(ef, theme) + '">';
+      html += '<div class="effect-inner"' + fitAttr(ef) + ' style="width:100%;height:100%;box-sizing:border-box;font-size:' +
+        (ef.fontSize || 20) + 'px;line-height:' + (ef.lineHeight || 1.35) + ';font-weight:' +
+        (ef.fontWeight || 500) + ';padding:' + (ef.padding != null ? ef.padding : 12) + 'px;text-shadow:' +
+        shadowCssObj(ef.dropShadow) + ';' + (ef.fitText ? fitAlignStyle(ef) : 'text-align:' + efTextAlign + ';') +
+        '">' + fitContentWrap(ef, renderEffectHtml(card.effect, ef.iconEm)) + '</div></div>';
+    }
+
+    if (fl && (card.flavor || '').trim()) {
+      html += '<div class="card-el flavor-text"' + fitAttr(fl) + ' style="' + placeStyle(fl, anchor('flavor')) +
+        'z-index:' + z('flavor') + ';font-size:' + (fl.fontSize || 14) +
         'px;line-height:' + (fl.lineHeight || 1.3) + ';color:' + (fl.color || '#666') +
         ';text-shadow:' + shadowCssObj(fl.dropShadow) + ';box-sizing:border-box;' +
         alignOrFit(fl) + '">' + fitContentWrap(fl, esc(card.flavor)) + '</div>';
     }
 
-    if (playerCountText) {
+    // Final Feast scoring columns
+    const perTag = (card.tag1 || '').trim();
+    [1, 2].forEach(function (n) {
+      const score = String(card['scoring' + n] || '').trim();
+      const stat = String(card['static' + n] || '').trim();
+
+      const spot = layout['spot' + n];
+      if (spot && (score || stat)) {
+        html += '<div class="card-el" style="' + placeStyle(spot, anchor('spot' + n)) + 'z-index:' + z('spot' + n) +
+          ';"><img class="spot-img" src="' + iconUrl(spot.image || 'Bee Spot.png') + '" alt="" /></div>';
+      }
+
+      const sc = layout['score' + n];
+      if (sc && score) {
+        const perSize = sc.perFontSize || 26;
+        const perIcon = perTag ? tagIconHtml(perTag, Math.round(perSize * 1.35)) : '';
+        html += '<div class="card-el" style="' + placeStyle(sc, anchor('score' + n)) + 'z-index:' + z('score' + n) +
+          ';text-shadow:' + shadowCssObj(sc.dropShadow) + ';">' +
+          '<div class="score-row" style="' + alignFlex(sc.alignX, sc.alignY) + 'gap:' + (sc.gap != null ? sc.gap : 14) +
+          'px;font-size:' + sc.fontSize + 'px;' + fwCss(sc) + '"><span>' + esc(score) + '</span>' +
+          renderFieldHtml('(Royal Jelly)', sc.iconEm != null ? sc.iconEm : 0.88) +
+          (perIcon
+            ? '<span class="score-per" style="font-size:' + perSize + 'px;font-weight:500;' +
+              (sc.perOffsetY ? 'transform:translateY(' + sc.perOffsetY + 'px);' : '') + '">per' + perIcon + '</span>'
+            : '') +
+          '</div></div>';
+      }
+
+      const st = layout['static' + n];
+      const stText = staticLine(stat);
+      if (st && stText) {
+        html += '<div class="card-el static-text"' + fitAttr(st) + ' style="' + placeStyle(st, anchor('static' + n)) +
+          'z-index:' + z('static' + n) + ';font-size:' + (st.fontSize || 20) + 'px;' + fwCss(st) + lhCss(st) + padCss(st) +
+          'text-align:' + textAlignOf(st) + ';text-shadow:' + shadowCssObj(st.dropShadow) + ';' +
+          alignOrFit(st) + '">' + fitContentWrap(st, esc(stText)) + '</div>';
+      }
+    });
+
+    if (pcEl && playerCountText) {
       var pcPos = Object.assign({}, pcEl, { fitWidth: pcEl.fitText ? false : pcEl.fitWidth });
-      html += '<div class="card-el meta-text"' + fitAttr(pcEl) + ' style="' + cornerStyle(pcPos) +
-        'z-index:' + layerZ(layout, 'playerCount') + ';font-size:' + (pcEl.fontSize || 13) +
+      html += '<div class="card-el meta-text"' + fitAttr(pcEl) + ' style="' + placeStyle(pcPos, anchor('playerCount')) +
+        'z-index:' + z('playerCount') + ';font-size:' + (pcEl.fontSize || 13) +
         'px;font-weight:' + (pcEl.fontWeight || 600) + ';color:' + (pcEl.color || '#666') +
-        ';text-shadow:' + shadowCssObj(pcEl.dropShadow) + ';box-sizing:border-box;' +
+        ';text-shadow:' + shadowCssObj(pcEl.dropShadow) + ';box-sizing:border-box;' + boxDecorCss(pcEl, theme) +
         alignOrFit(pcEl, pcEl.alignX || 'left', pcEl.alignY) + '">' +
         fitContentWrap(pcEl, esc(playerCountText)) + '</div>';
     }
-    if (cardIdText) {
+    if (idEl && cardIdText) {
       var idPos = Object.assign({}, idEl, { fitWidth: idEl.fitText ? false : idEl.fitWidth });
-      html += '<div class="card-el meta-text"' + fitAttr(idEl) + ' style="' + cornerStyleRight(idPos) +
-        'z-index:' + layerZ(layout, 'cardId') + ';font-size:' + (idEl.fontSize || 13) +
+      html += '<div class="card-el meta-text"' + fitAttr(idEl) + ' style="' + placeStyle(idPos, anchor('cardId')) +
+        'z-index:' + z('cardId') + ';font-size:' + (idEl.fontSize || 13) +
         'px;font-weight:' + (idEl.fontWeight || 600) + ';color:' + (idEl.color || '#666') +
-        ';text-shadow:' + shadowCssObj(idEl.dropShadow) + ';box-sizing:border-box;' +
+        ';text-shadow:' + shadowCssObj(idEl.dropShadow) + ';box-sizing:border-box;' + boxDecorCss(idEl, theme) +
         alignOrFit(idEl, idEl.alignX || 'right', idEl.alignY) + '">' +
         fitContentWrap(idEl, esc(cardIdText)) + '</div>';
     }
@@ -672,13 +957,14 @@
 
   window.fitExportTexts = fitExportTexts;
 
-  window.renderExportCard = function (card, layout, w, h) {
+  window.renderExportCard = function (card, baseLayout, w, h) {
+    const layout = resolveLayout(baseLayout, card.type || 'Instant');
     const mount = document.getElementById('mount');
     const cw = layout.canvas.width;
     const ch = layout.canvas.height;
     const sx = (w || cw) / cw;
     const sy = (h || ch) / ch;
-    mount.innerHTML = buildCardHtml(card, layout, sx, sy);
+    mount.innerHTML = buildCardHtml(card, baseLayout, sx, sy);
     // Wrapper so screenshot size matches requested w×h
     const root = mount.querySelector('.card-root');
     if (root && (sx !== 1 || sy !== 1)) {
@@ -695,8 +981,10 @@
     fitExportTexts(mount);
   };
 
-  window.renderExportSheet = function (cards, layout, cardW, cardH, cols, rows) {
+  window.renderExportSheet = function (cards, baseLayout, cardW, cardH, cols, rows) {
     const mount = document.getElementById('mount');
+    const first = (cards && cards[0] && cards[0].type) || 'Instant';
+    const layout = resolveLayout(baseLayout, first);
     const cw = layout.canvas.width;
     const ch = layout.canvas.height;
     const sx = cardW / cw;
@@ -716,7 +1004,7 @@
       cell.style.overflow = 'hidden';
       cell.style.background = '#222';
       if (cards[i]) {
-        cell.innerHTML = buildCardHtml(cards[i], layout, sx, sy);
+        cell.innerHTML = buildCardHtml(cards[i], baseLayout, sx, sy);
         const root = cell.querySelector('.card-root');
         if (root) root.removeAttribute('id');
       }

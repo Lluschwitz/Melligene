@@ -29,7 +29,7 @@ async function fetchCsvPublic(sheetId, tab) {
   return await res.text();
 }
 
-async function fetchViaServiceAccount(sheetId, tab) {
+async function fetchViaServiceAccount(sheetId, tab, { syncIcons = true } = {}) {
   const { google } = await import('googleapis');
   const auth = new google.auth.GoogleAuth({
     keyFile: CREDENTIALS,
@@ -52,6 +52,7 @@ async function fetchViaServiceAccount(sheetId, tab) {
   }).join(',')).join('\n');
 
   // Sync icons from parent Drive folder
+  if (!syncIcons) return csv;
   try {
     const meta = await drive.files.get({ fileId: sheetId, fields: 'parents', supportsAllDrives: true });
     const parentId = meta.data.parents?.[0];
@@ -97,7 +98,7 @@ export function parseCached(tab = DEFAULT_TAB) {
   return { cards, count: cards.length, mode: 'cache', fromCache: true, tab };
 }
 
-export async function syncSheet({ sheetId = DEFAULT_SHEET_ID, tab = DEFAULT_TAB } = {}) {
+export async function syncSheet({ sheetId = DEFAULT_SHEET_ID, tab = DEFAULT_TAB, syncIcons = true } = {}) {
   ensureDirs();
   let csv;
   let mode = 'public';
@@ -106,7 +107,7 @@ export async function syncSheet({ sheetId = DEFAULT_SHEET_ID, tab = DEFAULT_TAB 
   try {
     if (fs.existsSync(CREDENTIALS)) {
       mode = 'service-account';
-      csv = await fetchViaServiceAccount(sheetId, tab);
+      csv = await fetchViaServiceAccount(sheetId, tab, { syncIcons });
     } else {
       csv = await fetchCsvPublic(sheetId, tab);
     }
@@ -123,6 +124,33 @@ export async function syncSheet({ sheetId = DEFAULT_SHEET_ID, tab = DEFAULT_TAB 
   const rows = parseCsv(csv);
   const cards = rowsToCards(rows, { tab });
   return { cards, count: cards.length, mode, fromCache, sheetId, tab };
+}
+
+/**
+ * Sync every known tab. Returns the result for `tab` (the currently viewed one)
+ * plus a per-tab summary. Fails only if the requested tab itself fails.
+ */
+export async function syncAllTabs({ sheetId = DEFAULT_SHEET_ID, tab = DEFAULT_TAB } = {}) {
+  const tabs = KNOWN_TABS.includes(tab) ? KNOWN_TABS : [...KNOWN_TABS, tab];
+  const summary = [];
+  let current = null;
+  let currentError = null;
+  let iconsSynced = false;
+
+  for (const t of tabs) {
+    try {
+      const r = await syncSheet({ sheetId, tab: t, syncIcons: !iconsSynced });
+      iconsSynced = true;
+      summary.push({ tab: t, ok: true, count: r.count, mode: r.mode, fromCache: r.fromCache });
+      if (t === tab) current = r;
+    } catch (err) {
+      summary.push({ tab: t, ok: false, error: err.message });
+      if (t === tab) currentError = err;
+    }
+  }
+
+  if (!current) throw currentError || new Error('Sync failed');
+  return { ...current, tabs: summary };
 }
 
 export function hasServiceAccount() {

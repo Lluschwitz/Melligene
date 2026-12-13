@@ -1,4 +1,5 @@
 import { FIELD_TOKENS, INLINE_TEXT_TOKENS, iconUrl } from './icons.js';
+import { buildTokenMatcher } from './tokenMatch.js';
 
 /** Inline icon style capped to the text line box. iconEm scales relative to 1em. */
 export function inlineIconStyle(iconEm = 1) {
@@ -65,16 +66,13 @@ export function prepareWrapText(text) {
 }
 
 function splitByTokens(text, tokens) {
-  const sorted = [...tokens].sort((a, b) => b.token.length - a.token.length);
-  const pattern = sorted.map(t => t.token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-  if (!pattern) return [{ type: 'text', value: String(text) }];
-  const re = new RegExp(`(${pattern})`, 'g');
-  const lookup = Object.fromEntries(sorted.map(t => [t.token, t.file]));
+  const { re, fileFor } = buildTokenMatcher(tokens);
+  if (!re) return [{ type: 'text', value: String(text) }];
   return String(text)
     .split(re)
     .filter(part => part !== '')
     .map(part => {
-      const file = lookup[part];
+      const file = fileFor(part);
       return file ? { type: 'icon', value: part, file } : { type: 'text', value: part };
     });
 }
@@ -144,35 +142,23 @@ export function renderFieldIcons(text, iconEm = 1) {
 export function renderTagIcon(tag, sizePx) {
   if (!tag) return null;
   const trimmed = String(tag).trim();
-  const sorted = [...FIELD_TOKENS].sort((a, b) => b.token.length - a.token.length);
   const style = sizePx
     ? { width: sizePx, height: sizePx, objectFit: 'contain', display: 'block' }
     : undefined;
-  for (const { token, file } of sorted) {
-    if (trimmed === token || trimmed.toLowerCase() === token.toLowerCase()) {
-      return (
-        <img
-          src={iconUrl(file)}
-          alt={trimmed}
-          className="tag-icon"
-          style={style}
-          draggable={false}
-        />
-      );
-    }
-  }
-  for (const { token, file } of sorted) {
-    if (trimmed.includes(token)) {
-      return (
-        <img
-          src={iconUrl(file)}
-          alt={trimmed}
-          className="tag-icon"
-          style={style}
-          draggable={false}
-        />
-      );
-    }
-  }
-  return null;
+
+  // Exact (case-insensitive, parentheses optional) match first, then any icon phrase inside.
+  const bare = trimmed.replace(/^\((.*)\)$/, '$1').toLowerCase();
+  const exact = [...FIELD_TOKENS].find(t => t.token.replace(/^\((.*)\)$/, '$1').toLowerCase() === bare);
+  const file =
+    exact?.file || splitByTokens(trimmed, FIELD_TOKENS).find(p => p.type === 'icon')?.file;
+  if (!file) return null;
+  return (
+    <img
+      src={iconUrl(file)}
+      alt={trimmed}
+      className="tag-icon"
+      style={style}
+      draggable={false}
+    />
+  );
 }

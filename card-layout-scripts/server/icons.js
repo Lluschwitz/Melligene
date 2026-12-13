@@ -7,21 +7,30 @@ const ROOT = path.resolve(__dirname, '..');
 
 export const REQUIRED_ICONS = [
   'Bee.png',
+  'Bee Spot.png',
+  'Bee Tag.png',
   'Beekeeper.png',
+  'Beekeeper Tag.png',
   'Bonus Hex icon.png',
   'Bounty.png',
   'Brood Nest Icon.png',
+  'Brood Nest Tag.png',
   'discount icon.png',
+  'Discount Tag.png',
   'Final Feast icon.png',
+  'Generic Tag.png',
   'Honey Pot.png',
   'Honey.png',
+  'Honeypot Tag.png',
   'Income Larva.png',
   'Instant Larva.png',
   'Larva.png',
   'Passive Larva.png',
   'Queen Bee.png',
   'Quest.png',
+  'Quest Tag.png',
   'recycle icon.png',
+  'Recycle Tag.png',
   'role.png',
   'Royal Jelly.png',
   'Starvation Token.png',
@@ -32,6 +41,8 @@ export function getSearchDirs(iconsDir) {
   const dirs = [];
   const configured = iconsDir || '../';
   dirs.push(path.resolve(ROOT, configured));
+  // Board-object art (e.g. the Final Feast "Bee Spot") lives in a subfolder of the icons dir
+  dirs.push(path.resolve(ROOT, configured, 'Object Spots'));
   dirs.push(path.join(ROOT, 'assets', 'icons'));
   dirs.push(path.join(ROOT, '.cache', 'icons'));
   return dirs;

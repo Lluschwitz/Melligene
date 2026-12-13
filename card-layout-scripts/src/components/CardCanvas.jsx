@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Card } from './Card.jsx';
-import {
-  CENTERED_ELEMENTS,
-  LEFT_EDGE_ELEMENTS,
-  RESIZABLE_ELEMENTS,
-  RIGHT_ANCHORED_ELEMENTS,
-} from '../lib/defaultLayout.js';
+import { RESIZABLE_ELEMENTS, anchorOf, isEdgeLocked } from '../lib/defaultLayout.js';
 
 const SNAP = 6;
 
@@ -32,21 +27,19 @@ function boxFor(layout, id, canvasW, scale, canvasEl) {
     }
   }
 
-  const w = el.width || el.size || 100;
-  const h = el.height || el.size || 40;
-  let left;
-  let top = el.y || 0;
-
-  if (id === 'typeBadge') {
-    const size = el.size || el.width || 110;
-    left = canvasW / 2 - size / 2 + (el.x || 0);
-    top = el.y || 0;
-    return { left, top, w: size, h: size };
+  let w = el.width || el.size || 100;
+  let h = el.height || el.size || 40;
+  const top = el.y || 0;
+  if (id === 'typeBadge' && el.shape !== 'tab') {
+    w = el.size || el.width || 110;
+    h = w;
   }
 
-  if (CENTERED_ELEMENTS.has(id)) {
+  const anchor = anchorOf(layout, id);
+  let left;
+  if (anchor === 'center') {
     left = canvasW / 2 - w / 2 + (el.x || 0);
-  } else if (RIGHT_ANCHORED_ELEMENTS.has(id)) {
+  } else if (anchor === 'right') {
     left = canvasW - (el.x || 0) - w;
   } else {
     left = el.x || 0;
@@ -147,19 +140,18 @@ export function CardCanvas({
           if (Math.abs(dx) >= Math.abs(dy)) ady = 0;
           else adx = 0;
         }
+        const anchor = anchorOf(layout, d.id);
         // Right-anchored: x is inset from right, so screen +x decreases inset
-        let nx = RIGHT_ANCHORED_ELEMENTS.has(d.id)
-          ? (d.start.x || 0) - adx
-          : (d.start.x || 0) + adx;
+        let nx = anchor === 'right' ? (d.start.x || 0) - adx : (d.start.x || 0) + adx;
         let ny = (d.start.y || 0) + ady;
         let gv = false;
         let gh = false;
-        // Left-edge tabs stay flush to the left side of the card
-        if (LEFT_EDGE_ELEMENTS.has(d.id)) {
+        // Larva left-edge tabs stay flush to the left side of the card
+        if (isEdgeLocked(layout, d.id)) {
           nx = 0;
           adx = 0;
         }
-        if (CENTERED_ELEMENTS.has(d.id) && Math.abs(nx) <= SNAP) {
+        if (anchor === 'center' && Math.abs(nx) <= SNAP) {
           nx = 0;
           gv = true;
         }
@@ -209,8 +201,12 @@ export function CardCanvas({
         const h = d.handle || 'se';
         const minW = 40;
         const minH = 24;
+        const anchor = anchorOf(layout, d.id);
+        const rightAnchored = anchor === 'right';
+        const centered = anchor === 'center';
+        const edgeLocked = isEdgeLocked(layout, d.id);
 
-        if (RIGHT_ANCHORED_ELEMENTS.has(d.id)) {
+        if (rightAnchored) {
           // x = inset from right; keep the opposite edge stable
           if (h.includes('e')) {
             newW = d.start.width + dx;
@@ -224,7 +220,7 @@ export function CardCanvas({
           if (h.includes('w')) {
             newW = d.start.width - dx;
             // Left-edge tabs stay flush; don't shift X when dragging the west handle
-            if (!CENTERED_ELEMENTS.has(d.id) && !LEFT_EDGE_ELEMENTS.has(d.id)) {
+            if (!centered && !edgeLocked) {
               newX = (d.start.x || 0) + dx;
             }
           }
@@ -242,10 +238,10 @@ export function CardCanvas({
             if (Math.abs(dx) >= Math.abs(dy)) newH = newW / d.aspect;
             else newW = newH * d.aspect;
             if (h.includes('n')) newY = (d.start.y || 0) + (d.start.height - newH);
-            if (h.includes('w') && !CENTERED_ELEMENTS.has(d.id) && !RIGHT_ANCHORED_ELEMENTS.has(d.id)) {
+            if (h.includes('w') && !centered && !rightAnchored) {
               newX = (d.start.x || 0) + (d.start.width - newW);
             }
-            if (h.includes('e') && RIGHT_ANCHORED_ELEMENTS.has(d.id)) {
+            if (h.includes('e') && rightAnchored) {
               newX = (d.start.x || 0) - (newW - d.start.width);
             }
           }
@@ -262,7 +258,7 @@ export function CardCanvas({
           height: newH,
           fitWidth: false, // manual resize disables hug-content
         };
-        if (d.id === 'typeBadge') {
+        if (d.id === 'typeBadge' && section.shape !== 'tab') {
           next.size = newW;
           next.width = newW;
           next.height = newW;

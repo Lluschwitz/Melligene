@@ -2,6 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { DEFAULT_LAYOUT, mergeLayout } from '../lib/defaultLayout.js';
 import { useHistory } from './useHistory.js';
 
+/** Layout keys that apply to every card type rather than one type's layout */
+const SHARED_KEYS = new Set(['themes', 'pattern', 'iconsDir']);
+
 function applyPartial(layout, partial) {
   const merged = { ...layout };
   for (const key of Object.keys(partial)) {
@@ -75,6 +78,29 @@ export function useLayout() {
     [push, replace]
   );
 
+  /**
+   * Like updateLayout, but element / render-order edits go into the layout of one card type
+   * (layout.variants[variantKey]). Themes, the plus pattern and iconsDir stay shared.
+   * With no variantKey this is just updateLayout (the Larva layout lives at the top level).
+   */
+  const updateScoped = useCallback(
+    (variantKey, partial, opts) => {
+      if (!variantKey) return updateLayout(partial, opts);
+      const shared = {};
+      const own = {};
+      for (const [key, val] of Object.entries(partial)) {
+        (SHARED_KEYS.has(key) ? shared : own)[key] = val;
+      }
+      const next = { ...shared };
+      if (Object.keys(own).length) {
+        const current = layoutRef.current.variants?.[variantKey] || {};
+        next.variants = { [variantKey]: { ...current, ...own } };
+      }
+      return updateLayout(next, opts);
+    },
+    [updateLayout]
+  );
+
   const beginGesture = useCallback(() => {
     if (!draggingRef.current) {
       draggingRef.current = true;
@@ -114,6 +140,7 @@ export function useLayout() {
     layout,
     loaded,
     updateLayout,
+    updateScoped,
     beginGesture,
     endGesture,
     save,

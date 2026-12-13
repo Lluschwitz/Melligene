@@ -28,10 +28,29 @@ export const EFFECT_TOKENS = {
 };
 
 /**
+ * "<Name> Tag" phrases → tag icons. Matched case-insensitively, plural ("Tags") included,
+ * and always tried before the shorter tokens below so "Bee Tag" never becomes Bee icon + "Tag".
+ */
+export const TAG_ICON_TOKENS = [
+  { token: 'Bee Tag', file: 'Bee Tag.png', ci: true },
+  { token: 'Beekeeper Tag', file: 'Beekeeper Tag.png', ci: true },
+  { token: 'Brood Nest Tag', file: 'Brood Nest Tag.png', ci: true },
+  { token: 'Discount Tag', file: 'Discount Tag.png', ci: true },
+  { token: 'Honeypot Tag', file: 'Honeypot Tag.png', ci: true },
+  { token: 'Honey Pot Tag', file: 'Honeypot Tag.png', ci: true },
+  { token: 'Quest Tag', file: 'Quest Tag.png', ci: true },
+  { token: 'Recycle Tag', file: 'Recycle Tag.png', ci: true },
+  // Plain "tag(s)": shorter than every phrase above, so those always win
+  { token: 'Generic Tag', file: 'Generic Tag.png', ci: true },
+  { token: 'Tag', file: 'Generic Tag.png', ci: true },
+];
+
+/**
  * Bare (and parenthesized) phrases replaced with icons in effect / body text.
  * Longer phrases first. Includes plurals and Honey Pot spelling variants.
  */
 export const INLINE_TEXT_TOKENS = [
+  ...TAG_ICON_TOKENS,
   { token: 'Starvation Tokens', file: 'Starvation Token.png' },
   { token: 'Starvation Token', file: 'Starvation Token.png' },
   { token: '(Starvation Token)', file: 'Starvation Token.png' },
@@ -70,6 +89,7 @@ export const INLINE_TEXT_TOKENS = [
   { token: 'Discount', file: 'discount icon.png' },
   { token: '(Bounty)', file: 'Bounty.png' },
   { token: 'Bounty', file: 'Bounty.png' },
+  { token: 'Bounties', file: 'Bounty.png' },
   { token: '(Quest)', file: 'Quest.png' },
   { token: 'Quests', file: 'Quest.png' },
   { token: 'Quest', file: 'Quest.png' },
@@ -84,10 +104,12 @@ export const INLINE_TEXT_TOKENS = [
   { token: 'Bees', file: 'Bee.png' },
   { token: 'Bee', file: 'Bee.png' },
   { token: '(Larva)', file: 'Larva.png' },
+  { token: 'Larvae', file: 'Larva.png' },
 ];
 
 /** Longer phrases first so "Beekeepers" / "Royal Jelly" win over shorter matches */
 export const FIELD_TOKENS = [
+  ...TAG_ICON_TOKENS,
   { token: 'Starvation Tokens', file: 'Starvation Token.png' },
   { token: 'Starvation Token', file: 'Starvation Token.png' },
   { token: '(Starvation Token)', file: 'Starvation Token.png' },
@@ -126,6 +148,7 @@ export const FIELD_TOKENS = [
   { token: 'Starvation', file: 'Starvation Token.png' },
   { token: '(Bounty)', file: 'Bounty.png' },
   { token: 'Bounty', file: 'Bounty.png' },
+  { token: 'Bounties', file: 'Bounty.png' },
   { token: '(Quest)', file: 'Quest.png' },
   { token: 'Quests', file: 'Quest.png' },
   { token: 'Quest', file: 'Quest.png' },
@@ -140,25 +163,35 @@ export const FIELD_TOKENS = [
   { token: 'Bees', file: 'Bee.png' },
   { token: 'Bee', file: 'Bee.png' },
   { token: '(Larva)', file: 'Larva.png' },
+  { token: 'Larvae', file: 'Larva.png' },
 ];
 
 export const ALL_ICON_FILES = [
   'Bee.png',
+  'Bee Spot.png',
+  'Bee Tag.png',
   'Beekeeper.png',
+  'Beekeeper Tag.png',
   'Bonus Hex icon.png',
   'Bounty.png',
   'Brood Nest Icon.png',
+  'Brood Nest Tag.png',
   'discount icon.png',
+  'Discount Tag.png',
   'Final Feast icon.png',
+  'Generic Tag.png',
   'Honey Pot.png',
   'Honey.png',
+  'Honeypot Tag.png',
   'Income Larva.png',
   'Instant Larva.png',
   'Larva.png',
   'Passive Larva.png',
   'Queen Bee.png',
   'Quest.png',
+  'Quest Tag.png',
   'recycle icon.png',
+  'Recycle Tag.png',
   'role.png',
   'Royal Jelly.png',
   'Starvation Token.png',

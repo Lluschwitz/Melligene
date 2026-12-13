@@ -35,27 +35,429 @@ export const DEFAULT_PATTERN = {
   mode: 'brick', // 'grid' | 'brick' | 'checkerboard'
 };
 
+/**
+ * Card types that have their own layout (canvas size + element set) instead of the Larva layout.
+ * Their layouts live in `layout.variants[type]`.
+ */
+export const VARIANT_TYPES = ['Quest', 'Bounty', 'Final Feast', 'Role'];
+
+const PORTRAIT_CANVAS = { width: 750, height: 1050, borderRadius: 28, borderWidth: 8 };
+const LANDSCAPE_CANVAS = { width: 1050, height: 750, borderRadius: 28, borderWidth: 8 };
+
+/** Element ids that live inside a variant but are not elements themselves */
+const VARIANT_RESERVED = new Set(['canvas', 'layerOrder', 'pattern']);
+
+function textEl(o = {}) {
+  return {
+    x: 0,
+    y: 0,
+    width: 100,
+    height: 40,
+    rotation: 0,
+    anchor: 'center',
+    fitWidth: false,
+    fitText: false,
+    alignX: 'center',
+    alignY: 'middle',
+    fontSize: 20,
+    lineHeight: 1.3,
+    fontWeight: 500,
+    padding: 0,
+    iconEm: 1,
+    dropShadow: ds(),
+    ...o,
+  };
+}
+
+function metaEl(o = {}) {
+  return {
+    x: 16,
+    y: 0,
+    width: 160,
+    height: 28,
+    rotation: 0,
+    anchor: 'left',
+    fitWidth: true,
+    fitText: false,
+    alignX: 'left',
+    alignY: 'middle',
+    fontSize: 15,
+    fontWeight: 600,
+    color: '#666666',
+    dropShadow: ds(),
+    ...o,
+  };
+}
+
+function artEl(o = {}) {
+  return {
+    x: 0,
+    y: 0,
+    width: 750,
+    height: 400,
+    rotation: 0,
+    anchor: 'center',
+    borderWidth: 0,
+    borderSides: '',
+    radius: '0',
+    fadeBottom: 0,
+    ...o,
+  };
+}
+
+const FLAVOR_SHADOW = { enabled: true, color: '#000000', opacity: 0.25, angle: 45, distance: 2, blur: 5 };
+
+/**
+ * Per-card-type layouts, matched to the mock ups. Coordinates are measured from the
+ * inside edge of the card border (same as every other element).
+ */
+function buildDefaultVariants() {
+  return {
+    // Portrait: text panel on top, art below, Royal Jelly tab + Quest emblem on the seam
+    Quest: {
+      canvas: { ...PORTRAIT_CANVAS },
+      layerOrder: ['art', 'label', 'effect', 'flavor', 'playerCount', 'cardId', 'royalJelly', 'typeBadge'],
+      art: artEl({ y: 513, width: 750, height: 530, borderWidth: 10, borderSides: 't' }),
+      label: textEl({
+        y: 40,
+        width: 700,
+        height: 78,
+        fontSize: 52,
+        fontWeight: 500,
+        text: 'To complete:',
+      }),
+      effect: textEl({ y: 125, width: 700, height: 270, fitText: true, fontSize: 52, lineHeight: 1.2 }),
+      flavor: textEl({
+        y: 398,
+        width: 636,
+        height: 26,
+        fontSize: 16,
+        lineHeight: 1.3,
+        fontWeight: 400,
+        color: '#707070',
+        dropShadow: { ...FLAVOR_SHADOW },
+      }),
+      royalJelly: {
+        x: 0,
+        y: 433,
+        width: 260,
+        height: 156,
+        rotation: 0,
+        anchor: 'left',
+        fitWidth: true,
+        fitText: false,
+        alignX: 'center',
+        alignY: 'middle',
+        fontSize: 84,
+        fontWeight: 500,
+        paddingX: 14,
+        paddingY: 6,
+        borderWidth: 10,
+        borderSides: 'trb',
+        radius: '0 46px 46px 0',
+        iconEm: 1,
+        appendIcon: '(Royal Jelly)',
+        dropShadow: ds(),
+      },
+      typeBadge: {
+        x: 0,
+        y: 438,
+        width: 160,
+        height: 160,
+        size: 160,
+        rotation: 0,
+        anchor: 'center',
+        shape: 'circle',
+        borderWidth: 10,
+        iconScale: 0.62,
+        positionMode: 'absolute',
+      },
+      playerCount: metaEl({ x: 18, y: 10 }),
+      cardId: metaEl({ x: 18, y: 10, anchor: 'right', alignX: 'right', width: 80 }),
+    },
+
+    // Landscape: art strip fading into the card, Bounty tab | name pill | Royal Jelly tab, big text
+    Bounty: {
+      canvas: { ...LANDSCAPE_CANVAS },
+      layerOrder: ['art', 'effect', 'playerCount', 'cardId', 'name', 'typeBadge', 'royalJelly'],
+      art: artEl({ y: 0, width: 1050, height: 230, fadeBottom: 90 }),
+      typeBadge: {
+        x: 0,
+        y: 26,
+        width: 168,
+        height: 157,
+        size: 168,
+        rotation: 0,
+        anchor: 'left',
+        shape: 'tab',
+        borderWidth: 10,
+        borderSides: 'trb',
+        radius: '0 80px 80px 0',
+        iconScale: 0.6,
+        positionMode: 'absolute',
+      },
+      name: {
+        x: 0,
+        y: 26,
+        width: 662,
+        height: 157,
+        rotation: 0,
+        anchor: 'center',
+        fitWidth: false,
+        fitText: true,
+        alignX: 'center',
+        alignY: 'middle',
+        fontSize: 76,
+        fontWeight: 700,
+        paddingX: 28,
+        paddingY: 8,
+        borderWidth: 10,
+        radius: '999px',
+        iconEm: 1,
+        dropShadow: ds(),
+      },
+      royalJelly: {
+        x: 0,
+        y: 26,
+        width: 167,
+        height: 157,
+        rotation: 0,
+        anchor: 'right',
+        fitWidth: false,
+        fitText: true,
+        alignX: 'center',
+        alignY: 'middle',
+        fontSize: 76,
+        fontWeight: 500,
+        paddingX: 18,
+        paddingY: 6,
+        borderWidth: 10,
+        borderSides: 'tbl',
+        radius: '80px 0 0 80px',
+        iconEm: 1,
+        appendIcon: '(Royal Jelly)',
+        dropShadow: ds(),
+      },
+      effect: textEl({ y: 200, width: 1000, height: 490, fitText: true, fontSize: 72, lineHeight: 1.2 }),
+      playerCount: metaEl({ x: 18, y: 704 }),
+      cardId: metaEl({ x: 18, y: 704, anchor: 'right', alignX: 'right', width: 80 }),
+    },
+
+    // Landscape: honeycomb art, emblem over a wide name pill, category line, 1st / 2nd place scoring
+    'Final Feast': {
+      canvas: { ...LANDSCAPE_CANVAS },
+      layerOrder: [
+        'art',
+        'effect',
+        'flavor',
+        'spot1',
+        'spot2',
+        'score1',
+        'score2',
+        'static1',
+        'static2',
+        'cardId',
+        'name',
+        'typeBadge',
+      ],
+      art: artEl({ y: 0, width: 1050, height: 230, fadeBottom: 90 }),
+      typeBadge: {
+        x: 0,
+        y: 10,
+        width: 152,
+        height: 152,
+        size: 152,
+        rotation: 0,
+        anchor: 'center',
+        shape: 'circle',
+        borderWidth: 10,
+        iconScale: 0.72,
+        positionMode: 'absolute',
+      },
+      name: {
+        x: 0,
+        y: 128,
+        width: 842,
+        height: 161,
+        rotation: 0,
+        anchor: 'center',
+        fitWidth: false,
+        fitText: true,
+        alignX: 'center',
+        alignY: 'middle',
+        fontSize: 76,
+        fontWeight: 700,
+        paddingX: 30,
+        paddingY: 8,
+        borderWidth: 10,
+        radius: '999px',
+        iconEm: 1,
+        dropShadow: ds(),
+      },
+      effect: textEl({ y: 298, width: 1000, height: 190, fitText: true, fontSize: 68, lineHeight: 1.3 }),
+      spot1: { x: 31, y: 510, width: 128, height: 154, rotation: 0, anchor: 'left', image: 'Bee Spot.png' },
+      spot2: { x: 546, y: 510, width: 128, height: 154, rotation: 0, anchor: 'left', image: 'Bee Spot.png' },
+      score1: scoreEl({ x: 204, y: 505 }),
+      score2: scoreEl({ x: 719, y: 505 }),
+      static1: textEl({ x: 204, y: 612, width: 270, height: 62, anchor: 'left', fontSize: 24, lineHeight: 1.2 }),
+      static2: textEl({ x: 719, y: 612, width: 270, height: 62, anchor: 'left', fontSize: 24, lineHeight: 1.2 }),
+      flavor: textEl({
+        y: 676,
+        width: 960,
+        height: 50,
+        fitText: true,
+        fontSize: 13,
+        lineHeight: 1.25,
+        fontWeight: 400,
+        color: '#707070',
+        dropShadow: ds(),
+      }),
+      cardId: metaEl({ x: 18, y: 704, anchor: 'right', alignX: 'right', width: 80 }),
+    },
+
+    // Landscape: full-bleed art, name + effect panels on the left, ID and Honey cost on the panel edge
+    Role: {
+      canvas: { ...LANDSCAPE_CANVAS },
+      layerOrder: ['art', 'name', 'effect', 'pennant2', 'cardId', 'cost'],
+      art: artEl({ y: 0, width: 1050, height: 750 }),
+      name: {
+        x: 23,
+        y: 8,
+        width: 463,
+        height: 242,
+        rotation: 0,
+        anchor: 'left',
+        fitWidth: false,
+        fitText: true,
+        alignX: 'center',
+        alignY: 'middle',
+        fontSize: 68,
+        lineHeight: 1.3,
+        fontWeight: 700,
+        paddingX: 18,
+        paddingY: 14,
+        borderWidth: 10,
+        radius: '50px 12px 55px 3px',
+        background: 'primary',
+        fillOpacity: 0.88,
+        iconEm: 1,
+        dropShadow: ds(),
+      },
+      effect: textEl({
+        x: 23,
+        y: 265,
+        width: 463,
+        height: 430,
+        anchor: 'left',
+        fitText: true,
+        fontSize: 38,
+        lineHeight: 1.25,
+        padding: 18,
+        background: 'primary',
+        fillOpacity: 0.88,
+        borderWidth: 10,
+        borderSides: 'trbl',
+        radius: '48px',
+      }),
+      pennant2: {
+        x: 22,
+        y: 0,
+        width: 100,
+        height: 150,
+        rotation: 0,
+        anchor: 'right',
+        borderWidth: 8,
+        iconSize: 78,
+        iconOffsetX: 0,
+        iconOffsetY: 5,
+        iconAlignX: 'center',
+        iconAlignY: 'middle',
+      },
+      cardId: metaEl({
+        x: 12,
+        y: 650,
+        width: 64,
+        height: 64,
+        anchor: 'left',
+        fitWidth: false,
+        alignX: 'center',
+        fontSize: 38,
+        fontWeight: 500,
+        color: '#111111',
+        background: 'primary',
+        fillOpacity: 1,
+        borderWidth: 8,
+        borderSides: 'trbl',
+        radius: '32px',
+      }),
+      cost: {
+        x: 399,
+        y: 650,
+        width: 124,
+        height: 64,
+        rotation: 0,
+        anchor: 'left',
+        fitWidth: false,
+        fitText: true,
+        alignX: 'center',
+        alignY: 'middle',
+        padding: 6,
+        fontSize: 42,
+        fontWeight: 500,
+        borderWidth: 8,
+        borderSides: 'trbl',
+        radius: '32px',
+        iconEm: 1,
+        appendIcon: '(Honey)',
+        dropShadow: ds(),
+      },
+    },
+  };
+}
+
+function scoreEl(o = {}) {
+  return {
+    x: 0,
+    y: 0,
+    width: 270,
+    height: 96,
+    rotation: 0,
+    anchor: 'left',
+    alignX: 'center',
+    alignY: 'middle',
+    fontSize: 100,
+    fontWeight: 500,
+    iconEm: 0.88,
+    gap: 14,
+    perFontSize: 26,
+    perOffsetY: -22,
+    dropShadow: ds(),
+    ...o,
+  };
+}
+
 export const DEFAULT_LAYOUT = {
   iconsDir: '../',
-  canvas: { width: 750, height: 1050, borderRadius: 28, borderWidth: 8 },
+  canvas: { ...PORTRAIT_CANVAS },
   pattern: { ...DEFAULT_PATTERN },
   themes: {
     Instant: { primary: '#FFD666', background: '#FFF5D6', patternOpacity: 0.18, badgeVariant: 'instant' },
     Passive: { primary: '#7AA7F7', background: '#DCE8FC', patternOpacity: 0.18, badgeVariant: 'passive' },
     Income: { primary: '#E66A6A', background: '#F9DADA', patternOpacity: 0.18, badgeVariant: 'income' },
 
-    // Draft themes for other card tabs (normalized in sheetData.js)
-    Quest: { primary: '#F59E0B', background: '#FFF3D6', patternOpacity: 0.18, badgeVariant: 'quest' },
-    Role: { primary: '#2F855A', background: '#DFF7EA', patternOpacity: 0.18, badgeVariant: 'role' },
-    Bounty: { primary: '#DC2626', background: '#FDE1E1', patternOpacity: 0.18, badgeVariant: 'bounty' },
+    // Colors sampled from the mock ups
+    Quest: { primary: '#93C47D', background: '#D9EAD3', patternOpacity: 0.18, badgeVariant: 'quest' },
+    Role: { primary: '#C9DAF8', background: '#E6EEFC', patternOpacity: 0.18, badgeVariant: 'role' },
+    Bounty: { primary: '#FFD966', background: '#FFF2CC', patternOpacity: 0.18, badgeVariant: 'bounty' },
     'Final Feast': {
-      primary: '#7C3AED',
-      background: '#EFE7FF',
+      primary: '#FFD966',
+      background: '#FFF2CC',
       patternOpacity: 0.18,
       badgeVariant: 'finalFeast',
     },
     Action: { primary: '#0891B2', background: '#D9F6FB', patternOpacity: 0.18, badgeVariant: 'action' },
   },
+  variants: buildDefaultVariants(),
   layerOrder: [...DEFAULT_LAYER_ORDER],
 
   // Individually transformable elements
@@ -256,10 +658,10 @@ export function alignFlex(alignX = 'center', alignY = 'middle') {
   return { justifyContent: justify, alignItems: align };
 }
 
-/** Element ids that are centered horizontally (x is offset from center) */
+/** Larva layout: element ids that are centered horizontally (x is offset from center) */
 export const CENTERED_ELEMENTS = new Set(['name', 'hexagon', 'typeBadge', 'effect', 'flavor']);
 
-/** Elements flush to the card's left edge (x locked at 0) */
+/** Larva layout: elements flush to the card's left edge (x locked at 0) */
 export const LEFT_EDGE_ELEMENTS = new Set(['requirement', 'cost', 'royalJelly']);
 
 /** Elements that support resize handles */
@@ -276,10 +678,76 @@ export const RESIZABLE_ELEMENTS = new Set([
   'flavor',
   'playerCount',
   'cardId',
+  'art',
+  'label',
+  'spot1',
+  'spot2',
+  'score1',
+  'score2',
+  'static1',
+  'static2',
 ]);
 
-/** Corner elements whose x is inset from the right edge */
+/** Larva layout: corner elements whose x is inset from the right edge */
 export const RIGHT_ANCHORED_ELEMENTS = new Set(['cardId']);
+
+/**
+ * Horizontal anchor of an element: 'left' (x from left edge), 'center' (x offset from the
+ * middle) or 'right' (x inset from the right edge). Per-type layouts set `anchor` explicitly;
+ * the Larva layout falls back to the id sets above.
+ */
+export function anchorOf(layout, id) {
+  const a = layout?.[id]?.anchor;
+  if (a === 'left' || a === 'center' || a === 'right') return a;
+  if (CENTERED_ELEMENTS.has(id)) return 'center';
+  if (RIGHT_ANCHORED_ELEMENTS.has(id)) return 'right';
+  return 'left';
+}
+
+/** Larva requirement / cost / royal jelly tabs are glued to the left edge (x is ignored) */
+export function isEdgeLocked(layout, id) {
+  return !layout?.variant && LEFT_EDGE_ELEMENTS.has(id);
+}
+
+/** Variant key (card type) when this card type has its own layout, else null */
+export function variantKeyFor(layout, type) {
+  const v = layout?.variants;
+  return v && type && Object.prototype.hasOwnProperty.call(v, type) ? type : null;
+}
+
+/**
+ * Flat layout for one card type. Card types without a variant (the three Larva types, Action)
+ * use the base layout unchanged; the others get their own canvas, elements and render order.
+ * The result has the same shape as the base layout plus `variant: <type>`.
+ */
+export function resolveLayout(layout, type) {
+  const key = variantKeyFor(layout, type);
+  if (!key) return layout;
+  const { canvas, layerOrder, pattern, ...elements } = layout.variants[key];
+  return {
+    iconsDir: layout.iconsDir,
+    themes: layout.themes,
+    pattern: { ...layout.pattern, ...(pattern || {}) },
+    canvas: { ...layout.canvas, ...(canvas || {}) },
+    layerOrder: layerOrder?.length ? layerOrder : Object.keys(elements),
+    ...elements,
+    variant: key,
+  };
+}
+
+/** CSS border-width shorthand for a "trbl" side string (e.g. "trb" = no left border) */
+export function sidesWidth(sides, bw) {
+  const s = String(sides ?? 'trbl');
+  return ['t', 'r', 'b', 'l'].map(k => `${s.includes(k) ? bw : 0}px`).join(' ');
+}
+
+/** Fill color for an element: 'primary' | 'background' | 'none' | any CSS color, with optional alpha */
+export function fillColor(bg, theme, opacity = 1) {
+  if (bg === 'none') return 'transparent';
+  const base = bg === 'background' ? theme.background : bg == null || bg === 'primary' ? theme.primary : bg;
+  const o = Number(opacity);
+  return Number.isFinite(o) && o < 1 && /^#/.test(base) ? hexToRgba(base, Math.max(0, o)) : base;
+}
 
 /** Build CSS text-shadow from dropShadow settings */
 export function cssTextShadow(dropShadow) {
@@ -295,7 +763,7 @@ export function cssTextShadow(dropShadow) {
   return `${ox.toFixed(2)}px ${oy.toFixed(2)}px ${blur}px ${color}`;
 }
 
-function hexToRgba(hex, alpha) {
+export function hexToRgba(hex, alpha) {
   let h = String(hex || '#000000').replace('#', '');
   if (h.length === 3) h = h.split('').map(c => c + c).join('');
   const n = parseInt(h, 16);
@@ -467,6 +935,20 @@ export function mergeLayout(saved) {
     if (!current.includes(id)) current.push(id);
   }
   merged.layerOrder = current;
+
+  // Per-type layouts: keep each variant's render order complete (and free of stale ids)
+  for (const [key, v] of Object.entries(merged.variants || {})) {
+    if (!v || typeof v !== 'object') {
+      delete merged.variants[key];
+      continue;
+    }
+    const ids = Object.keys(v).filter(k => !VARIANT_RESERVED.has(k) && v[k] && typeof v[k] === 'object');
+    const order = Array.isArray(v.layerOrder) ? v.layerOrder.filter(id => ids.includes(id)) : [];
+    for (const id of ids) {
+      if (!order.includes(id)) order.push(id);
+    }
+    v.layerOrder = order;
+  }
   return merged;
 }
 
@@ -497,6 +979,14 @@ export const ELEMENT_LABELS = {
   flavor: 'Flavor',
   playerCount: 'Player Count',
   cardId: 'Card ID',
+  art: 'Art',
+  label: 'Label',
+  spot1: '1st Place Spot',
+  spot2: '2nd Place Spot',
+  score1: '1st Place Score',
+  score2: '2nd Place Score',
+  static1: '1st Place Static',
+  static2: '2nd Place Static',
 };
 
 export const TEXT_ELEMENTS = new Set([
@@ -508,4 +998,9 @@ export const TEXT_ELEMENTS = new Set([
   'flavor',
   'playerCount',
   'cardId',
+  'label',
+  'score1',
+  'score2',
+  'static1',
+  'static2',
 ]);
