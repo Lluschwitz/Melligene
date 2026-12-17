@@ -10,6 +10,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "export": "node server/index.js",
+    "tts:export": "node scripts/tts-export.js",
+    "tts:apply": "node scripts/tts-apply.js",
     "postinstall": "npx playwright install chromium"
   },
   "dependencies": {

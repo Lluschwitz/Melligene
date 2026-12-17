@@ -215,6 +215,39 @@ function boxDecor(el, theme) {
 }
 
 /** Centered text (or left/right) as a flex child of a `FitText` host */
+/** Space kept free at the bottom of a box for its caption (e.g. "Turn order"). */
+function captionReserve(el) {
+  if (!el?.caption) return 0;
+  return Math.round((el.captionSize || 16) * 1.15 + (el.captionOffsetY ?? 4));
+}
+
+/** Small label pinned to the bottom of a box, under its main value. */
+/** inset: border width to stay inside when the border is drawn on an inner element (cost). */
+function Caption({ el, inset = 0 }) {
+  if (!el?.caption) return null;
+  return (
+    <div
+      className="card-caption"
+      style={{
+        position: 'absolute',
+        left: inset,
+        right: inset,
+        bottom: (el.captionOffsetY ?? 4) + inset,
+        fontSize: el.captionSize || 16,
+        fontWeight: el.captionWeight || 400,
+        lineHeight: 1.15,
+        textAlign: 'center',
+        whiteSpace: 'nowrap',
+        color: el.color || '#111111',
+        pointerEvents: 'none',
+        zIndex: 1,
+      }}
+    >
+      {el.caption}
+    </div>
+  );
+}
+
 function textAlignOf(el) {
   return el.alignX === 'left' ? 'left' : el.alignX === 'right' ? 'right' : 'center';
 }
@@ -547,6 +580,9 @@ export function Card({
             style={{
               ...tabStyle(costEl, anchor('cost'), theme),
               padding: costEl.padding,
+              ...(costEl.caption
+                ? { paddingBottom: (costEl.padding || 0) + captionReserve(costEl) }
+                : null),
               fontWeight: costEl.fontWeight,
               width: costEl.fitText || !costEl.fitWidth ? '100%' : 'max-content',
               height: '100%',
@@ -555,6 +591,7 @@ export function Card({
           >
             {showCost ? renderFieldIcons(cost, costEl.iconEm) : 'Cost'}
           </FitText>
+          <Caption el={costEl} inset={costEl.borderWidth ?? 4} />
         </div>
       )}
 
@@ -879,6 +916,7 @@ export function Card({
             display: 'flex',
             ...(!idEl.fitText ? alignFlex(idEl.alignX, idEl.alignY) : null),
             ...boxDecor(idEl, theme),
+            ...(idEl.caption ? { paddingBottom: captionReserve(idEl) } : null),
             opacity: cardIdText ? 1 : 0.35,
           }}
           onClick={e => handleSelect(e, 'cardId')}
@@ -901,6 +939,7 @@ export function Card({
           >
             {cardIdText || 'ID'}
           </FitText>
+          <Caption el={idEl} />
         </div>
       )}
     </div>

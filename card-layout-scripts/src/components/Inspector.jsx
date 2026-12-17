@@ -644,6 +644,35 @@ export function Inspector({ layout, tab, selectedId, onChange, onIconsDirChange,
                   <Color label="Color" value={section.color} onChange={v => patch(sel, 'color', v)} />
                 )}
 
+                {(sel === 'cardId' || sel === 'cost') && (
+                  <>
+                    <TextField
+                      label="Caption"
+                      value={section.caption || ''}
+                      placeholder="e.g. Turn order"
+                      onChange={v => patch(sel, 'caption', v)}
+                    />
+                    {section.caption && (
+                      <>
+                        <Num
+                          label="Caption size"
+                          value={section.captionSize ?? 16}
+                          min={8}
+                          max={40}
+                          onChange={v => patch(sel, 'captionSize', v)}
+                        />
+                        <Num
+                          label="Caption from bottom"
+                          value={section.captionOffsetY ?? 4}
+                          min={-10}
+                          max={40}
+                          onChange={v => patch(sel, 'captionOffsetY', v)}
+                        />
+                      </>
+                    )}
+                  </>
+                )}
+
                 <AlignPicker
                   alignX={section.alignX}
                   alignY={section.alignY}
