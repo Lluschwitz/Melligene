@@ -754,7 +754,7 @@
         "x": 23,
         "y": 270,
         "width": 463,
-        "height": 430,
+        "height": 410,
         "rotation": 0,
         "anchor": "left",
         "fitWidth": false,
@@ -795,17 +795,17 @@
         "iconAlignY": "middle"
       },
       "cardId": {
-        "x": 6,
-        "y": 675,
-        "width": 80,
-        "height": 56,
+        "x": 10,
+        "y": 656,
+        "width": 104,
+        "height": 74,
         "rotation": 0,
         "anchor": "left",
         "fitWidth": false,
         "fitText": false,
         "alignX": "center",
         "alignY": "middle",
-        "fontSize": 34,
+        "fontSize": 35,
         "fontWeight": 500,
         "color": "#111111",
         "dropShadow": {
@@ -820,13 +820,16 @@
         "fillOpacity": 1,
         "borderWidth": 8,
         "borderSides": "trbl",
-        "radius": "28px"
+        "radius": "28px",
+        "caption": "turn order",
+        "captionSize": 13,
+        "captionOffsetY": 2
       },
       "cost": {
-        "x": 399,
-        "y": 675,
-        "width": 134,
-        "height": 56,
+        "x": 360,
+        "y": 656,
+        "width": 135,
+        "height": 74,
         "rotation": 0,
         "anchor": "left",
         "fitWidth": false,
@@ -848,7 +851,10 @@
           "angle": 135,
           "distance": 2,
           "blur": 0
-        }
+        },
+        "caption": "starting honey",
+        "captionSize": 13,
+        "captionOffsetY": 1
       }
     }
   },

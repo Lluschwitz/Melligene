@@ -48,6 +48,9 @@ function cardSizeForResolution(resolution, landscape = false) {
     case 'tts-safe':
       [w, h] = [409, 573];
       break;
+    case 'mid-res':
+      [w, h] = [600, 840];
+      break;
     case 'ultra-2x':
       [w, h] = [1500, 2100];
       break;
@@ -125,6 +128,25 @@ function stitchSheet(cardBuffers, cols, rows, cardW, cardH, rotate = false) {
   return PNG.sync.write(sheet);
 }
 
+/**
+ * Smallest TTS grid (2–10 columns × 2–7 rows) that holds `count` cards: fewest empty
+ * cells first, then the smallest longest side so the texture stays compact.
+ */
+export function fitGridFor(count, cellW, cellH) {
+  let best = null;
+  for (let c = 2; c <= 10; c++) {
+    for (let r = 2; r <= 7; r++) {
+      if (c * r < count) continue;
+      const cells = c * r;
+      const longest = Math.max(c * cellW, r * cellH);
+      if (!best || cells < best.cells || (cells === best.cells && longest < best.longest)) {
+        best = { cols: c, rows: r, cells, longest };
+      }
+    }
+  }
+  return { cols: best.cols, rows: best.rows };
+}
+
 async function waitForCardAssets(page) {
   await page.evaluate(async () => {
     if (document.fonts?.ready) await document.fonts.ready;
@@ -173,7 +195,13 @@ export async function exportCards({ cards, layout: savedLayout, options, baseUrl
     includeBack = false,
     generateTtsJson = false,
     cardBackPath = null,
+    // Pipeline options (scripts/tts-export.js): shrink each sheet's grid to its card count,
+    // and write sheets to a custom folder / file prefix instead of exports/tts_sheet_N.png
+    fitGrid = false,
+    outDir = EXPORTS,
+    filePrefix = 'tts_sheet_',
   } = options;
+  fs.mkdirSync(outDir, { recursive: true });
   // Tabletop Simulator decks are at most 10 columns × 7 rows
   const cols = Math.max(1, Math.min(10, Number(reqCols) || 10));
   const rows = Math.max(1, Math.min(7, Number(reqRows) || 7));
@@ -199,7 +227,7 @@ export async function exportCards({ cards, layout: savedLayout, options, baseUrl
     deviceScaleFactor: 1,
   });
 
-  const results = { files: [], sheets: 0, cards: cards.length };
+  const results = { files: [], sheets: 0, cards: cards.length, sheetInfo: [] };
 
   try {
     await page.goto(`${baseUrl}/export-render.html`, { waitUntil: 'networkidle' });
@@ -234,10 +262,20 @@ export async function exportCards({ cards, layout: savedLayout, options, baseUrl
         for (const card of slice) {
           buffers.push(await renderCardBuffer(page, card, layout, cardW, cardH));
         }
-        const sheetPng = stitchSheet(buffers, cols, rows, cellW, cellH, rotateCards);
-        const fname = `tts_sheet_${s + 1}.png`;
-        fs.writeFileSync(path.join(EXPORTS, fname), sheetPng);
+        const grid = fitGrid ? fitGridFor(slice.length, cellW, cellH) : { cols, rows };
+        const sheetPng = stitchSheet(buffers, grid.cols, grid.rows, cellW, cellH, rotateCards);
+        const fname = `${filePrefix}${s + 1}.png`;
+        fs.writeFileSync(path.join(outDir, fname), sheetPng);
         results.files.push(fname);
+        results.sheetInfo.push({
+          file: fname,
+          cols: grid.cols,
+          rows: grid.rows,
+          count: slice.length,
+          width: grid.cols * cellW,
+          height: grid.rows * cellH,
+          rotated: rotateCards,
+        });
       }
 
       if (generateTtsJson) {

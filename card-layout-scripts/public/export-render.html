@@ -650,6 +650,21 @@
   }
 
   /** Optional filled + bordered panel behind a text element (`background` set on the element) */
+  // Small label pinned to the bottom of a box (e.g. "Turn order"). Mirrors Caption in Card.jsx.
+  function captionReserve(el) {
+    if (!el || !el.caption) return 0;
+    return Math.round((el.captionSize || 16) * 1.15 + (el.captionOffsetY != null ? el.captionOffsetY : 4));
+  }
+  // inset: border width to stay inside when the border is drawn on an inner element (cost).
+  function captionHtml(el, inset) {
+    if (!el || !el.caption) return '';
+    inset = inset || 0;
+    return '<div class="card-caption" style="position:absolute;left:' + inset + 'px;right:' + inset + 'px;bottom:' +
+      ((el.captionOffsetY != null ? el.captionOffsetY : 4) + inset) + 'px;font-size:' + (el.captionSize || 16) +
+      'px;font-weight:' + (el.captionWeight || 400) + ';line-height:1.15;text-align:center;white-space:nowrap;' +
+      'color:' + (el.color || '#111111') + ';text-shadow:none;z-index:1;">' + esc(el.caption) + '</div>';
+  }
+
   function boxDecorCss(el, theme) {
     if (!el || !el.background || el.background === 'none') return '';
     var bw = el.borderWidth || 0;
@@ -799,8 +814,10 @@
         'padding:' + (costEl.padding || 10) +
         'px;font-size:' + (costEl.fontSize || 22) + 'px;font-weight:' + (costEl.fontWeight || 700) +
         ';width:' + (costEl.fitText || costEl.fitWidth === false ? '100%' : 'max-content') +
-        ';height:100%;box-sizing:border-box;' + alignOrFit(costEl) + '">' +
-        fitContentWrap(costEl, renderFieldHtml(cost, costEl.iconEm)) + '</div></div>';
+        ';height:100%;box-sizing:border-box;' +
+        (costEl.caption ? 'padding-bottom:' + ((costEl.padding || 10) + captionReserve(costEl)) + 'px;' : '') +
+        alignOrFit(costEl) + '">' +
+        fitContentWrap(costEl, renderFieldHtml(cost, costEl.iconEm)) + '</div>' + captionHtml(costEl, costEl.borderWidth != null ? costEl.borderWidth : 4) + '</div>';
     }
 
     if (nameEl) {
@@ -947,8 +964,9 @@
         'z-index:' + z('cardId') + ';font-size:' + (idEl.fontSize || 13) +
         'px;font-weight:' + (idEl.fontWeight || 600) + ';color:' + (idEl.color || '#666') +
         ';text-shadow:' + shadowCssObj(idEl.dropShadow) + ';box-sizing:border-box;' + boxDecorCss(idEl, theme) +
+        (idEl.caption ? 'padding-bottom:' + captionReserve(idEl) + 'px;' : '') +
         alignOrFit(idEl, idEl.alignX || 'right', idEl.alignY) + '">' +
-        fitContentWrap(idEl, esc(cardIdText)) + '</div>';
+        fitContentWrap(idEl, esc(cardIdText)) + captionHtml(idEl) + '</div>';
     }
 
     html += '</div>';

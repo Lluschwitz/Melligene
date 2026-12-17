@@ -104,7 +104,11 @@ function shortLine(s, max = 30) {
  * The sheet uses different column layouts per tab, so we normalize per-tab here.
  * Keep `Larvae` mapping as-is so current layout work doesn't regress.
  */
-export function rowsToCards(rows, { tab = DEFAULT_TAB } = {}) {
+export function rowsToCards(rows, { tab = DEFAULT_TAB, includeRaw = false } = {}) {
+  return rowsToCardsInner(rows, { tab, includeRaw });
+}
+
+function rowsToCardsInner(rows, { tab, includeRaw }) {
   if (!rows.length) return [];
   const headers = rows[0].map(h => h.trim());
   const cards = [];
@@ -159,6 +163,8 @@ export function rowsToCards(rows, { tab = DEFAULT_TAB } = {}) {
       scoring2: '',
       static2: '',
     };
+    // Every column of the original row, in sheet order (used for TTS card descriptions)
+    if (includeRaw) base.raw = rows[0].map((h, idx) => [h, r[idx] ?? '']);
 
     if (normalizedTab === 'Larvae') {
       // Skip unfinished larvae whose effect is just "Placeholder" / "Income: Placeholder"

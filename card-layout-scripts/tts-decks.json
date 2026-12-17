@@ -1,0 +1,19 @@
+{
+  "resolution": "high-res",
+  "cloudFolder": "Melligene Decks",
+  "decks": {
+    "Final Feasts": { "tab": "Final Feasts", "status": "pipeline" },
+    "Bounties": { "tab": "Bounties", "status": "pipeline" },
+    "Roles": { "tab": "Roles", "status": "pipeline" },
+    "Quests": { "tab": "Quests", "status": "pipeline" },
+    "Larvae": { "tab": "Larvae", "status": "pipeline" }
+  },
+  "tagGraphs": {
+    "generator": "../Tag Stats/create_tag_graphs.py",
+    "python": "../Tag Stats/.venv/Scripts/python.exe",
+    "larvaeImage": "../Tag Stats/Larvae_Tag_Frequency.png",
+    "rolesImage": "../Tag Stats/Roles_Tag_Frequency.png",
+    "liveFaceUrl": "https://steamusercontent-a.akamaihd.net/ugc/17808807009675044073/8BEEF49227BB51BF8BCF259E578EC4A84561DD01/",
+    "liveBackUrl": "https://steamusercontent-a.akamaihd.net/ugc/16852446100405552017/933C66E236B095A3DE7F17071344C783D0607CA5/"
+  }
+}
